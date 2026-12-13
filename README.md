@@ -9,7 +9,7 @@
 
 [![Portfolio](https://img.shields.io/badge/Live_Portfolio-38bdf8?style=for-the-badge&logo=googlechrome&logoColor=040714)](https://surajmondal1.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/surajmondal1)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:surajmofficial@hotmail.com)
+[![Email](https://img.shields.io/badge/Email-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white)](mailto:surajmofficial@hotmail.com)
 
 </div>
 
@@ -23,10 +23,10 @@
 class SurajMondal:
     def __init__(self):
         self.institute = "IIT Madras"
-        self.program = "BS in Data Science & Applications"
+        self.program = "BS Data Science"
         self.level = "Foundation"
         self.traits = ["Curious", "Problem Solver", "Continuous Learner"]
-        self.goal = "Apply Data Science to real-world challenges"
+        self.goal = "Real-world impact"
 
-    def say_hi(self):
-        print("Thanks for dropping by! Let's build something great.")
+    def status(self):
+        return "Ready to build & collaborate with IITM Data Science 🚀"
