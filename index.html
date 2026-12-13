@@ -46,7 +46,6 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Scroll Progress Bar */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -58,7 +57,6 @@
       box-shadow: 0 0 12px var(--accent);
     }
 
-    /* Cursor Spotlight */
     #spotlight {
       position: fixed;
       inset: 0;
@@ -67,7 +65,6 @@
       background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.09), transparent 45%);
     }
 
-    /* Animated Ambient Orbs */
     .orb {
       position: fixed;
       border-radius: 50%;
@@ -93,7 +90,6 @@
       pointer-events: none;
     }
 
-    /* Navbar */
     nav {
       position: sticky;
       top: 0;
@@ -146,7 +142,6 @@
     .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
     section { padding: 4.5rem 0; }
 
-    /* Hero */
     .hero {
       min-height: 82vh;
       display: grid;
@@ -224,7 +219,6 @@
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--accent); transform: translateY(-3px); }
 
-    /* Floating Code Card */
     .code-window {
       background: var(--code-bg);
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -255,7 +249,6 @@
     .code-body { padding: 1.25rem; line-height: 1.75; overflow-x: auto; }
     .kw { color: #c084fc; } .fn { color: #38bdf8; } .str { color: #4ade80; } .cm { color: #64748b; }
 
-    /* Infinite Scrolling Tech Marquee */
     .marquee-wrap {
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -284,7 +277,6 @@
       white-space: nowrap;
     }
 
-    /* Section Headings */
     .sec-label {
       font-family: 'JetBrains Mono', monospace;
       color: var(--accent);
@@ -305,7 +297,6 @@
     }
     .glass:hover { border-color: rgba(56, 189, 248, 0.42); box-shadow: var(--shadow); }
 
-    /* About Me Grid */
     .about-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
@@ -337,7 +328,6 @@
     .mini-card h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
     .mini-card p { font-size: 0.8rem; color: var(--muted); }
 
-    /* Stats Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -361,7 +351,6 @@
     }
     .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
 
-    /* Timeline */
     .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
     .step-badge {
       display: inline-block; font-family: 'JetBrains Mono', monospace;
@@ -372,7 +361,6 @@
     .timeline h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
     .timeline p { font-size: 0.9rem; color: var(--muted); }
 
-    /* Analytics */
     .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     .radar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
     #radar-canvas { max-width: 100%; height: auto; }
@@ -387,23 +375,6 @@
       transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .activity-card { margin-top: 1.5rem; }
-    .activity-header {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;
-    }
-    .activity-header a { color: var(--accent); font-size: 0.85rem; font-family: 'JetBrains Mono', monospace; text-decoration: none; }
-    .gh-chart-box {
-      background: rgba(6, 11, 25, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
-      overflow-x: auto;
-      text-align: center;
-    }
-    .gh-chart-box img { max-width: 100%; min-width: 560px; }
-
-    /* Filterable 3D Tilt Projects */
     .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
     .filter-btn {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
@@ -431,7 +402,6 @@
     .project-links a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-right: 1rem; }
     .project-links a:hover { text-decoration: underline; }
 
-    /* Websites & Coding Profiles Hub */
     .websites-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -464,7 +434,6 @@
     .site-arrow { margin-left: auto; color: var(--accent); font-weight: 700; transition: transform 0.2s; }
     .site-card:hover .site-arrow { transform: translate(3px, -3px); }
 
-    /* Back to Top */
     #top-btn {
       position: fixed;
       bottom: 24px;
@@ -576,7 +545,6 @@
         <span class="marquee-pill">🔀 Git & GitHub</span>
         <span class="marquee-pill">🌐 HTML & CSS</span>
         <span class="marquee-pill">💡 Problem Solving</span>
-        <!-- Duplicate for seamless loop -->
         <span class="marquee-pill">🐍 Python</span>
         <span class="marquee-pill">📊 Statistics</span>
         <span class="marquee-pill">📐 Mathematics</span>
@@ -666,10 +634,10 @@
       </div>
     </section>
 
-    <!-- Skills & Graphical Activity -->
+    <!-- Skills -->
     <section id="analytics" class="reveal">
       <div class="sec-label">// Graphical Analytics</div>
-      <h2>Skills & Live Coding Activity</h2>
+      <h2>Skills & Technical Proficiency</h2>
 
       <div class="analytics-grid">
         <div class="glass radar-wrap">
@@ -701,7 +669,6 @@
           </div>
         </div>
       </div>
-      
     </section>
 
     <!-- Projects -->
@@ -788,7 +755,7 @@
           <div class="site-info"><h4>Portfolio</h4><span>surajmondal1.github.io</span></div>
           <span class="site-arrow">↗</span>
         </a>
-        <a href="mailto:Surajmofficial@hotmail.com" class="glass site-card">
+        <a href="mailto:surajmofficial@hotmail.com" class="glass site-card">
           <div class="site-icon">✉️</div>
           <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
           <span class="site-arrow">↗</span>
@@ -804,7 +771,6 @@
   </footer>
 
   <script>
-    /* 1. Scroll Progress & Back-to-Top */
     const progressBar = document.getElementById('scroll-progress');
     const topBtn = document.getElementById('top-btn');
     window.addEventListener('scroll', () => {
@@ -814,14 +780,12 @@
     });
     topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    /* 2. Cursor Spotlight */
     const spotlight = document.getElementById('spotlight');
     window.addEventListener('mousemove', e => {
       spotlight.style.setProperty('--mx', e.clientX + 'px');
       spotlight.style.setProperty('--my', e.clientY + 'px');
     });
 
-    /* 3. Theme Toggle */
     const themeBtn = document.getElementById('theme-toggle');
     themeBtn.addEventListener('click', () => {
       const root = document.documentElement;
@@ -831,7 +795,6 @@
       drawRadar();
     });
 
-    /* 4. Typing Animation */
     const phrases = [
       'IITM BS Data Science Student',
       'Passionate Problem Solver',
@@ -850,7 +813,6 @@
     }
     typeLoop();
 
-    /* 5. Live GitHub Stats with Smooth Counter */
     function animateCount(el, target) {
       let current = 0;
       const step = Math.max(1, Math.ceil(target / 25));
@@ -868,7 +830,6 @@
       })
       .catch(() => {});
 
-    /* 6. Project Filter Tabs */
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -880,7 +841,6 @@
       });
     });
 
-    /* 7. 3D Tilt Hover Effect on Project Cards */
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
@@ -893,7 +853,6 @@
       });
     });
 
-    /* 8. Neural Network Background */
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, particles = [];
@@ -947,7 +906,6 @@
     }
     animateParticles();
 
-    /* 9. Competency Radar Chart */
     function drawRadar() {
       const rCanvas = document.getElementById('radar-canvas');
       const rCtx = rCanvas.getContext('2d');
@@ -1002,7 +960,6 @@
     }
     drawRadar();
 
-    /* 10. Scroll Reveal & Skill Bars */
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
