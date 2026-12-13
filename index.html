@@ -4,99 +4,661 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suraj Mondal | Data Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #060b19;
+      --bg-alt: #0b1224;
+      --card: rgba(17, 25, 48, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --glow: rgba(56, 189, 248, 0.25);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
-    .container { max-width: 820px; margin: 0 auto; }
-    header { margin-bottom: 3rem; }
-    h1 { font-size: 2.4rem; margin-bottom: 0.4rem; }
-    .role { color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-    .bio { color: var(--muted); max-width: 620px; margin-bottom: 1.2rem; }
-    .links a {
+
+    /* Interactive Particle Network Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 11, 25, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
       color: var(--text);
       text-decoration: none;
-      margin-right: 1rem;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 2px;
     }
-    h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
-    .skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .skill {
-      background: var(--card);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
       font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Layout */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
-    .card {
+    section { padding: 4.5rem 0; }
+
+    /* Hero */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 0 3rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 2rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060b19;
+      box-shadow: 0 8px 24px var(--glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(56, 189, 248, 0.4); }
+    .btn-outline {
       background: var(--card);
-      padding: 1.25rem;
-      border-radius: 12px;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .card h3 { margin-bottom: 0.4rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.9rem; }
-    .card a { color: var(--accent); text-decoration: none; font-weight: 600; margin-right: 1rem; }
-    footer { margin-top: 3.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Section Headings */
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Glass Cards */
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .glass:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Analytics & Skills Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #radar-canvas { max-width: 100%; height: auto; }
+
+    .bar-item { margin-bottom: 1.15rem; }
+    .bar-item:last-child { margin-bottom: 0; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .bar-head span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+    .bar-track {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* GitHub Activity Card */
+    .activity-card { margin-top: 1.5rem; }
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .activity-header h3 { font-size: 1.05rem; }
+    .activity-header a {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+    }
+    .gh-chart-box {
+      background: rgba(6, 11, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .gh-chart-box img {
+      max-width: 100%;
+      min-width: 560px;
+      filter: brightness(1.1) contrast(1.05);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+    .project-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .project-card:hover { transform: translateY(-5px); }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.25);
+    }
+    .project-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .project-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.2rem; }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .tech-pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+    .project-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-right: 1.2rem;
+    }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* Contact / Footer */
+    .contact-box {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .contact-box p { color: var(--muted); max-width: 520px; margin: 0.5rem auto 1.6rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Suraj Mondal</h1>
-      <p class="role">IITM BS in Data Science & Applications — Foundation Level</p>
-      <p class="bio">Aspiring data scientist building a strong foundation in Python, statistics, mathematics, and computational thinking at IIT Madras.</p>
-      <div class="links">
-        <a href="https://github.com/SurajMondal1.github.io" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/SurajMondal1" target="_blank">LinkedIn</a>
-        <a href="mailto:surajmofficial@hotmail.com">Email</a>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">suraj<span>.ds</span></a>
+      <ul class="nav-links">
+        <li><a href="#analytics">Skills & Activity</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge"><span class="dot"></span> IITM BS Data Science & Applications • Foundation Level</div>
+      <h1>Hi, I'm <span class="gradient-text">Suraj Mondal</span>.</h1>
+      <p class="hero-sub">
+        Data Science student at IIT Madras building a strong analytical foundation in Python, probability, statistics, and computational thinking—turning raw data into clear, structured insights.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Projects →</a>
+        <a href="https://github.com/SurajMondal1" target="_blank" class="btn btn-outline">GitHub Profile</a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" class="btn btn-outline">LinkedIn</a>
       </div>
     </header>
 
-    <section>
-      <h2>Skills & Coursework</h2>
-      <div class="skills">
-        <span class="skill">Python</span>
-        <span class="skill">Statistics</span>
-        <span class="skill">Mathematics for Data Science</span>
-        <span class="skill">Computational Thinking</span>
-        <span class="skill">Git & GitHub</span>
+    <!-- Graphical Skills & GitHub Activity -->
+    <section id="analytics" class="reveal">
+      <div class="sec-label">// Graphical Analytics</div>
+      <h2>Skills & Coding Activity</h2>
+
+      <div class="analytics-grid">
+        <!-- Interactive Skill Radar Chart -->
+        <div class="glass radar-wrap">
+          <h3 style="margin-bottom: 0.8rem; font-size: 1.05rem;">Core Competency Radar</h3>
+          <canvas id="radar-canvas" width="320" height="300"></canvas>
+        </div>
+
+        <!-- Animated Progress Bars -->
+        <div class="glass">
+          <h3 style="margin-bottom: 1.2rem; font-size: 1.05rem;">Foundation Coursework & Tools</h3>
+          <div class="bar-item">
+            <div class="bar-head"><span>Python Programming</span><span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span>Statistics for Data Science</span><span>80%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="80%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span>Mathematics for Data Science</span><span>82%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="82%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span>Computational Thinking</span><span>88%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="88%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-head"><span>Git, GitHub & Web Basics</span><span>75%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live GitHub Contribution Graph -->
+      <div class="glass activity-card">
+        <div class="activity-header">
+          <h3>Live GitHub Contribution Graph</h3>
+          <a href="https://github.com/SurajMondal1" target="_blank">@SurajMondal1 ↗</a>
+        </div>
+        <div class="gh-chart-box">
+          <img
+            src="https://ghchart.rshah.org/38bdf8/SurajMondal1"
+            alt="Suraj Mondal GitHub Contribution Graph"
+          />
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Projects</h2>
-      <div class="projects">
-        <div class="card">
-          <h3>Statistical Analysis Project</h3>
-          <p>Applied probability distributions and descriptive statistics to analyze real-world dataset patterns.</p>
-          <a href="https://github.com/SurajMondal1.github.io" target="_blank">View Code</a>
-        </div>
-        <div class="card">
-          <h3>Python Problem Solving</h3>
-          <p>Collection of Python scripts and algorithms built during the IITM Foundation level coursework.</p>
-          <a href="https://github.com/SurajMondal1.github.io" target="_blank">View Code</a>
-        </div>
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <div class="sec-label">// Selected Work</div>
+      <h2>Featured Projects</h2>
+
+      <div class="projects-grid">
+        <article class="glass project-card">
+          <div>
+            <div class="project-top">
+              <span class="tag">Statistics</span>
+            </div>
+            <h3>Exploratory Statistical Analysis</h3>
+            <p>Applied probability distributions, variance analysis, and hypothesis testing on structured datasets to uncover key trends.</p>
+            <div class="tech-row">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Statistics</span>
+              <span class="tech-pill">Data Analysis</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/SurajMondal1" target="_blank">View Code →</a>
+          </div>
+        </article>
+
+        <article class="glass project-card">
+          <div>
+            <div class="project-top">
+              <span class="tag">Algorithms</span>
+            </div>
+            <h3>Python Problem-Solving Suite</h3>
+            <p>Curated collection of clean Python algorithms, recursion exercises, and data-processing scripts built during IITM Foundation coursework.</p>
+            <div class="tech-row">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Logic</span>
+              <span class="tech-pill">Git</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/SurajMondal1" target="_blank">View Code →</a>
+          </div>
+        </article>
+
+        <article class="glass project-card">
+          <div>
+            <div class="project-top">
+              <span class="tag">Web & Viz</span>
+            </div>
+            <h3>Interactive Data Portfolio</h3>
+            <p>Responsive personal portfolio hosted on GitHub Pages featuring live contribution tracking and HTML5 Canvas visualizations.</p>
+            <div class="tech-row">
+              <span class="tech-pill">HTML5 Canvas</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank">View Code →</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <footer>© 2026 Suraj Mondal</footer>
-  </div>
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="glass contact-box">
+        <div class="sec-label">// Get in Touch</div>
+        <h2 style="margin-bottom: 0.6rem;">Let's Connect</h2>
+        <p>Open to collaborating on data science projects, study groups, and open-source learning initiatives.</p>
+        <div class="cta-row" style="justify-content: center;">
+          <a href="mailto:surajmofficial@hotmail.com" class="btn btn-primary">Send Email</a>
+          <a href="https://github.com/SurajMondal1" target="_blank" class="btn btn-outline">GitHub</a>
+          <a href="https://linkedin.com/in/SurajMondal1" target="_blank" class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Suraj Mondal • Built with HTML, CSS & Canvas on GitHub Pages</div>
+  </footer>
+
+  <script>
+    /* 1. Interactive Neural Network / Data Particle Background */
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+    const mouse = { x: null, y: null, radius: 130 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(75, Math.floor((width * height) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 2 + 1
+      }));
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+    resize();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 120) * 0.18})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (mDist < mouse.radius) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - mDist / mouse.radius) * 0.35})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* 2. Custom Competency Radar Chart */
+    function drawRadar() {
+      const rCanvas = document.getElementById('radar-canvas');
+      const rCtx = rCanvas.getContext('2d');
+      const cx = rCanvas.width / 2;
+      const cy = rCanvas.height / 2 + 6;
+      const radius = 98;
+      const labels = ['Python', 'Statistics', 'Math', 'Comp. Thinking', 'Git & Web'];
+      const values = [0.85, 0.80, 0.82, 0.88, 0.75];
+      const sides = labels.length;
+      const step = (Math.PI * 2) / sides;
+
+      rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+
+      // Concentric web rings
+      for (let level = 1; level <= 4; level++) {
+        const r = (radius / 4) * level;
+        rCtx.beginPath();
+        for (let i = 0; i <= sides; i++) {
+          const angle = i * step - Math.PI / 2;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * r;
+          i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
+        }
+        rCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        rCtx.stroke();
+      }
+
+      // Axes & Labels
+      rCtx.font = '12px Inter, sans-serif';
+      rCtx.fillStyle = '#cbd5e1';
+      rCtx.textAlign = 'center';
+      for (let i = 0; i < sides; i++) {
+        const angle = i * step - Math.PI / 2;
+        const x = cx + Math.cos(angle) * radius;
+        const y = cy + Math.sin(angle) * radius;
+        rCtx.beginPath();
+        rCtx.moveTo(cx, cy);
+        rCtx.lineTo(x, y);
+        rCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        rCtx.stroke();
+
+        const lx = cx + Math.cos(angle) * (radius + 22);
+        const ly = cy + Math.sin(angle) * (radius + 16);
+        rCtx.fillText(labels[i], lx, ly + 4);
+      }
+
+      // Data Polygon
+      rCtx.beginPath();
+      values.forEach((v, i) => {
+        const angle = i * step - Math.PI / 2;
+        const x = cx + Math.cos(angle) * radius * v;
+        const y = cy + Math.sin(angle) * radius * v;
+        i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
+      });
+      rCtx.closePath();
+      rCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+      rCtx.fill();
+      rCtx.strokeStyle = '#38bdf8';
+      rCtx.lineWidth = 2;
+      rCtx.stroke();
+
+      // Data Dots
+      values.forEach((v, i) => {
+        const angle = i * step - Math.PI / 2;
+        const x = cx + Math.cos(angle) * radius * v;
+        const y = cy + Math.sin(angle) * radius * v;
+        rCtx.beginPath();
+        rCtx.arc(x, y, 4, 0, Math.PI * 2);
+        rCtx.fillStyle = '#818cf8';
+        rCtx.fill();
+      });
+    }
+    drawRadar();
+
+    /* 3. Scroll Reveal & Skill Bar Animation */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
