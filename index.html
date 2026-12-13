@@ -1027,10 +1027,8 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
-</body>
-</html>
-/* Live Digital Clock */
+
+    /* Live Digital Clock */
     function updateClock() {
       const el = document.getElementById('digital-clock');
       if (el) el.textContent = new Date().toLocaleTimeString('en-GB');
@@ -1047,3 +1045,6 @@
         termOut.innerHTML = '&gt; Running suraj_mondal.py...<br/>&gt; Status: Ready to build &amp; collaborate with IITM Data Science 🚀';
       });
     }
+  </script>
+</body>
+</html>
