@@ -220,34 +220,88 @@
     .btn-outline:hover { border-color: var(--accent); transform: translateY(-3px); }
 
     .code-window {
-      background: var(--code-bg);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      position: relative;
+      background: linear-gradient(160deg, rgba(6, 12, 28, 0.95), rgba(10, 18, 40, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.2), inset 0 0 24px rgba(56, 189, 248, 0.06);
       color: #e2e8f0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       animation: floatY 5s ease-in-out infinite;
+    }
+    .code-window::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(56, 189, 248, 0.03) 0px,
+        rgba(56, 189, 248, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
     }
     @keyframes floatY {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-8px); }
     }
     .window-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0.7rem 1rem;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 0.65rem 1rem;
+      background: rgba(56, 189, 248, 0.08);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
     }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 50%; }
-    .dots span:nth-child(1) { background: #ef4444; }
-    .dots span:nth-child(2) { background: #f59e0b; }
-    .dots span:nth-child(3) { background: #22c55e; }
-    .window-title { font-size: 0.75rem; color: #94a3b8; }
-    .code-body { padding: 1.25rem; line-height: 1.75; overflow-x: auto; }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+    .dots span:nth-child(3) { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .window-title { font-size: 0.74rem; color: #38bdf8; letter-spacing: 0.06em; }
+    .sys-clock { font-size: 0.72rem; color: #94a3b8; }
+    .code-body { padding: 1.15rem 1.2rem; line-height: 1.8; overflow-x: auto; counter-reset: line; }
+    .code-line { display: block; }
+    .code-line::before {
+      counter-increment: line;
+      content: counter(line);
+      display: inline-block;
+      width: 1.6rem;
+      margin-right: 0.8rem;
+      color: rgba(148, 163, 184, 0.4);
+      text-align: right;
+      user-select: none;
+    }
     .kw { color: #c084fc; } .fn { color: #38bdf8; } .str { color: #4ade80; } .cm { color: #64748b; }
+    .terminal-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.55rem 1rem;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(2, 6, 23, 0.65);
+    }
+    .run-btn {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #040714;
+      border: none;
+      border-radius: 6px;
+      padding: 0.3rem 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .run-btn:hover { transform: scale(1.05); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+    .terminal-out {
+      display: none;
+      padding: 0.75rem 1rem;
+      background: rgba(2, 6, 23, 0.9);
+      border-top: 1px dashed rgba(56, 189, 248, 0.25);
+      color: #4ade80;
+      font-size: 0.78rem;
+    }
+    .terminal-out.active { display: block; }
 
     .marquee-wrap {
       overflow: hidden;
@@ -515,22 +569,24 @@
       <div class="code-window">
         <div class="window-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <div class="window-title">suraj_mondal.py</div>
-          <div></div>
+          <div class="window-title">SYS://suraj_mondal.py</div>
+          <div class="sys-clock" id="digital-clock">00:00:00</div>
         </div>
         <div class="code-body">
-          <div><span class="kw">class</span> <span class="fn">SurajMondal</span>:</div>
-          <div>&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(self):</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.institute = <span class="str">"IIT Madras"</span></div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.program = <span class="str">"BS Data Science"</span></div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.level = <span class="str">"Foundation"</span></div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.traits = [</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Curious"</span>, <span class="str">"Problem Solver"</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Continuous Learner"</span></div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;]</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;self.goal = <span class="str">"Real-world impact"</span></div>
-          <div class="cm"># Ready to build & collaborate</div>
+          <span class="code-line"><span class="kw">class</span> <span class="fn">SurajMondal</span>:</span>
+          <span class="code-line">&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(self):</span>
+          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.institute = <span class="str">"IIT Madras"</span></span>
+          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.program = <span class="str">"BS Data Science"</span></span>
+          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.level = <span class="str">"Foundation"</span></span>
+          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.traits = [<span class="str">"Curious"</span>, <span class="str">"Problem Solver"</span>]</span>
+          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.goal = <span class="str">"Real-world impact"</span></span>
+          <span class="code-line cm"># Click Run to execute profile</span>
         </div>
+        <div class="terminal-bar">
+          <span style="font-size: 0.72rem; color: #22c55e;">● PYTHON 3.12 READY</span>
+          <button class="run-btn" id="run-code-btn">▶ RUN</button>
+        </div>
+        <div class="terminal-out" id="terminal-out"></div>
       </div>
     </header>
 
@@ -974,3 +1030,20 @@
   </script>
 </body>
 </html>
+/* Live Digital Clock */
+    function updateClock() {
+      const el = document.getElementById('digital-clock');
+      if (el) el.textContent = new Date().toLocaleTimeString('en-GB');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* Interactive Run Button */
+    const runBtn = document.getElementById('run-code-btn');
+    const termOut = document.getElementById('terminal-out');
+    if (runBtn && termOut) {
+      runBtn.addEventListener('click', () => {
+        termOut.classList.add('active');
+        termOut.innerHTML = '&gt; Running suraj_mondal.py...<br/>&gt; Status: Ready to build &amp; collaborate with IITM Data Science 🚀';
+      });
+    }
