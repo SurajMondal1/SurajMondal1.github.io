@@ -1028,10 +1028,15 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    /* Live Digital Clock */
+    /* Live Digital Clock & Date */
     function updateClock() {
       const el = document.getElementById('digital-clock');
-      if (el) el.textContent = new Date().toLocaleTimeString('en-GB');
+      if (el) {
+        const now = new Date();
+        const date = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const time = now.toLocaleTimeString('en-GB');
+        el.textContent = `${date} • ${time}`;
+      }
     }
     setInterval(updateClock, 1000);
     updateClock();
