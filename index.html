@@ -4,48 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suraj Mondal | Data Science Portfolio</title>
+  <meta name="description" content="Suraj Mondal — IIT Madras BS in Data Science & Applications portfolio with interactive statistics lab, live GitHub telemetry, and subtle Bengali craft motifs." />
+
+  <!-- Straight, Crisp Modern Typography: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS: Indigo Night (Dark) & Tussar Ivory (Light)
+       ========================================================================== */
     :root {
-      --bg: #040714;
-      --card: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #070b14;
+      --bg-elevated: #0d1323;
+      --card: rgba(15, 22, 38, 0.78);
+      --card-solid: #0f1626;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(217, 107, 67, 0.45);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-3: #c084fc;
-      --code-bg: #090e1f;
-      --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      --accent: #d96b43;        /* Warm Terracotta */
+      --accent-2: #eab308;      /* Marigold Gold */
+      --accent-3: #38bdf8;      /* Indigo-Cyan Telemetry */
+      --success: #22c55e;
+      --code-bg: #090e1c;
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+      --spotlight: rgba(217, 107, 67, 0.08);
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
-      --card: rgba(255, 255, 255, 0.88);
-      --border: rgba(15, 23, 42, 0.1);
-      --text: #0f172a;
+      --bg: #fbf8f3;            /* Tussar Ivory */
+      --bg-elevated: #f3ede2;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --border: rgba(30, 41, 59, 0.11);
+      --border-hover: rgba(194, 65, 12, 0.4);
+      --text: #1e293b;          /* Deep Indigo Slate */
       --muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #4f46e5;
-      --accent-3: #9333ea;
+      --accent: #c2410c;        /* Deep Terracotta */
+      --accent-2: #ca8a04;      /* Antique Gold */
+      --accent-3: #0284c7;      /* Technical Blue */
+      --success: #16a34a;
       --code-bg: #0f172a;
-      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+      --shadow: 0 16px 36px rgba(30, 41, 59, 0.08);
+      --spotlight: rgba(194, 65, 12, 0.06);
     }
 
+    /* Global Reset */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
+    /* Scroll Progress Bar */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -53,34 +73,34 @@
       height: 3px;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-      z-index: 999;
-      box-shadow: 0 0 12px var(--accent);
+      z-index: 1000;
     }
 
+    /* Cursor Spotlight & Ambient Radial Glows */
     #spotlight {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -1;
-      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.09), transparent 45%);
+      background: radial-gradient(640px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 45%);
     }
-
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.18;
+      filter: blur(110px);
+      opacity: 0.14;
       z-index: -2;
       pointer-events: none;
-      animation: drift 16s ease-in-out infinite alternate;
+      animation: drift 18s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 380px; height: 380px; background: var(--accent); top: -80px; left: -100px; }
-    .orb-2 { width: 420px; height: 420px; background: var(--accent-3); bottom: -120px; right: -100px; animation-delay: -6s; }
+    .orb-1 { width: 420px; height: 420px; background: var(--accent); top: -110px; left: -120px; }
+    .orb-2 { width: 440px; height: 440px; background: var(--accent-3); bottom: -140px; right: -120px; animation-delay: -7s; }
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.12); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
     }
 
+    /* Interactive Network + Subtle Alpona Canvas */
     #bg-canvas {
       position: fixed;
       inset: 0;
@@ -90,32 +110,63 @@
       pointer-events: none;
     }
 
+    /* ==========================================================================
+       2. STICKY GLASSMORPHIC NAVBAR & MOBILE DRAWER
+       ========================================================================== */
     nav {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
       backdrop-filter: blur(16px);
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .logo-text {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
     }
-    .logo span { color: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
-    .nav-links { display: flex; gap: 1.3rem; list-style: none; }
+    .logo-text span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      list-style: none;
+    }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -123,197 +174,351 @@
       font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--accent); }
-    .theme-btn {
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .icon-btn {
+      height: 36px;
+      padding: 0 0.75rem;
+      border-radius: 10px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      transition: border-color 0.2s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
     }
-    .theme-btn:hover { border-color: var(--accent); transform: rotate(15deg) scale(1.06); }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .kbd-hint {
+      font-size: 0.68rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--muted) 18%, transparent);
+      color: var(--muted);
+    }
+    .menu-btn {
+      display: none;
+      width: 36px;
+      padding: 0;
+      justify-content: center;
+    }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.75rem 1.5rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+    }
+    .mobile-drawer a:hover {
+      background: var(--card);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & MINIMALIST KANTHA-STITCH SECTION DIVIDERS
+       ========================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
     section { padding: 4.5rem 0; }
 
+    .kantha-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0.25rem 0;
+      opacity: 0.85;
+    }
+    .kantha-line {
+      flex: 1;
+      height: 1px;
+      border-top: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+    .kantha-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & MULTI-TAB PYTHON CONSOLE
+       ========================================================================== */
     .hero {
       min-height: 82vh;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 2.5rem;
       align-items: center;
-      padding: 4rem 0 2rem;
+      padding: 3.5rem 0 2rem;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
+      gap: 0.55rem;
+      padding: 0.42rem 0.95rem;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
       color: var(--accent);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      margin-bottom: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
     }
     .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #22c55e; box-shadow: 0 0 10px #22c55e;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(1.35); }
     }
+
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.7rem);
+      font-size: clamp(2.45rem, 5vw, 3.7rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.85rem;
     }
     .gradient-text {
       background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmer 5s linear infinite;
+      animation: shimmer 6s linear infinite;
     }
-    @keyframes shimmer {
-      to { background-position: 200% center; }
-    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
     .typing-line {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.05rem;
-      color: var(--accent-2);
+      font-size: 1.04rem;
+      color: var(--accent-3);
       min-height: 1.7rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
     .cursor {
-      display: inline-block; width: 2px; height: 1.1em;
-      background: var(--accent); vertical-align: middle; margin-left: 3px;
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 3px;
       animation: blink 0.9s infinite;
     }
     @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-    .hero-sub { color: var(--muted); font-size: 1.02rem; max-width: 540px; margin-bottom: 1.8rem; }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 540px;
+      margin-bottom: 1.9rem;
+    }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
     .btn {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.75rem 1.35rem; border-radius: 10px;
-      font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--accent), #ea580c);
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 32%, transparent);
     }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(56, 189, 248, 0.45); }
-    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
 
+    /* Multi-Tab Interactive Hero Python Console */
     .code-window {
-      position: relative;
-      background: linear-gradient(160deg, rgba(6, 12, 28, 0.95), rgba(10, 18, 40, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.2), inset 0 0 24px rgba(56, 189, 248, 0.06);
+      box-shadow: var(--shadow);
       color: #e2e8f0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      animation: floatY 5s ease-in-out infinite;
-    }
-    .code-window::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(56, 189, 248, 0.03) 0px,
-        rgba(56, 189, 248, 0.03) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      pointer-events: none;
-    }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      font-size: 0.8rem;
     }
     .window-bar {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 0.65rem 1rem;
-      background: rgba(56, 189, 248, 0.08);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      gap: 0.5rem;
     }
     .dots { display: flex; gap: 6px; align-items: center; }
     .dots span { width: 9px; height: 9px; border-radius: 50%; }
-    .dots span:nth-child(1) { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
-    .dots span:nth-child(2) { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
-    .dots span:nth-child(3) { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-    .window-title { font-size: 0.74rem; color: #38bdf8; letter-spacing: 0.06em; }
-    .sys-clock { font-size: 0.72rem; color: #94a3b8; }
-    .code-body { padding: 1.15rem 1.2rem; line-height: 1.8; overflow-x: auto; counter-reset: line; }
-    .code-line { display: block; }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #eab308; }
+    .dots span:nth-child(3) { background: #22c55e; }
+    .sys-clock { font-size: 0.72rem; color: #94a3b8; white-space: nowrap; }
+
+    .code-tabs {
+      display: flex;
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      overflow-x: auto;
+    }
+    .code-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #94a3b8;
+      padding: 0.55rem 0.95rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .code-tab:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.03); }
+    .code-tab.active {
+      color: #f8fafc;
+      background: rgba(217, 107, 67, 0.1);
+      border-bottom-color: var(--accent);
+    }
+
+    .code-body {
+      padding: 1.15rem 1.2rem;
+      line-height: 1.8;
+      overflow-x: auto;
+      min-height: 196px;
+      counter-reset: line;
+    }
+    .code-line { display: block; white-space: pre; }
     .code-line::before {
       counter-increment: line;
       content: counter(line);
       display: inline-block;
-      width: 1.6rem;
-      margin-right: 0.8rem;
-      color: rgba(148, 163, 184, 0.4);
+      width: 1.5rem;
+      margin-right: 0.85rem;
+      color: rgba(148, 163, 184, 0.35);
       text-align: right;
       user-select: none;
     }
-    .kw { color: #c084fc; } .fn { color: #38bdf8; } .str { color: #4ade80; } .cm { color: #64748b; }
+    .kw { color: #f472b6; }
+    .fn { color: #38bdf8; }
+    .str { color: #4ade80; }
+    .num { color: #eab308; }
+    .cm { color: #64748b; }
+
     .terminal-bar {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 0.55rem 1rem;
-      border-top: 1px solid rgba(56, 189, 248, 0.2);
-      background: rgba(2, 6, 23, 0.65);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(0, 0, 0, 0.32);
+      gap: 0.5rem;
     }
+    .terminal-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .copy-code-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .copy-code-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
     .run-btn {
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: #040714;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070b14;
       border: none;
       border-radius: 6px;
-      padding: 0.3rem 0.75rem;
+      padding: 0.32rem 0.8rem;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s;
     }
-    .run-btn:hover { transform: scale(1.05); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+    .run-btn:hover { transform: scale(1.04); box-shadow: 0 0 14px rgba(234, 179, 8, 0.4); }
     .terminal-out {
       display: none;
-      padding: 0.75rem 1rem;
-      background: rgba(2, 6, 23, 0.9);
-      border-top: 1px dashed rgba(56, 189, 248, 0.25);
+      padding: 0.8rem 1rem;
+      background: rgba(3, 6, 14, 0.92);
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
       color: #4ade80;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
     }
     .terminal-out.active { display: block; }
 
+    /* ==========================================================================
+       5. INFINITE TECH MARQUEE
+       ========================================================================== */
     .marquee-wrap {
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-      margin: 2rem 0 1rem;
-      padding: 0.6rem 0;
+      margin: 1.25rem 0 1rem;
+      padding: 0.55rem 0;
     }
     .marquee-track {
       display: flex;
-      gap: 1rem;
+      gap: 0.85rem;
       width: max-content;
-      animation: scrollLeft 24s linear infinite;
+      animation: scrollLeft 26s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
     @keyframes scrollLeft {
@@ -321,44 +526,69 @@
       100% { transform: translateX(-50%); }
     }
     .marquee-pill {
-      padding: 0.45rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.95rem;
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--border);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       white-space: nowrap;
     }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
 
+    /* ==========================================================================
+       6. SECTION HEADINGS & CLEAN GLASS CARDS
+       ========================================================================== */
     .sec-label {
       font-family: 'JetBrains Mono', monospace;
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       margin-bottom: 0.35rem;
     }
-    h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 2rem; letter-spacing: -0.02em; }
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 2rem;
+    }
 
-    .glass {
+    .card {
       background: var(--card);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.6rem;
+      padding: 1.65rem;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .glass:hover { border-color: rgba(56, 189, 248, 0.42); box-shadow: var(--shadow); }
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
 
+    /* ==========================================================================
+       7. ABOUT ME & LIVE GITHUB TELEMETRY STRIP
+       ========================================================================== */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
+      grid-template-columns: 1.3fr 0.9fr;
       gap: 1.5rem;
       align-items: stretch;
     }
     .about-text {
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       color: var(--text);
       line-height: 1.85;
     }
@@ -368,23 +598,35 @@
       gap: 1rem;
     }
     .mini-card {
-      background: rgba(56, 189, 248, 0.06);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.1rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       transition: transform 0.25s, border-color 0.25s;
     }
-    .mini-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .mini-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
-    .mini-card h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .mini-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
+    .mini-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .mini-card h4 { font-size: 0.94rem; font-weight: 700; margin-bottom: 0.2rem; }
     .mini-card p { font-size: 0.8rem; color: var(--muted); }
 
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 1rem;
       margin-top: 1.5rem;
     }
@@ -392,102 +634,613 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.2rem;
+      padding: 1.25rem;
       text-align: center;
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s;
+      transition: transform 0.25s, border-color 0.25s;
     }
-    .stat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .stat-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
     .stat-num {
-      font-size: 1.8rem; font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      font-weight: 800;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
 
-    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
-    .step-badge {
-      display: inline-block; font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.7rem;
+    /* ==========================================================================
+       8. ACADEMIC ROADMAP
+       ========================================================================== */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.3rem;
     }
-    .active-step { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.35); }
-    .next-step { background: rgba(148, 163, 184, 0.15); color: var(--muted); border: 1px solid var(--border); }
-    .timeline h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .step-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+    .active-step {
+      background: rgba(34, 197, 94, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+    }
+    .next-step {
+      background: color-mix(in srgb, var(--muted) 14%, transparent);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .timeline h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem; }
     .timeline p { font-size: 0.9rem; color: var(--muted); }
 
-    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .radar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    #radar-canvas { max-width: 100%; height: auto; }
+    /* ==========================================================================
+       9. SKILLS, ALPONA RADAR & IITM COURSEWORK TRACKER
+       ========================================================================== */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #radar-canvas {
+      max-width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+    .radar-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      min-height: 1.2rem;
+    }
     .bar-item { margin-bottom: 1.15rem; }
     .bar-item:last-child { margin-bottom: 0; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.4rem; }
-    .bar-head span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.84rem; }
-    .bar-track { height: 8px; background: rgba(148, 163, 184, 0.18); border-radius: 999px; overflow: hidden; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.42rem;
+    }
+    .bar-head span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 8px;
+      background: color-mix(in srgb, var(--muted) 18%, transparent);
+      border-radius: 999px;
+      overflow: hidden;
+    }
     .bar-fill {
-      height: 100%; width: 0; border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
-    .filter-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
-      cursor: pointer; transition: all 0.2s;
+    .coursework-bar {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
     }
-    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem; }
+    .coursework-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-right: 0.35rem;
+    }
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+    .course-pill span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* ==========================================================================
+       10. LIVE STATISTICS & PROBABILITY MINI-LAB
+       ========================================================================== */
+    .lab-card {
+      padding: 1.75rem;
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .lab-tabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+    .lab-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lab-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .lab-panel { display: none; }
+    .lab-panel.active {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .lab-canvas-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .lab-canvas-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    .slider-group label span {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .lab-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .metric-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+    .metric-box .m-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .metric-box .m-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+    .lab-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       11. FEATURED PROJECTS & LIVE GITHUB REPOS
+       ========================================================================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.6rem;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
     .project-card {
-      display: flex; flex-direction: column; justify-content: space-between;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transform-style: preserve-3d;
       will-change: transform;
     }
     .project-card.hidden { display: none; }
     .tag {
-      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-      padding: 0.22rem 0.65rem; border-radius: 999px;
-      background: rgba(129, 140, 248, 0.15); color: var(--accent-2);
-      border: 1px solid rgba(129, 140, 248, 0.3); margin-bottom: 0.8rem;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      margin-bottom: 0.85rem;
     }
-    .project-card h3 { font-size: 1.18rem; margin-bottom: 0.5rem; }
-    .project-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1.1rem; }
-    .tech-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.2rem; }
-    .tech-pill { font-size: 0.76rem; color: var(--muted); background: rgba(148, 163, 184, 0.12); padding: 0.2rem 0.6rem; border-radius: 6px; }
-    .project-links a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-right: 1rem; }
+    .project-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.1rem; }
+    .tech-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--muted) 12%, transparent);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    .project-links { display: flex; gap: 0.9rem; }
+    .project-links a {
+      color: var(--accent-3);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
     .project-links a:hover { text-decoration: underline; }
+    .inspect-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .inspect-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* Live GitHub Repositories Strip */
+    .live-repos-wrap { margin-top: 2.2rem; }
+    .live-repos-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .live-repos-head h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .live-repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .repo-mini {
+      text-decoration: none;
+      color: var(--text);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .repo-mini h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: var(--accent-3);
+    }
+    .repo-mini p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .repo-meta {
+      display: flex;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       12. CONNECT HUB, QUICK-COPY EMAIL & MESSAGE FORM
+       ========================================================================== */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
     .websites-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
     .site-card {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
       text-decoration: none;
       color: var(--text);
-      padding: 1.2rem 1.3rem;
-      position: relative;
-      overflow: hidden;
+      padding: 1.15rem;
     }
-    .site-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .site-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
     .site-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 1.3rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
       flex-shrink: 0;
     }
-    .site-info h4 { font-size: 0.98rem; margin-bottom: 0.15rem; }
-    .site-info span { font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-    .site-arrow { margin-left: auto; color: var(--accent); font-weight: 700; transition: transform 0.2s; }
-    .site-card:hover .site-arrow { transform: translate(3px, -3px); }
+    .site-info h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.1rem; }
+    .site-info span { font-size: 0.76rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .site-arrow { margin-left: auto; color: var(--muted); font-weight: 700; transition: transform 0.2s, color 0.2s; }
+    .site-card:hover .site-arrow { transform: translate(3px, -3px); color: var(--accent); }
 
+    .copy-email-bar {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .copy-email-bar code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .msg-form { display: flex; flex-direction: column; gap: 0.9rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .msg-form input,
+    .msg-form textarea {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .msg-form input:focus,
+    .msg-form textarea:focus { border-color: var(--accent); }
+    .msg-form textarea { resize: vertical; min-height: 92px; }
+    .form-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      min-height: 1.2rem;
+      color: var(--success);
+    }
+
+    /* ==========================================================================
+       13. MODALS (COMMAND PALETTE & PROJECT DETAILS) + TOAST
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 1.25rem;
+      z-index: 500;
+    }
+    .modal-overlay.open { display: grid; }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: modalIn 0.2s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Command Palette */
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+    .cmd-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+    }
+    .cmd-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Project Modal */
+    .proj-modal-body { padding: 1.5rem; }
+    .proj-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .close-btn:hover { color: var(--text); border-color: var(--accent); }
+    .proj-detail-block { margin-bottom: 1rem; }
+    .proj-detail-block h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .proj-detail-block p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card-solid);
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 600;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Back to Top & Footer */
     #top-btn {
       position: fixed;
       bottom: 24px;
@@ -496,11 +1249,11 @@
       height: 44px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
+      color: #ffffff;
       border: none;
       cursor: pointer;
       font-size: 1.15rem;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
       opacity: 0;
       pointer-events: none;
       transform: translateY(12px);
@@ -511,18 +1264,40 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 1.8rem 0;
+      padding: 2.2rem 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
     }
+    .footer-motifs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 0.85rem;
+      color: var(--accent);
+      opacity: 0.75;
+    }
 
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    @media (max-width: 860px) {
-      .hero, .about-grid, .analytics-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    @media (max-width: 900px) {
+      .hero, .about-grid, .analytics-grid, .connect-grid, .lab-panel.active {
+        grid-template-columns: 1fr;
+      }
+      .nav-links, .kbd-hint { display: none; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 540px) {
+      .websites-grid, .about-highlights, .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -533,58 +1308,102 @@
   <div class="orb orb-2"></div>
   <canvas id="bg-canvas"></canvas>
 
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
   <nav>
     <div class="nav-inner">
-      <a href="#" class="logo"><span>Suraj Mondal</span></a>
+      <a href="#" class="logo">
+        <span class="logo-emblem" aria-hidden="true">
+          <!-- Geometric Alpona Lotus Emblem -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5C14.2 6.2 14.2 9.8 12 12C9.8 9.8 9.8 6.2 12 2.5Z" />
+            <path d="M12 21.5C14.2 17.8 14.2 14.2 12 12C9.8 14.2 9.8 17.8 12 21.5Z" />
+            <path d="M2.5 12C6.2 9.8 9.8 9.8 12 12C9.8 14.2 6.2 14.2 2.5 12Z" />
+            <path d="M21.5 12C17.8 9.8 14.2 9.8 12 12C14.2 14.2 17.8 14.2 21.5 12Z" />
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="logo-text">Suraj <span>Mondal</span></span>
+      </a>
+
       <div class="nav-right">
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#journey">Journey</a></li>
           <li><a href="#analytics">Skills</a></li>
+          <li><a href="#lab">Stats Lab</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#websites">Websites</a></li>
+          <li><a href="#websites">Connect</a></li>
         </ul>
-        <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme">☀️</button>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="cmd-open-btn" type="button" aria-label="Open Command Palette">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="kbd-hint">Ctrl K</span>
+          </button>
+
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Switch to Tussar Ivory">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-label">Ivory</span>
+          </button>
+
+          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
       </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#analytics">Skills</a>
+      <a href="#lab">Stats Lab</a>
+      <a href="#projects">Projects</a>
+      <a href="#websites">Connect</a>
     </div>
   </nav>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- ======================================================================
+         HERO SECTION & MULTI-TAB PYTHON CONSOLE
+         ====================================================================== -->
     <header class="hero">
       <div>
-        <div class="badge"><span class="dot"></span> IIT Madras • BS Data Science & Applications</div>
+        <div class="badge"><span class="dot"></span> IIT Madras • BS Data Science &amp; Applications</div>
         <h1>Hi, I'm <span class="gradient-text">Suraj Mondal</span>.</h1>
         <div class="typing-line"><span id="typed-text"></span><span class="cursor"></span></div>
         <p class="hero-sub">
           Foundation Level student passionate about programming, data science, and turning curious ideas into practical solutions.
         </p>
         <div class="cta-row">
-          <a href="#about" class="btn btn-primary">About Me →</a>
+          <a href="#lab" class="btn btn-primary">Try Stats Lab →</a>
           <a href="#projects" class="btn btn-outline">View Projects</a>
-          <a href="#websites" class="btn btn-outline">My Links</a>
+          <a href="#websites" class="btn btn-outline">Connect</a>
         </div>
       </div>
 
+      <!-- Multi-Tab Interactive Hero Python Console -->
       <div class="code-window">
         <div class="window-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <div class="window-title">SYS://suraj_mondal.py</div>
           <div class="sys-clock" id="digital-clock">00:00:00</div>
         </div>
-        <div class="code-body">
-          <span class="code-line"><span class="kw">class</span> <span class="fn">SurajMondal</span>:</span>
-          <span class="code-line">&nbsp;&nbsp;<span class="kw">def</span> <span class="fn">__init__</span>(self):</span>
-          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.institute = <span class="str">"IIT Madras"</span></span>
-          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.program = <span class="str">"BS Data Science"</span></span>
-          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.level = <span class="str">"Foundation"</span></span>
-          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.traits = [<span class="str">"Curious"</span>, <span class="str">"Problem Solver"</span>]</span>
-          <span class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.goal = <span class="str">"Real-world impact"</span></span>
-          <span class="code-line cm"># Click Run to execute profile</span>
+        <div class="code-tabs" role="tablist">
+          <button class="code-tab active" type="button" data-tab="profile">suraj_mondal.py</button>
+          <button class="code-tab" type="button" data-tab="stats">iitm_stats.py</button>
+          <button class="code-tab" type="button" data-tab="mc">monte_carlo.py</button>
         </div>
+        <div class="code-body" id="code-body"></div>
         <div class="terminal-bar">
-          <span style="font-size: 0.72rem; color: #22c55e;">● PYTHON 3.12 READY</span>
-          <button class="run-btn" id="run-code-btn">▶ RUN</button>
+          <span style="font-size: 0.72rem; color: #22c55e;">● PYTHON 3.12</span>
+          <div class="terminal-actions">
+            <button class="copy-code-btn" id="copy-code-btn" type="button">Copy</button>
+            <button class="run-btn" id="run-code-btn" type="button">▶ RUN</button>
+          </div>
         </div>
         <div class="terminal-out" id="terminal-out"></div>
       </div>
@@ -593,60 +1412,83 @@
     <!-- Infinite Tech Marquee -->
     <div class="marquee-wrap">
       <div class="marquee-track">
-        <span class="marquee-pill">🐍 Python</span>
-        <span class="marquee-pill">📊 Statistics</span>
-        <span class="marquee-pill">📐 Mathematics</span>
-        <span class="marquee-pill">🧠 Computational Thinking</span>
-        <span class="marquee-pill">📈 Data Analysis</span>
-        <span class="marquee-pill">🔀 Git & GitHub</span>
-        <span class="marquee-pill">🌐 HTML & CSS</span>
-        <span class="marquee-pill">💡 Problem Solving</span>
-        <span class="marquee-pill">🐍 Python</span>
-        <span class="marquee-pill">📊 Statistics</span>
-        <span class="marquee-pill">📐 Mathematics</span>
-        <span class="marquee-pill">🧠 Computational Thinking</span>
-        <span class="marquee-pill">📈 Data Analysis</span>
-        <span class="marquee-pill">🔀 Git & GitHub</span>
-        <span class="marquee-pill">🌐 HTML & CSS</span>
-        <span class="marquee-pill">💡 Problem Solving</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Python</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Statistics</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Mathematics</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Computational Thinking</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Data Analysis</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Git &amp; GitHub</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>HTML &amp; CSS</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Problem Solving</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Python</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Statistics</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Mathematics</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Computational Thinking</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Data Analysis</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Git &amp; GitHub</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>HTML &amp; CSS</span>
+        <span class="marquee-pill"><span class="pill-dot"></span>Problem Solving</span>
       </div>
     </div>
 
-    <!-- About Me Section -->
+    <!-- Kantha Divider 1: Conch Shell -->
+    <div class="kantha-divider" aria-hidden="true">
+      <span class="kantha-line"></span>
+      <span class="kantha-icon" title="Conch Shell">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 17C4.5 13 6.5 7.5 11.5 5.5C16 3.5 20 6 19 10C18 14 14.5 17.5 9.5 18.5L5 20L6 17Z" />
+          <path d="M9.5 15C8.5 12.5 9.5 9.5 12.5 8.5C14.5 7.8 16 9.2 15.2 11.2C14.5 13 12.5 13.8 11.2 12.8" />
+        </svg>
+      </span>
+      <span class="kantha-line"></span>
+    </div>
+
+    <!-- ======================================================================
+         ABOUT ME & LIVE GITHUB TELEMETRY
+         ====================================================================== -->
     <section id="about" class="reveal">
       <div class="sec-label">// Introduction</div>
       <h2>About Me</h2>
       <div class="about-grid">
-        <div class="glass">
+        <div class="card">
           <p class="about-text">
             Hello! My name is Suraj Mondal. I am a curious and enthusiastic learner pursuing the Foundation Level of the BS Degree in Data Science and Applications at IIT Madras. I am passionate about technology, programming, and problem-solving. I enjoy learning new skills, exploring innovative ideas, and continuously improving myself. My goal is to build a strong foundation in Data Science and apply my knowledge to real-world challenges.
           </p>
         </div>
+
         <div class="about-highlights">
           <div class="mini-card">
-            <div class="mini-icon">🎓</div>
+            <div class="mini-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
             <h4>IIT Madras</h4>
             <p>BS Data Science (Foundation)</p>
           </div>
           <div class="mini-card">
-            <div class="mini-icon">💻</div>
-            <h4>Tech & Code</h4>
-            <p>Python, Web & Algorithms</p>
+            <div class="mini-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h4>Tech &amp; Code</h4>
+            <p>Python, Web &amp; Algorithms</p>
           </div>
           <div class="mini-card">
-            <div class="mini-icon">🔍</div>
+            <div class="mini-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
             <h4>Curious Mind</h4>
             <p>Exploring innovative ideas</p>
           </div>
           <div class="mini-card">
-            <div class="mini-icon">🚀</div>
+            <div class="mini-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
             <h4>Goal-Driven</h4>
             <p>Solving real-world problems</p>
           </div>
         </div>
       </div>
 
-      <!-- Live GitHub Stats -->
+      <!-- Live GitHub Stats Strip -->
       <div class="stats-strip">
         <div class="stat-card">
           <div class="stat-num" id="gh-repos">--</div>
@@ -657,52 +1499,81 @@
           <div class="stat-label">GitHub Followers</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">IITM</div>
-          <div class="stat-label">BS Data Science</div>
+          <div class="stat-num" id="gh-stars">--</div>
+          <div class="stat-label">GitHub Stars</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">24/7</div>
-          <div class="stat-label">Learning Mode</div>
+          <div class="stat-num">IITM</div>
+          <div class="stat-label">BS Data Science</div>
         </div>
       </div>
     </section>
 
-    <!-- Academic Roadmap -->
+    <!-- Kantha Divider 2: Bankura Terracotta Horse -->
+    <div class="kantha-divider" aria-hidden="true">
+      <span class="kantha-line"></span>
+      <span class="kantha-icon" title="Bankura Terracotta Horse">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3L16.5 5.5L19 6.5L17 9L15.5 12.5H9.5L7.5 10.5L5.5 12" />
+          <path d="M9.5 12.5L8.5 20M15.5 12.5L16.5 20M15 3L13.5 6L13.5 10" />
+        </svg>
+      </span>
+      <span class="kantha-line"></span>
+    </div>
+
+    <!-- ======================================================================
+         ACADEMIC ROADMAP
+         ====================================================================== -->
     <section id="journey" class="reveal">
       <div class="sec-label">// Academic Roadmap</div>
       <h2>IITM BS Data Science Journey</h2>
       <div class="timeline">
-        <div class="glass">
+        <div class="card">
           <span class="step-badge active-step">● Current Level</span>
           <h3>Foundation Level</h3>
-          <p>Building core mastery in Python, Statistics I & II, Mathematics I & II, and Computational Thinking.</p>
+          <p>Building core mastery in Python, Statistics I &amp; II, Mathematics I &amp; II, and Computational Thinking.</p>
         </div>
-        <div class="glass">
+        <div class="card">
           <span class="step-badge next-step">Next Milestone</span>
           <h3>Diploma Level</h3>
           <p>Machine Learning, DBMS, Modern Application Development, and Business Data Management.</p>
         </div>
-        <div class="glass">
+        <div class="card">
           <span class="step-badge next-step">Final Goal</span>
           <h3>BS Degree Level</h3>
-          <p>Deep Learning, AI, Big Data Analytics, and real-world industry capstone projects.</p>
+          <p>Deep Learning, AI, Big Data Analytics, and Industry Capstone Projects.</p>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
+    <!-- Kantha Divider 3: Woven Hand Fan -->
+    <div class="kantha-divider" aria-hidden="true">
+      <span class="kantha-line"></span>
+      <span class="kantha-icon" title="Woven Hand Fan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="10" r="6.5" />
+          <path d="M12 3.5V16.5M5.5 10H18.5M12 16.5V21.5" />
+        </svg>
+      </span>
+      <span class="kantha-line"></span>
+    </div>
+
+    <!-- ======================================================================
+         SKILLS, ALPONA RADAR & IITM COURSEWORK
+         ====================================================================== -->
     <section id="analytics" class="reveal">
       <div class="sec-label">// Graphical Analytics</div>
-      <h2>Skills & Technical Proficiency</h2>
+      <h2>Skills &amp; Technical Proficiency</h2>
 
       <div class="analytics-grid">
-        <div class="glass radar-wrap">
-          <h3 style="margin-bottom: 0.8rem; font-size: 1.05rem;">Core Competency Radar</h3>
+        <div class="card radar-wrap">
+          <h3 style="margin-bottom: 0.65rem; font-size: 1.05rem;">Core Competency Radar</h3>
           <canvas id="radar-canvas" width="320" height="300"></canvas>
+          <div class="radar-hint" id="radar-hint">Hover over any vertex to inspect score</div>
         </div>
 
-        <div class="glass">
-          <h3 style="margin-bottom: 1.2rem; font-size: 1.05rem;">Technical Proficiency</h3>
+        <div class="card">
+          <h3 style="margin-bottom: 1.25rem; font-size: 1.05rem;">Technical Proficiency</h3>
           <div class="bar-item">
             <div class="bar-head"><span>Python Programming</span><span>85%</span></div>
             <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
@@ -720,27 +1591,140 @@
             <div class="bar-track"><div class="bar-fill" data-width="88%"></div></div>
           </div>
           <div class="bar-item">
-            <div class="bar-head"><span>Git, GitHub & Web Basics</span><span>78%</span></div>
+            <div class="bar-head"><span>Git, GitHub &amp; Web Basics</span><span>78%</span></div>
             <div class="bar-track"><div class="bar-fill" data-width="78%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IITM Foundation Coursework Tracker -->
+      <div class="coursework-bar">
+        <span class="coursework-label">IITM FOUNDATION TRACK:</span>
+        <span class="course-pill"><span></span>Python</span>
+        <span class="course-pill"><span></span>Statistics I</span>
+        <span class="course-pill"><span></span>Statistics II</span>
+        <span class="course-pill"><span></span>Mathematics I</span>
+        <span class="course-pill"><span></span>Mathematics II</span>
+        <span class="course-pill"><span></span>Computational Thinking</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LIVE STATISTICS & PROBABILITY MINI-LAB
+         ====================================================================== -->
+    <section id="lab" class="reveal">
+      <div class="sec-label">// Interactive Playground</div>
+      <h2>Live Statistics &amp; Probability Mini-Lab</h2>
+
+      <div class="card lab-card">
+        <div class="lab-header">
+          <div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 0.2rem;">Explore Data Science Concepts Live</h3>
+            <p style="font-size: 0.86rem; color: var(--muted);">Interactive HTML5 Canvas simulations built with vanilla JavaScript.</p>
+          </div>
+          <div class="lab-tabs" role="tablist">
+            <button class="lab-tab active" type="button" data-lab="normal">Normal Distribution</button>
+            <button class="lab-tab" type="button" data-lab="pi">Monte Carlo π</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Normal Distribution Simulator -->
+        <div class="lab-panel active" id="lab-normal">
+          <div class="lab-canvas-wrap">
+            <canvas id="normal-canvas" width="580" height="290"></canvas>
+          </div>
+          <div class="lab-controls">
+            <div class="slider-group">
+              <label>Mean (μ) <span id="val-mu">0.0</span></label>
+              <input type="range" id="slider-mu" min="-2.5" max="2.5" step="0.1" value="0" />
+            </div>
+            <div class="slider-group">
+              <label>Std Dev (σ) <span id="val-sigma">1.0</span></label>
+              <input type="range" id="slider-sigma" min="0.4" max="2.0" step="0.1" value="1" />
+            </div>
+            <div class="slider-group">
+              <label>Sample Size (N) <span id="val-n">400</span></label>
+              <input type="range" id="slider-n" min="50" max="1500" step="50" value="400" />
+            </div>
+            <div class="lab-metrics">
+              <div class="metric-box">
+                <div class="m-label">SAMPLE MEAN</div>
+                <div class="m-val" id="out-mean">0.00</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">SAMPLE SD</div>
+                <div class="m-val" id="out-sd">1.00</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="resample-btn" type="button">↻ Resample Distribution</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Monte Carlo Pi Estimator -->
+        <div class="lab-panel" id="lab-pi">
+          <div class="lab-canvas-wrap">
+            <canvas id="pi-canvas" width="320" height="320" style="max-width: 320px;"></canvas>
+          </div>
+          <div class="lab-controls">
+            <p style="font-size: 0.86rem; color: var(--muted);">
+              Randomly drop points into a unit square. The ratio of points inside the inscribed quarter-circle approximates <strong>π / 4</strong>.
+            </p>
+            <div class="lab-metrics">
+              <div class="metric-box">
+                <div class="m-label">ESTIMATED π</div>
+                <div class="m-val" id="pi-est">0.0000</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">ERROR %</div>
+                <div class="m-val" id="pi-err">--</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">INSIDE CIRCLE</div>
+                <div class="m-val" id="pi-in">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">TOTAL POINTS</div>
+                <div class="m-val" id="pi-total">0</div>
+              </div>
+            </div>
+            <div class="lab-btn-row">
+              <button class="btn btn-primary btn-sm" id="pi-drop-500" type="button">+ Drop 500 Points</button>
+              <button class="btn btn-outline btn-sm" id="pi-drop-2000" type="button">+2,000</button>
+              <button class="btn btn-outline btn-sm" id="pi-reset" type="button">Reset</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
+    <!-- Kantha Divider 4: Ektara -->
+    <div class="kantha-divider" aria-hidden="true">
+      <span class="kantha-line"></span>
+      <span class="kantha-icon" title="Ektara">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="17.5" r="3.8" />
+          <path d="M9.2 14.5L10.6 3.5M14.8 14.5L13.4 3.5M12 3.5V17.5M9.8 5H14.2" />
+        </svg>
+      </span>
+      <span class="kantha-line"></span>
+    </div>
+
+    <!-- ======================================================================
+         FEATURED PROJECTS & LIVE GITHUB REPOSITORIES
+         ====================================================================== -->
     <section id="projects" class="reveal">
       <div class="sec-label">// Selected Work</div>
       <h2>Featured Projects</h2>
 
       <div class="filter-row">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="data">Data Science</button>
-        <button class="filter-btn" data-filter="python">Python</button>
-        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="data">Data Science</button>
+        <button class="filter-btn" type="button" data-filter="python">Python</button>
+        <button class="filter-btn" type="button" data-filter="web">Web</button>
       </div>
 
       <div class="projects-grid">
-        <article class="glass project-card tilt-card" data-category="data">
+        <article class="card project-card tilt-card" data-category="data">
           <div>
             <span class="tag">Data Science</span>
             <h3>Exploratory Statistical Analysis</h3>
@@ -751,12 +1735,15 @@
               <span class="tech-pill">Probability</span>
             </div>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/SurajMondal1" target="_blank">View Code →</a>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer">View Code →</a>
+            </div>
+            <button class="inspect-btn" type="button" data-project="eda">Inspect Details</button>
           </div>
         </article>
 
-        <article class="glass project-card tilt-card" data-category="python">
+        <article class="card project-card tilt-card" data-category="python">
           <div>
             <span class="tag">Python</span>
             <h3>Python Problem-Solving Suite</h3>
@@ -767,14 +1754,17 @@
               <span class="tech-pill">Git</span>
             </div>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/SurajMondal1" target="_blank">View Code →</a>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer">View Code →</a>
+            </div>
+            <button class="inspect-btn" type="button" data-project="python">Inspect Details</button>
           </div>
         </article>
 
-        <article class="glass project-card tilt-card" data-category="web">
+        <article class="card project-card tilt-card" data-category="web">
           <div>
-            <span class="tag">Web & Viz</span>
+            <span class="tag">Web &amp; Viz</span>
             <h3>Interactive Data Portfolio</h3>
             <p>Animated personal portfolio hosted on GitHub Pages with live GitHub API stats, 3D tilt cards, and HTML5 Canvas graphics.</p>
             <div class="tech-row">
@@ -783,273 +1773,895 @@
               <span class="tech-pill">JavaScript</span>
             </div>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank">View Code →</a>
-            <a href="https://surajmondal1.github.io" target="_blank">Live Site ↗</a>
+          <div class="project-footer">
+            <div class="project-links">
+              <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank" rel="noopener noreferrer">View Code →</a>
+              <a href="https://surajmondal1.github.io" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+            </div>
+            <button class="inspect-btn" type="button" data-project="portfolio">Inspect Details</button>
           </div>
         </article>
       </div>
+
+      <!-- Live GitHub Repositories Strip -->
+      <div class="live-repos-wrap">
+        <div class="live-repos-head">
+          <h3><span class="dot"></span> Latest Live GitHub Repositories</h3>
+          <a href="https://github.com/SurajMondal1?tab=repositories" target="_blank" rel="noopener noreferrer" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); text-decoration: none;">All Repos ↗</a>
+        </div>
+        <div class="live-repos-grid" id="live-repos-grid">
+          <div class="card repo-mini">
+            <h4>Loading repositories...</h4>
+            <p>Fetching live public repositories from @SurajMondal1 on GitHub.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Websites & Coding Profiles Hub -->
+    <!-- Kantha Divider 5: Terracotta Clay Tea Cup -->
+    <div class="kantha-divider" aria-hidden="true">
+      <span class="kantha-line"></span>
+      <span class="kantha-icon" title="Terracotta Clay Tea Cup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 11H17L15 20H9L7 11Z" />
+          <path d="M10 8C10 7 11 6.5 11 5.5M14 8C14 7 15 6.5 15 5.5" />
+        </svg>
+      </span>
+      <span class="kantha-line"></span>
+    </div>
+
+    <!-- ======================================================================
+         CONNECT HUB, QUICK-COPY EMAIL & MESSAGE FORM
+         ====================================================================== -->
     <section id="websites" class="reveal">
-      <div class="sec-label">// Profiles & Websites</div>
+      <div class="sec-label">// Profiles &amp; Direct Contact</div>
       <h2>Connect With Me Across the Web</h2>
-      <div class="websites-grid">
-        <a href="https://github.com/SurajMondal1" target="_blank" class="glass site-card">
-          <div class="site-icon">🐙</div>
-          <div class="site-info"><h4>GitHub</h4><span>@SurajMondal1</span></div>
-          <span class="site-arrow">↗</span>
-        </a>
-        <a href="https://linkedin.com/in/surajmondal1" target="_blank" class="glass site-card">
-          <div class="site-icon">💼</div>
-          <div class="site-info"><h4>LinkedIn</h4><span>Professional Profile</span></div>
-          <span class="site-arrow">↗</span>
-        </a>
-        <a href="https://surajmondal1.github.io" target="_blank" class="glass site-card">
-          <div class="site-icon">🌐</div>
-          <div class="site-info"><h4>Portfolio</h4><span>surajmondal1.github.io</span></div>
-          <span class="site-arrow">↗</span>
-        </a>
-        <a href="mailto:surajmofficial@hotmail.com" class="glass site-card">
-          <div class="site-icon">✉️</div>
-          <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
-          <span class="site-arrow">↗</span>
-        </a>
+
+      <div class="connect-grid">
+        <div>
+          <div class="websites-grid">
+            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer" class="card site-card">
+              <div class="site-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </div>
+              <div class="site-info"><h4>GitHub</h4><span>@SurajMondal1</span></div>
+              <span class="site-arrow">↗</span>
+            </a>
+
+            <a href="https://linkedin.com/in/surajmondal1" target="_blank" rel="noopener noreferrer" class="card site-card">
+              <div class="site-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div class="site-info"><h4>LinkedIn</h4><span>Professional Profile</span></div>
+              <span class="site-arrow">↗</span>
+            </a>
+
+            <a href="https://surajmondal1.github.io" target="_blank" rel="noopener noreferrer" class="card site-card">
+              <div class="site-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="site-info"><h4>Portfolio</h4><span>surajmondal1.github.io</span></div>
+              <span class="site-arrow">↗</span>
+            </a>
+
+            <a href="mailto:surajmofficial@hotmail.com" class="card site-card">
+              <div class="site-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
+              <span class="site-arrow">↗</span>
+            </a>
+          </div>
+
+          <div class="copy-email-bar">
+            <code>surajmofficial@hotmail.com</code>
+            <button class="btn btn-outline btn-sm" id="copy-email-btn" type="button">Copy Email</button>
+          </div>
+        </div>
+
+        <!-- Quick Message Form -->
+        <div class="card">
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Send a Quick Message</h3>
+          <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 1.1rem;">Have a Data Science idea, project, or collaboration in mind?</p>
+          <form class="msg-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <input type="text" id="msg-name" placeholder="Your Name" required />
+              <input type="email" id="msg-email" placeholder="Your Email" required />
+            </div>
+            <textarea id="msg-body" placeholder="Write your message here..." required></textarea>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" type="submit">Send Message →</button>
+              <span class="form-status" id="form-status"></span>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <button id="top-btn" aria-label="Back to top">↑</button>
+  <!-- Command Palette Modal -->
+  <div class="modal-overlay" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-box">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmd-input" placeholder="Type a command or jump to a section..." autocomplete="off" />
+        <button class="close-btn" id="cmd-close-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Project Details Modal -->
+  <div class="modal-overlay" id="proj-modal" role="dialog" aria-modal="true" aria-label="Project Details">
+    <div class="modal-box">
+      <div class="proj-modal-body" id="proj-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <button id="top-btn" type="button" aria-label="Back to top">↑</button>
 
   <footer>
-    <div class="container">© 2026 Suraj Mondal • IIT Madras BS in Data Science & Applications</div>
+    <div class="container">
+      <div class="footer-motifs" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3C14 6.5 14 9.5 12 12C10 9.5 10 6.5 12 3Z"/><path d="M12 21C14 17.5 14 14.5 12 12C10 14.5 10 17.5 12 21Z"/><path d="M3 12C6.5 10 9.5 10 12 12C9.5 14 6.5 14 3 12Z"/><path d="M21 12C17.5 10 14.5 10 12 12C14.5 14 17.5 14 21 12Z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 17C4.5 13 6.5 7.5 11.5 5.5C16 3.5 20 6 19 10C18 14 14.5 17.5 9.5 18.5L5 20L6 17Z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 3L16.5 5.5L19 6.5L17 9L15.5 12.5H9.5L7.5 10.5L5.5 12"/><path d="M9.5 12.5L8.5 20M15.5 12.5L16.5 20"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 11H17L15 20H9L7 11Z"/><path d="M10 8C10 7 11 6.5 11 5.5M14 8C14 7 15 6.5 15 5.5"/></svg>
+      </div>
+      <div>© 2026 Suraj Mondal • IIT Madras BS in Data Science &amp; Applications</div>
+    </div>
   </footer>
 
+  <!-- ========================================================================
+       JAVASCRIPT: INTERACTIVE FEATURES, STATS LAB, COMMAND PALETTE & CANVAS
+       ======================================================================== -->
   <script>
-    const progressBar = document.getElementById('scroll-progress');
-    const topBtn = document.getElementById('top-btn');
-    window.addEventListener('scroll', () => {
-      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-      progressBar.style.width = scrolled + '%';
-      topBtn.classList.toggle('show', window.scrollY > 400);
-    });
-    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    (function () {
+      'use strict';
 
-    const spotlight = document.getElementById('spotlight');
-    window.addEventListener('mousemove', e => {
-      spotlight.style.setProperty('--mx', e.clientX + 'px');
-      spotlight.style.setProperty('--my', e.clientY + 'px');
-    });
+      /* Toast Helper & Safe Clipboard Copy */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
 
-    const themeBtn = document.getElementById('theme-toggle');
-    themeBtn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      themeBtn.textContent = isDark ? '🌙' : '☀️';
-      drawRadar();
-    });
+      function copyText(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed — please copy manually');
+        }
+      }
 
-    const phrases = [
-      'IITM BS Data Science Student',
-      'Passionate Problem Solver',
-      'Python & Statistics Learner',
-      'Exploring Innovative Ideas'
-    ];
-    let pIdx = 0, cIdx = 0, deleting = false;
-    const typedEl = document.getElementById('typed-text');
-    function typeLoop() {
-      const current = phrases[pIdx];
-      typedEl.textContent = deleting ? current.slice(0, --cIdx) : current.slice(0, ++cIdx);
-      let speed = deleting ? 45 : 80;
-      if (!deleting && cIdx === current.length) { speed = 1500; deleting = true; }
-      else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 350; }
-      setTimeout(typeLoop, speed);
-    }
-    typeLoop();
-
-    function animateCount(el, target) {
-      let current = 0;
-      const step = Math.max(1, Math.ceil(target / 25));
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) { el.textContent = target; clearInterval(timer); }
-        else el.textContent = current;
-      }, 30);
-    }
-    fetch('https://api.github.com/users/SurajMondal1')
-      .then(r => r.json())
-      .then(data => {
-        if (typeof data.public_repos === 'number') animateCount(document.getElementById('gh-repos'), data.public_repos);
-        if (typeof data.followers === 'number') animateCount(document.getElementById('gh-followers'), data.followers);
-      })
-      .catch(() => {});
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('.project-card').forEach(card => {
-          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
-        });
+      /* 1. Scroll Progress & Back-to-Top */
+      const progressBar = document.getElementById('scroll-progress');
+      const topBtn = document.getElementById('top-btn');
+      window.addEventListener('scroll', () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + '%';
+        topBtn.classList.toggle('show', window.scrollY > 400);
       });
-    });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px)`;
+      /* 2. Mouse Spotlight */
+      const spotlight = document.getElementById('spotlight');
+      window.addEventListener('mousemove', (e) => {
+        spotlight.style.setProperty('--mx', e.clientX + 'px');
+        spotlight.style.setProperty('--my', e.clientY + 'px');
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+
+      /* 3. Dual Theme Toggle: Indigo Night <-> Tussar Ivory */
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function toggleTheme() {
+        const root = document.documentElement;
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeIcon.textContent = isDark ? '🌙' : '☀️';
+        themeLabel.textContent = isDark ? 'Indigo' : 'Ivory';
+        drawRadar();
+        drawNormalDist();
+        drawPiCanvas();
+      }
+      themeBtn.addEventListener('click', toggleTheme);
+
+      /* Mobile Navigation Drawer */
+      const menuBtn = document.getElementById('menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      menuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
       });
-    });
 
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height, particles = [];
-    const mouse = { x: null, y: null, radius: 135 };
+      /* 4. Hero Typing Animation */
+      const phrases = [
+        'IITM BS Data Science Student',
+        'Passionate Problem Solver',
+        'Python & Statistics Learner',
+        'Exploring Innovative Ideas'
+      ];
+      let pIdx = 0, cIdx = 0, deleting = false;
+      const typedEl = document.getElementById('typed-text');
+      function typeLoop() {
+        const current = phrases[pIdx];
+        typedEl.textContent = deleting ? current.slice(0, --cIdx) : current.slice(0, ++cIdx);
+        let speed = deleting ? 45 : 80;
+        if (!deleting && cIdx === current.length) { speed = 1500; deleting = true; }
+        else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 350; }
+        setTimeout(typeLoop, speed);
+      }
+      typeLoop();
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      const count = Math.min(72, Math.floor((width * height) / 16500));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55,
-        r: Math.random() * 2 + 1
-      }));
-    }
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-    resize();
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.5)';
-        ctx.fill();
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dist = Math.hypot(p.x - q.x, p.y - q.y);
-          if (dist < 115) {
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 115) * 0.16})`;
-            ctx.stroke();
+      /* 5. Multi-Tab Interactive Hero Python Console */
+      const codeSnippets = {
+        profile: {
+          raw: `class SurajMondal:\n  def __init__(self):\n    self.institute = "IIT Madras"\n    self.program = "BS Data Science"\n    self.level = "Foundation"\n    self.traits = ["Curious", "Problem Solver"]\n    self.goal = "Real-world impact"`,
+          html: [
+            `<span class="kw">class</span> <span class="fn">SurajMondal</span>:`,
+            `  <span class="kw">def</span> <span class="fn">__init__</span>(self):`,
+            `    self.institute = <span class="str">"IIT Madras"</span>`,
+            `    self.program = <span class="str">"BS Data Science"</span>`,
+            `    self.level = <span class="str">"Foundation"</span>`,
+            `    self.traits = [<span class="str">"Curious"</span>, <span class="str">"Problem Solver"</span>]`,
+            `    self.goal = <span class="str">"Real-world impact"</span>`,
+            `<span class="cm"># Click ▶ RUN to execute profile</span>`
+          ],
+          run: () => `> python suraj_mondal.py\n> Student: Suraj Mondal | IIT Madras (BS Data Science)\n> Status: Ready to build & collaborate 🚀`
+        },
+        stats: {
+          raw: `import statistics as st\nscores = [85, 80, 82, 88, 78]\nmean = st.mean(scores)\nsd = round(st.stdev(scores), 2)\nprint(f"Mean: {mean}% | SD: {sd}")`,
+          html: [
+            `<span class="kw">import</span> statistics <span class="kw">as</span> st`,
+            `scores = [<span class="num">85</span>, <span class="num">80</span>, <span class="num">82</span>, <span class="num">88</span>, <span class="num">78</span>]`,
+            `mean = st.<span class="fn">mean</span>(scores)`,
+            `sd = <span class="fn">round</span>(st.<span class="fn">stdev</span>(scores), <span class="num">2</span>)`,
+            `<span class="fn">print</span>(<span class="str">f"Mean: {mean}% | SD: {sd}"</span>)`,
+            `<span class="cm"># Foundation skill telemetry</span>`
+          ],
+          run: () => `> python iitm_stats.py\n> Core Competency Mean: 82.6% | Std Dev: 3.97\n> Strongest Axis: Computational Thinking (88%)`
+        },
+        mc: {
+          raw: `import random\nn = 10000\ninside = sum(1 for _ in range(n) if random.random()**2 + random.random()**2 <= 1)\nprint(f"Pi approx: {4 * inside / n:.5f}")`,
+          html: [
+            `<span class="kw">import</span> random`,
+            `n = <span class="num">10000</span>`,
+            `inside = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(n)`,
+            `  <span class="kw">if</span> random.<span class="fn">random</span>()**<span class="num">2</span> + random.<span class="fn">random</span>()**<span class="num">2</span> &lt;= <span class="num">1</span>)`,
+            `<span class="fn">print</span>(<span class="str">f"Pi approx: {4 * inside / n:.5f}"</span>)`,
+            `<span class="cm"># Live Monte Carlo simulation</span>`
+          ],
+          run: () => {
+            const n = 10000;
+            let inside = 0;
+            for (let i = 0; i < n; i++) {
+              const x = Math.random(), y = Math.random();
+              if (x * x + y * y <= 1) inside++;
+            }
+            const piEst = (4 * inside) / n;
+            const err = Math.abs(((piEst - Math.PI) / Math.PI) * 100).toFixed(2);
+            return `> python monte_carlo.py (N=10,000)\n> Estimated π = ${piEst.toFixed(5)} (Error: ${err}%)`;
           }
         }
-        if (mouse.x !== null) {
-          const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-          if (mDist < mouse.radius) {
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - mDist / mouse.radius) * 0.34})`;
-            ctx.stroke();
-          }
-        }
+      };
+
+      let activeTab = 'profile';
+      const codeBody = document.getElementById('code-body');
+      const termOut = document.getElementById('terminal-out');
+
+      function renderCodeTab(key) {
+        activeTab = key;
+        document.querySelectorAll('.code-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === key));
+        codeBody.innerHTML = codeSnippets[key].html.map((line) => `<span class="code-line">${line}</span>`).join('');
+        termOut.classList.remove('active');
       }
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
-
-    function drawRadar() {
-      const rCanvas = document.getElementById('radar-canvas');
-      const rCtx = rCanvas.getContext('2d');
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const cx = rCanvas.width / 2, cy = rCanvas.height / 2 + 6, radius = 98;
-      const labels = ['Python', 'Statistics', 'Math', 'Comp. Thinking', 'Git & Web'];
-      const values = [0.85, 0.80, 0.82, 0.88, 0.78];
-      const sides = labels.length, step = (Math.PI * 2) / sides;
-
-      rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
-      for (let level = 1; level <= 4; level++) {
-        const r = (radius / 4) * level;
-        rCtx.beginPath();
-        for (let i = 0; i <= sides; i++) {
-          const a = i * step - Math.PI / 2;
-          const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-          i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
-        }
-        rCtx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.18)';
-        rCtx.stroke();
-      }
-      rCtx.font = '12px Inter, sans-serif';
-      rCtx.fillStyle = isLight ? '#334155' : '#cbd5e1';
-      rCtx.textAlign = 'center';
-      for (let i = 0; i < sides; i++) {
-        const a = i * step - Math.PI / 2;
-        rCtx.beginPath(); rCtx.moveTo(cx, cy);
-        rCtx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-        rCtx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.18)';
-        rCtx.stroke();
-        rCtx.fillText(labels[i], cx + Math.cos(a) * (radius + 22), cy + Math.sin(a) * (radius + 16) + 4);
-      }
-      rCtx.beginPath();
-      values.forEach((v, i) => {
-        const a = i * step - Math.PI / 2;
-        const x = cx + Math.cos(a) * radius * v, y = cy + Math.sin(a) * radius * v;
-        i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
+      document.querySelectorAll('.code-tab').forEach((btn) => {
+        btn.addEventListener('click', () => renderCodeTab(btn.dataset.tab));
       });
-      rCtx.closePath();
-      rCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-      rCtx.fill();
-      rCtx.strokeStyle = '#38bdf8';
-      rCtx.lineWidth = 2;
-      rCtx.stroke();
-      values.forEach((v, i) => {
-        const a = i * step - Math.PI / 2;
-        rCtx.beginPath();
-        rCtx.arc(cx + Math.cos(a) * radius * v, cy + Math.sin(a) * radius * v, 4, 0, Math.PI * 2);
-        rCtx.fillStyle = '#818cf8';
-        rCtx.fill();
-      });
-    }
-    drawRadar();
+      renderCodeTab('profile');
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          entry.target.querySelectorAll('.bar-fill').forEach(bar => {
-            bar.style.width = bar.dataset.width;
-          });
-        }
+      document.getElementById('copy-code-btn').addEventListener('click', () => {
+        copyText(codeSnippets[activeTab].raw, 'Code snippet copied to clipboard');
       });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    /* Live Digital Clock & Date */
-    function updateClock() {
-      const el = document.getElementById('digital-clock');
-      if (el) {
+      document.getElementById('run-code-btn').addEventListener('click', () => {
+        termOut.classList.add('active');
+        termOut.textContent = codeSnippets[activeTab].run();
+      });
+
+      function updateClock() {
         const now = new Date();
         const date = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
         const time = now.toLocaleTimeString('en-GB');
-        el.textContent = `${date} • ${time}`;
+        document.getElementById('digital-clock').textContent = `${date} • ${time}`;
       }
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+      setInterval(updateClock, 1000);
+      updateClock();
 
-    /* Interactive Run Button */
-    const runBtn = document.getElementById('run-code-btn');
-    const termOut = document.getElementById('terminal-out');
-    if (runBtn && termOut) {
-      runBtn.addEventListener('click', () => {
-        termOut.classList.add('active');
-        termOut.innerHTML = '&gt; Running suraj_mondal.py...<br/>&gt; Status: Ready to build &amp; collaborate with IITM Data Science 🚀';
+      /* 6. Live GitHub API Stats & Repositories */
+      function animateCount(el, target) {
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 24));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { el.textContent = target; clearInterval(timer); }
+          else el.textContent = current;
+        }, 28);
+      }
+
+      fetch('https://api.github.com/users/SurajMondal1')
+        .then((r) => r.json())
+        .then((data) => {
+          if (typeof data.public_repos === 'number') animateCount(document.getElementById('gh-repos'), data.public_repos);
+          if (typeof data.followers === 'number') animateCount(document.getElementById('gh-followers'), data.followers);
+        })
+        .catch(() => {
+          document.getElementById('gh-repos').textContent = '5+';
+          document.getElementById('gh-followers').textContent = '10+';
+        });
+
+      const reposGrid = document.getElementById('live-repos-grid');
+      fetch('https://api.github.com/users/SurajMondal1/repos?sort=updated&per_page=3')
+        .then((r) => r.json())
+        .then((repos) => {
+          if (!Array.isArray(repos) || repos.length === 0) throw new Error('Empty');
+          const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+          animateCount(document.getElementById('gh-stars'), totalStars);
+          reposGrid.innerHTML = repos.map((r) => `
+            <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="card repo-mini">
+              <div>
+                <h4>${r.name}</h4>
+                <p>${r.description ? r.description : 'IIT Madras Data Science & Programming repository.'}</p>
+              </div>
+              <div class="repo-meta">
+                <span>● ${r.language || 'Code'}</span>
+                <span>★ ${r.stargazers_count || 0}</span>
+                <span>⑂ ${r.forks_count || 0}</span>
+              </div>
+            </a>
+          `).join('');
+        })
+        .catch(() => {
+          document.getElementById('gh-stars').textContent = '★';
+          reposGrid.innerHTML = `
+            <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank" rel="noopener noreferrer" class="card repo-mini">
+              <div><h4>SurajMondal1.github.io</h4><p>Personal Data Science portfolio hosted on GitHub Pages.</p></div>
+              <div class="repo-meta"><span>● HTML/CSS/JS</span><span>Live ↗</span></div>
+            </a>
+            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer" class="card repo-mini">
+              <div><h4>IITM-Python-Practice</h4><p>Algorithms, recursion utilities, and statistical exercises.</p></div>
+              <div class="repo-meta"><span>● Python</span><span>GitHub ↗</span></div>
+            </a>
+          `;
+        });
+
+      /* 7. Interactive Core Competency Radar (with Subtle Alpona Rings & Hover Highlight) */
+      const rCanvas = document.getElementById('radar-canvas');
+      const rCtx = rCanvas.getContext('2d');
+      const radarHint = document.getElementById('radar-hint');
+      const radarLabels = ['Python', 'Statistics', 'Math', 'Comp. Thinking', 'Git & Web'];
+      const radarValues = [0.85, 0.80, 0.82, 0.88, 0.78];
+      let hoveredAxis = -1;
+
+      function drawRadar() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const cx = rCanvas.width / 2, cy = rCanvas.height / 2 + 6, radius = 98;
+        const sides = radarLabels.length, step = (Math.PI * 2) / sides;
+
+        rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+
+        // Ultra-subtle Alpona lotus petals behind radar
+        rCtx.save();
+        rCtx.translate(cx, cy);
+        for (let i = 0; i < 10; i++) {
+          rCtx.save();
+          rCtx.rotate((i * Math.PI * 2) / 10);
+          rCtx.beginPath();
+          rCtx.moveTo(0, 0);
+          rCtx.quadraticCurveTo(radius * 0.24, radius * 0.52, 0, radius * 0.94);
+          rCtx.quadraticCurveTo(-radius * 0.24, radius * 0.52, 0, 0);
+          rCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.08)' : 'rgba(217, 107, 67, 0.1)';
+          rCtx.stroke();
+          rCtx.restore();
+        }
+        rCtx.restore();
+
+        // Concentric Grid
+        const gridColor = isLight ? 'rgba(30, 41, 59, 0.12)' : 'rgba(148, 163, 184, 0.16)';
+        for (let level = 1; level <= 4; level++) {
+          const r = (radius / 4) * level;
+          rCtx.beginPath();
+          for (let i = 0; i <= sides; i++) {
+            const a = i * step - Math.PI / 2;
+            const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+            i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
+          }
+          rCtx.strokeStyle = gridColor;
+          rCtx.stroke();
+        }
+
+        // Spokes & Labels
+        rCtx.font = '12px Inter, sans-serif';
+        rCtx.textAlign = 'center';
+        for (let i = 0; i < sides; i++) {
+          const a = i * step - Math.PI / 2;
+          rCtx.beginPath();
+          rCtx.moveTo(cx, cy);
+          rCtx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+          rCtx.strokeStyle = gridColor;
+          rCtx.stroke();
+          rCtx.fillStyle = hoveredAxis === i ? '#d96b43' : (isLight ? '#334155' : '#cbd5e1');
+          rCtx.fillText(radarLabels[i], cx + Math.cos(a) * (radius + 24), cy + Math.sin(a) * (radius + 17) + 4);
+        }
+
+        // Data Polygon
+        rCtx.beginPath();
+        radarValues.forEach((v, i) => {
+          const a = i * step - Math.PI / 2;
+          const x = cx + Math.cos(a) * radius * v, y = cy + Math.sin(a) * radius * v;
+          i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
+        });
+        rCtx.closePath();
+        rCtx.fillStyle = isLight ? 'rgba(194, 65, 12, 0.18)' : 'rgba(217, 107, 67, 0.24)';
+        rCtx.fill();
+        rCtx.strokeStyle = isLight ? '#c2410c' : '#d96b43';
+        rCtx.lineWidth = 2;
+        rCtx.stroke();
+
+        // Vertices
+        radarValues.forEach((v, i) => {
+          const a = i * step - Math.PI / 2;
+          const x = cx + Math.cos(a) * radius * v, y = cy + Math.sin(a) * radius * v;
+          rCtx.beginPath();
+          rCtx.arc(x, y, hoveredAxis === i ? 6.5 : 4.2, 0, Math.PI * 2);
+          rCtx.fillStyle = hoveredAxis === i ? '#eab308' : '#38bdf8';
+          rCtx.fill();
+        });
+      }
+
+      rCanvas.addEventListener('mousemove', (e) => {
+        const rect = rCanvas.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (rCanvas.width / rect.width);
+        const my = (e.clientY - rect.top) * (rCanvas.height / rect.height);
+        const cx = rCanvas.width / 2, cy = rCanvas.height / 2 + 6, radius = 98;
+        const step = (Math.PI * 2) / radarLabels.length;
+        let found = -1;
+        radarValues.forEach((v, i) => {
+          const a = i * step - Math.PI / 2;
+          const vx = cx + Math.cos(a) * radius * v, vy = cy + Math.sin(a) * radius * v;
+          if (Math.hypot(mx - vx, my - vy) < 18) found = i;
+        });
+        if (found !== hoveredAxis) {
+          hoveredAxis = found;
+          radarHint.textContent = found >= 0 ? `${radarLabels[found]}: ${Math.round(radarValues[found] * 100)}%` : 'Hover over any vertex to inspect score';
+          drawRadar();
+        }
       });
-    }
+
+      /* 8. Live Statistics & Probability Mini-Lab */
+      document.querySelectorAll('.lab-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.lab-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.lab-panel').forEach((p) => p.classList.remove('active'));
+          document.getElementById('lab-' + btn.dataset.lab).classList.add('active');
+        });
+      });
+
+      // Normal Distribution Simulator
+      const nCanvas = document.getElementById('normal-canvas');
+      const nCtx = nCanvas.getContext('2d');
+      const sMu = document.getElementById('slider-mu');
+      const sSigma = document.getElementById('slider-sigma');
+      const sN = document.getElementById('slider-n');
+
+      function randNormal() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      function drawNormalDist() {
+        const mu = parseFloat(sMu.value);
+        const sigma = parseFloat(sSigma.value);
+        const n = parseInt(sN.value, 10);
+        document.getElementById('val-mu').textContent = mu.toFixed(1);
+        document.getElementById('val-sigma').textContent = sigma.toFixed(1);
+        document.getElementById('val-n').textContent = n;
+
+        const samples = [];
+        for (let i = 0; i < n; i++) samples.push(mu + sigma * randNormal());
+        const sampleMean = samples.reduce((a, b) => a + b, 0) / n;
+        const sampleVar = samples.reduce((a, b) => a + (b - sampleMean) ** 2, 0) / (n - 1);
+        document.getElementById('out-mean').textContent = sampleMean.toFixed(2);
+        document.getElementById('out-sd').textContent = Math.sqrt(sampleVar).toFixed(2);
+
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const w = nCanvas.width, h = nCanvas.height, pad = 28;
+        const minX = -6, maxX = 6, bins = 36;
+        const binWidth = (maxX - minX) / bins;
+        const counts = new Array(bins).fill(0);
+        samples.forEach((x) => {
+          const idx = Math.floor((x - minX) / binWidth);
+          if (idx >= 0 && idx < bins) counts[idx]++;
+        });
+
+        const pdf = (x) => (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+        const maxY = Math.max(pdf(mu), ...counts.map((c) => c / (n * binWidth))) * 1.15;
+
+        nCtx.clearRect(0, 0, w, h);
+
+        // Axis
+        nCtx.strokeStyle = isLight ? 'rgba(30,41,59,0.2)' : 'rgba(148,163,184,0.25)';
+        nCtx.beginPath();
+        nCtx.moveTo(pad, h - pad);
+        nCtx.lineTo(w - pad, h - pad);
+        nCtx.stroke();
+
+        // Histogram Bars
+        const plotW = w - pad * 2, plotH = h - pad * 2;
+        counts.forEach((c, i) => {
+          const density = c / (n * binWidth);
+          const bh = (density / maxY) * plotH;
+          const bx = pad + (i / bins) * plotW;
+          const bw = plotW / bins - 2;
+          nCtx.fillStyle = isLight ? 'rgba(2, 132, 199, 0.25)' : 'rgba(56, 189, 248, 0.26)';
+          nCtx.fillRect(bx, h - pad - bh, bw, bh);
+        });
+
+        // Smooth Bell Curve
+        nCtx.beginPath();
+        for (let px = 0; px <= plotW; px += 2) {
+          const x = minX + (px / plotW) * (maxX - minX);
+          const y = pdf(x);
+          const py = h - pad - (y / maxY) * plotH;
+          px === 0 ? nCtx.moveTo(pad + px, py) : nCtx.lineTo(pad + px, py);
+        }
+        nCtx.strokeStyle = isLight ? '#c2410c' : '#d96b43';
+        nCtx.lineWidth = 2.5;
+        nCtx.stroke();
+      }
+
+      [sMu, sSigma, sN].forEach((el) => el.addEventListener('input', drawNormalDist));
+      document.getElementById('resample-btn').addEventListener('click', drawNormalDist);
+
+      // Monte Carlo Pi Estimator
+      const piCanvas = document.getElementById('pi-canvas');
+      const piCtx = piCanvas.getContext('2d');
+      let piPoints = [], piInside = 0;
+
+      function drawPiCanvas() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const s = piCanvas.width;
+        piCtx.clearRect(0, 0, s, s);
+
+        // Quarter Circle Arc
+        piCtx.beginPath();
+        piCtx.arc(0, s, s, -Math.PI / 2, 0);
+        piCtx.strokeStyle = isLight ? '#c2410c' : '#eab308';
+        piCtx.lineWidth = 2;
+        piCtx.stroke();
+
+        piPoints.forEach((pt) => {
+          piCtx.fillStyle = pt.in ? '#22c55e' : '#d96b43';
+          piCtx.fillRect(pt.x * s, (1 - pt.y) * s, 2.2, 2.2);
+        });
+      }
+
+      function dropPiPoints(count) {
+        for (let i = 0; i < count; i++) {
+          const x = Math.random(), y = Math.random();
+          const inside = x * x + y * y <= 1;
+          if (inside) piInside++;
+          piPoints.push({ x, y, in: inside });
+        }
+        const total = piPoints.length;
+        const est = (4 * piInside) / total;
+        const err = Math.abs(((est - Math.PI) / Math.PI) * 100);
+        document.getElementById('pi-est').textContent = est.toFixed(4);
+        document.getElementById('pi-err').textContent = err.toFixed(2) + '%';
+        document.getElementById('pi-in').textContent = piInside.toLocaleString();
+        document.getElementById('pi-total').textContent = total.toLocaleString();
+        drawPiCanvas();
+      }
+
+      document.getElementById('pi-drop-500').addEventListener('click', () => dropPiPoints(500));
+      document.getElementById('pi-drop-2000').addEventListener('click', () => dropPiPoints(2000));
+      document.getElementById('pi-reset').addEventListener('click', () => {
+        piPoints = []; piInside = 0;
+        document.getElementById('pi-est').textContent = '0.0000';
+        document.getElementById('pi-err').textContent = '--';
+        document.getElementById('pi-in').textContent = '0';
+        document.getElementById('pi-total').textContent = '0';
+        drawPiCanvas();
+      });
+
+      /* 9. Project Filters, 3D Tilt & Details Modal */
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.project-card').forEach((card) => {
+            card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+          });
+        });
+      });
+
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+        });
+      });
+
+      const projectDetails = {
+        eda: {
+          title: 'Exploratory Statistical Analysis',
+          tag: 'Data Science',
+          problem: 'Raw structured datasets often hide skewness, outliers, and variance anomalies that distort downstream analysis.',
+          approach: 'Built Python workflows applying descriptive statistics, probability distributions, and variance decomposition to surface clean insights.',
+          learnings: 'Strengthened intuition for choosing robust statistical measures and communicating quantitative findings clearly.',
+          repo: 'https://github.com/SurajMondal1'
+        },
+        python: {
+          title: 'Python Problem-Solving Suite',
+          tag: 'Python',
+          problem: 'Developing strong algorithmic thinking requires consistent practice across recursion, data structures, and edge-case handling.',
+          approach: 'Curated a modular suite of clean, well-documented Python scripts and utilities developed alongside IITM Foundation coursework.',
+          learnings: 'Improved time/space complexity awareness, clean function decomposition, and Git version-control discipline.',
+          repo: 'https://github.com/SurajMondal1'
+        },
+        portfolio: {
+          title: 'Interactive Data Portfolio',
+          tag: 'Web & Viz',
+          problem: 'Static resumes rarely demonstrate live coding, data visualization, or interactive statistical intuition.',
+          approach: 'Engineered a zero-dependency single-file GitHub Pages site featuring HTML5 Canvas simulations, live GitHub API telemetry, and a Ctrl+K Command Palette.',
+          learnings: 'Mastered Canvas rendering loops, responsive CSS architecture, and blending cultural motifs with modern engineering UI.',
+          repo: 'https://github.com/SurajMondal1/SurajMondal1.github.io'
+        }
+      };
+
+      const projModal = document.getElementById('proj-modal');
+      const projContent = document.getElementById('proj-modal-content');
+      document.querySelectorAll('.inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = projectDetails[btn.dataset.project];
+          projContent.innerHTML = `
+            <div class="proj-modal-head">
+              <div>
+                <span class="tag">${p.tag}</span>
+                <h3 style="font-size: 1.25rem;">${p.title}</h3>
+              </div>
+              <button class="close-btn" id="proj-close-btn" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="proj-detail-block"><h4>Problem Statement</h4><p>${p.problem}</p></div>
+            <div class="proj-detail-block"><h4>Technical Approach</h4><p>${p.approach}</p></div>
+            <div class="proj-detail-block"><h4>Key Learnings</h4><p>${p.learnings}</p></div>
+            <div style="margin-top: 1.25rem;">
+              <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Repository on GitHub ↗</a>
+            </div>
+          `;
+          projModal.classList.add('open');
+          document.getElementById('proj-close-btn').addEventListener('click', () => projModal.classList.remove('open'));
+        });
+      });
+      projModal.addEventListener('click', (e) => { if (e.target === projModal) projModal.classList.remove('open'); });
+
+      /* 10. Command Palette (Ctrl+K / Cmd+K) */
+      const cmdModal = document.getElementById('cmd-modal');
+      const cmdInput = document.getElementById('cmd-input');
+      const cmdList = document.getElementById('cmd-list');
+      const commands = [
+        { label: 'Jump to About Me', cat: 'Section', action: () => location.hash = '#about' },
+        { label: 'Jump to IITM Journey', cat: 'Section', action: () => location.hash = '#journey' },
+        { label: 'Jump to Skills & Radar', cat: 'Section', action: () => location.hash = '#analytics' },
+        { label: 'Launch Statistics & Probability Mini-Lab', cat: 'Interactive', action: () => location.hash = '#lab' },
+        { label: 'Jump to Featured Projects', cat: 'Section', action: () => location.hash = '#projects' },
+        { label: 'Jump to Connect & Contact', cat: 'Section', action: () => location.hash = '#websites' },
+        { label: 'Toggle Dark / Light Theme', cat: 'Theme', action: () => toggleTheme() },
+        { label: 'Copy Email (surajmofficial@hotmail.com)', cat: 'Action', action: () => copyText('surajmofficial@hotmail.com', 'Email copied to clipboard!') },
+        { label: 'Open GitHub Profile (@SurajMondal1)', cat: 'External', action: () => window.open('https://github.com/SurajMondal1', '_blank') },
+        { label: 'Open LinkedIn Profile', cat: 'External', action: () => window.open('https://linkedin.com/in/surajmondal1', '_blank') }
+      ];
+
+      function renderCommands(filter = '') {
+        const q = filter.toLowerCase();
+        const filtered = commands.filter((c) => c.label.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+        cmdList.innerHTML = filtered.map((c, idx) => `
+          <button class="cmd-item ${idx === 0 ? 'selected' : ''}" type="button" data-idx="${idx}">
+            <span>${c.label}</span>
+            <span class="cmd-cat">${c.cat}</span>
+          </button>
+        `).join('');
+        cmdList.querySelectorAll('.cmd-item').forEach((item, idx) => {
+          item.addEventListener('click', () => {
+            filtered[idx].action();
+            cmdModal.classList.remove('open');
+          });
+        });
+      }
+
+      function openCmd() {
+        cmdModal.classList.add('open');
+        cmdInput.value = '';
+        renderCommands();
+        setTimeout(() => cmdInput.focus(), 40);
+      }
+
+      document.getElementById('cmd-open-btn').addEventListener('click', openCmd);
+      document.getElementById('cmd-close-btn').addEventListener('click', () => cmdModal.classList.remove('open'));
+      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+      cmdInput.addEventListener('input', (e) => renderCommands(e.target.value));
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          cmdModal.classList.contains('open') ? cmdModal.classList.remove('open') : openCmd();
+        } else if (e.key === 'Escape') {
+          cmdModal.classList.remove('open');
+          projModal.classList.remove('open');
+        }
+      });
+
+      /* 11. Quick-Copy Email & Contact Form */
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText('surajmofficial@hotmail.com', 'Email copied: surajmofficial@hotmail.com');
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      const formStatus = document.getElementById('form-status');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('msg-name').value.trim();
+        const email = document.getElementById('msg-email').value.trim();
+        const body = document.getElementById('msg-body').value.trim();
+        if (!name || !email || !body) {
+          formStatus.style.color = '#d96b43';
+          formStatus.textContent = 'Please fill in all fields.';
+          return;
+        }
+        formStatus.style.color = '#22c55e';
+        formStatus.textContent = 'Opening your email client...';
+        showToast('Message ready in your email client!');
+        const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+        const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${body}`);
+        window.location.href = `mailto:surajmofficial@hotmail.com?subject=${subject}&body=${mailBody}`;
+        contactForm.reset();
+      });
+
+      /* 12. Background Canvas: Interactive Data Network + Ultra-Subtle Rotating Alpona Lotus */
+      const bgCanvas = document.getElementById('bg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let width = 0, height = 0, particles = [], tick = 0;
+      const mouse = { x: null, y: null, radius: 130 };
+
+      function resizeBg() {
+        width = bgCanvas.width = window.innerWidth;
+        height = bgCanvas.height = window.innerHeight;
+        const count = Math.min(64, Math.floor((width * height) / 19000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1
+        }));
+      }
+      window.addEventListener('resize', resizeBg);
+      window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+      function animateBg() {
+        bgCtx.clearRect(0, 0, width, height);
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+        // Ultra-subtle rotating Alpona lotus mandala in the center
+        const cx = width * 0.5, cy = height * 0.5;
+        const maxR = Math.min(width, height) * 0.34;
+        bgCtx.save();
+        bgCtx.translate(cx, cy);
+        bgCtx.rotate(tick * 0.0008);
+        bgCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.045)' : 'rgba(217, 107, 67, 0.05)';
+        bgCtx.lineWidth = 1;
+        for (let i = 0; i < 12; i++) {
+          bgCtx.save();
+          bgCtx.rotate((i * Math.PI * 2) / 12);
+          bgCtx.beginPath();
+          bgCtx.moveTo(maxR * 0.2, 0);
+          bgCtx.quadraticCurveTo(maxR * 0.5, maxR * 0.14, maxR * 0.78, 0);
+          bgCtx.quadraticCurveTo(maxR * 0.5, -maxR * 0.14, maxR * 0.2, 0);
+          bgCtx.stroke();
+          bgCtx.restore();
+        }
+        bgCtx.beginPath();
+        bgCtx.arc(0, 0, maxR * 0.92, 0, Math.PI * 2);
+        bgCtx.setLineDash([5, 7]);
+        bgCtx.stroke();
+        bgCtx.restore();
+
+        // Interactive Network Particles
+        const nodeColor = isLight ? 'rgba(194, 65, 12, 0.35)' : 'rgba(56, 189, 248, 0.4)';
+        const lineRgb = isLight ? '30, 41, 59' : '148, 163, 184';
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          bgCtx.fillStyle = nodeColor;
+          bgCtx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 110) {
+              bgCtx.beginPath();
+              bgCtx.moveTo(p.x, p.y);
+              bgCtx.lineTo(q.x, q.y);
+              bgCtx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 110) * 0.14})`;
+              bgCtx.stroke();
+            }
+          }
+          if (mouse.x !== null) {
+            const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (mDist < mouse.radius) {
+              bgCtx.beginPath();
+              bgCtx.moveTo(p.x, p.y);
+              bgCtx.lineTo(mouse.x, mouse.y);
+              bgCtx.strokeStyle = `rgba(217, 107, 67, ${(1 - mDist / mouse.radius) * 0.3})`;
+              bgCtx.stroke();
+            }
+          }
+        }
+        tick++;
+        requestAnimationFrame(animateBg);
+      }
+
+      /* 13. Reveal on Scroll & Animated Skill Bars */
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll('.bar-fill').forEach((bar) => {
+              bar.style.width = bar.dataset.width;
+            });
+          }
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      /* 14. Initialize Everything on Window Load */
+      window.onload = function () {
+        resizeBg();
+        animateBg();
+        drawRadar();
+        drawNormalDist();
+        dropPiPoints(500);
+      };
+    })();
   </script>
 </body>
 </html>
