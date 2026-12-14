@@ -1954,7 +1954,7 @@
           <span class="site-arrow">↗</span>
         </a>
 
-        <a href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener" class="card site-card">
+        <a href="https://t.me/ArijitMusic" target="_blank" rel="noopener" class="card site-card">
           <div class="site-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="m22 2-7 20-4-9-9-4Z" />
@@ -2054,7 +2054,6 @@
     (function () {
       'use strict';
 
-      // Replace with your Telegram handle (without the @)
       const TELEGRAM_USERNAME = 'ArijitMusic';
 
       /* ========================================================================
@@ -2597,7 +2596,7 @@
           return;
         }
         const text = `Hi Suraj! I'm ${name} (${email}).\n\n${msg}`;
-        const tgUrl = `https://t.me/${ArijitMusic}?text=${encodeURIComponent(text)}`;
+        const tgUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`;
         window.open(tgUrl, '_blank', 'noopener');
         e.target.reset();
         showToast(`Opening Telegram DM for ${name}...`);
@@ -2620,7 +2619,7 @@
         { label: 'Jump to Connect & Contact', cat: 'Section', action: () => { location.hash = '#websites'; } },
         { label: 'Toggle Indigo Night / Tussar Ivory Theme', cat: 'Theme', action: toggleTheme },
         { label: 'Copy Email (surajmofficial@hotmail.com)', cat: 'Action', action: () => copyToClipboard('surajmofficial@hotmail.com', 'Email copied to clipboard') },
-        { label: `Message on Telegram (@${ArijitMusic})`, cat: 'External', action: () => window.open(`https://t.me/${ArijitMusic}`, '_blank', 'noopener') },
+        { label: `Message on Telegram (@${TELEGRAM_USERNAME})`, cat: 'External', action: () => window.open(`https://t.me/${TELEGRAM_USERNAME}`, '_blank', 'noopener') },
         { label: 'Open GitHub (@SurajMondal1)', cat: 'External', action: () => window.open('https://github.com/SurajMondal1', '_blank', 'noopener') },
         { label: 'Open LinkedIn Profile', cat: 'External', action: () => window.open('https://linkedin.com/in/surajmondal1', '_blank', 'noopener') }
       ];
