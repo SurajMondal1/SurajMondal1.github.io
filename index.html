@@ -680,6 +680,88 @@
     .timeline p { font-size: 0.9rem; color: var(--muted); }
 
     /* ==========================================================================
+       8.5 DATA-NODE WIREFRAME ROYAL BENGAL TIGER STRIP
+       ========================================================================== */
+    .tiger-strip-section {
+      padding: 1.5rem 0 2.5rem;
+    }
+    .tiger-strip {
+      position: relative;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tiger-strip:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+    .tiger-strip-head {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 1.1rem;
+      z-index: 2;
+      pointer-events: none;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .tiger-strip-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .tiger-strip-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      pointer-events: auto;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.22rem 0.35rem 0.22rem 0.75rem;
+      backdrop-filter: blur(8px);
+    }
+    .tiger-telemetry {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .tiger-toggle-btn {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tiger-toggle-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    #tiger-canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+      cursor: crosshair;
+    }
+
+    /* ==========================================================================
        9. SKILLS, ALPONA RADAR & IITM COURSEWORK TRACKER
        ========================================================================== */
     .analytics-grid {
@@ -981,55 +1063,8 @@
     }
     .inspect-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Live GitHub Repositories Strip */
-    .live-repos-wrap { margin-top: 2.2rem; }
-    .live-repos-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-    .live-repos-head h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .live-repos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-    .repo-mini {
-      text-decoration: none;
-      color: var(--text);
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
-    .repo-mini h4 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
-      color: var(--accent-3);
-    }
-    .repo-mini p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .repo-meta {
-      display: flex;
-      gap: 1rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
     /* ==========================================================================
-       12. CONNECT HUB, QUICK-COPY EMAIL & MESSAGE FORM
+       12. CONNECT HUB & MESSAGE FORM
        ========================================================================== */
     .connect-grid {
       display: grid;
@@ -1065,24 +1100,6 @@
     .site-info span { font-size: 0.76rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
     .site-arrow { margin-left: auto; color: var(--muted); font-weight: 700; transition: transform 0.2s, color 0.2s; }
     .site-card:hover .site-arrow { transform: translate(3px, -3px); color: var(--accent); }
-
-    .copy-email-bar {
-      margin-top: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.85rem 1.1rem;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-    }
-    .copy-email-bar code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--text);
-      word-break: break-all;
-    }
 
     .msg-form { display: flex; flex-direction: column; gap: 0.9rem; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
@@ -1499,12 +1516,12 @@
           <div class="stat-label">GitHub Followers</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" id="gh-stars">--</div>
-          <div class="stat-label">GitHub Stars</div>
-        </div>
-        <div class="stat-card">
           <div class="stat-num">IITM</div>
           <div class="stat-label">BS Data Science</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Learning Mode</div>
         </div>
       </div>
     </section>
@@ -1543,6 +1560,22 @@
           <h3>BS Degree Level</h3>
           <p>Deep Learning, AI, Big Data Analytics, and Industry Capstone Projects.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DATA-NODE WIREFRAME ROYAL BENGAL TIGER STRIP
+         ====================================================================== -->
+    <section id="tiger-strip" class="tiger-strip-section reveal" aria-label="Wireframe Royal Bengal Tiger Kinematics">
+      <div class="tiger-strip">
+        <div class="tiger-strip-head">
+          <span class="tiger-strip-title">// KINEMATIC MESH • ROYAL BENGAL TIGER</span>
+          <div class="tiger-strip-controls">
+            <span class="tiger-telemetry" id="tiger-telemetry">32 NODES • 54 EDGES</span>
+            <button class="tiger-toggle-btn" id="tiger-toggle-btn" type="button" aria-label="Pause or play tiger animation">❚❚ Pause</button>
+          </div>
+        </div>
+        <canvas id="tiger-canvas"></canvas>
       </div>
     </section>
 
@@ -1782,20 +1815,6 @@
           </div>
         </article>
       </div>
-
-      <!-- Live GitHub Repositories Strip -->
-      <div class="live-repos-wrap">
-        <div class="live-repos-head">
-          <h3><span class="dot"></span> Latest Live GitHub Repositories</h3>
-          <a href="https://github.com/SurajMondal1?tab=repositories" target="_blank" rel="noopener noreferrer" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); text-decoration: none;">All Repos ↗</a>
-        </div>
-        <div class="live-repos-grid" id="live-repos-grid">
-          <div class="card repo-mini">
-            <h4>Loading repositories...</h4>
-            <p>Fetching live public repositories from @SurajMondal1 on GitHub.</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Kantha Divider 5: Terracotta Clay Tea Cup -->
@@ -1851,11 +1870,6 @@
               <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
               <span class="site-arrow">↗</span>
             </a>
-          </div>
-
-          <div class="copy-email-bar">
-            <code>surajmofficial@hotmail.com</code>
-            <button class="btn btn-outline btn-sm" id="copy-email-btn" type="button">Copy Email</button>
           </div>
         </div>
 
@@ -2112,41 +2126,6 @@
         .catch(() => {
           document.getElementById('gh-repos').textContent = '5+';
           document.getElementById('gh-followers').textContent = '10+';
-        });
-
-      const reposGrid = document.getElementById('live-repos-grid');
-      fetch('https://api.github.com/users/SurajMondal1/repos?sort=updated&per_page=3')
-        .then((r) => r.json())
-        .then((repos) => {
-          if (!Array.isArray(repos) || repos.length === 0) throw new Error('Empty');
-          const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-          animateCount(document.getElementById('gh-stars'), totalStars);
-          reposGrid.innerHTML = repos.map((r) => `
-            <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="card repo-mini">
-              <div>
-                <h4>${r.name}</h4>
-                <p>${r.description ? r.description : 'IIT Madras Data Science & Programming repository.'}</p>
-              </div>
-              <div class="repo-meta">
-                <span>● ${r.language || 'Code'}</span>
-                <span>★ ${r.stargazers_count || 0}</span>
-                <span>⑂ ${r.forks_count || 0}</span>
-              </div>
-            </a>
-          `).join('');
-        })
-        .catch(() => {
-          document.getElementById('gh-stars').textContent = '★';
-          reposGrid.innerHTML = `
-            <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank" rel="noopener noreferrer" class="card repo-mini">
-              <div><h4>SurajMondal1.github.io</h4><p>Personal Data Science portfolio hosted on GitHub Pages.</p></div>
-              <div class="repo-meta"><span>● HTML/CSS/JS</span><span>Live ↗</span></div>
-            </a>
-            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer" class="card repo-mini">
-              <div><h4>IITM-Python-Practice</h4><p>Algorithms, recursion utilities, and statistical exercises.</p></div>
-              <div class="repo-meta"><span>● Python</span><span>GitHub ↗</span></div>
-            </a>
-          `;
         });
 
       /* 7. Interactive Core Competency Radar (with Subtle Alpona Rings & Hover Highlight) */
@@ -2475,6 +2454,7 @@
       const commands = [
         { label: 'Jump to About Me', cat: 'Section', action: () => location.hash = '#about' },
         { label: 'Jump to IITM Journey', cat: 'Section', action: () => location.hash = '#journey' },
+        { label: 'Jump to Wireframe Bengal Tiger', cat: 'Interactive', action: () => location.hash = '#tiger-strip' },
         { label: 'Jump to Skills & Radar', cat: 'Section', action: () => location.hash = '#analytics' },
         { label: 'Launch Statistics & Probability Mini-Lab', cat: 'Interactive', action: () => location.hash = '#lab' },
         { label: 'Jump to Featured Projects', cat: 'Section', action: () => location.hash = '#projects' },
@@ -2528,7 +2508,7 @@
       document.getElementById('copy-email-btn').addEventListener('click', () => {
         copyText('surajmofficial@hotmail.com', 'Email copied: surajmofficial@hotmail.com');
       });
-
+      /* 11. Contact Form */
       const contactForm = document.getElementById('contact-form');
       const formStatus = document.getElementById('form-status');
       contactForm.addEventListener('submit', (e) => {
@@ -2640,6 +2620,267 @@
         requestAnimationFrame(animateBg);
       }
 
+      /* 12.5 Data-Node Wireframe Royal Bengal Tiger Canvas */
+      const tigerCanvas = document.getElementById('tiger-canvas');
+      const tigerCtx = tigerCanvas.getContext('2d');
+      const tigerToggleBtn = document.getElementById('tiger-toggle-btn');
+      const tigerTelemetryEl = document.getElementById('tiger-telemetry');
+
+      let tigerW = 0, tigerH = 170, tigerDpr = 1;
+      let tigerPaused = false;
+      let tigerPhase = 0;
+      let tigerX = -120;
+      const tigerMouse = { x: null, y: null };
+      const tigerTrail = [];
+
+      // Structural wireframe edges (indices into 32-node articulated mesh)
+      const tigerEdges = [
+        // Head & Neck
+        [0, 1], [1, 2], [2, 4], [0, 3], [3, 5], [1, 3], [1, 4], [3, 4], [4, 5],
+        // Torso & Spine triangulation
+        [4, 6], [5, 7], [6, 7], [4, 7], [6, 8], [7, 11], [6, 11], [8, 11],
+        [8, 9], [11, 12], [8, 12], [9, 12], [9, 10], [12, 13], [9, 13], [10, 13],
+        [6, 31], [31, 8], [31, 7], [31, 11],
+        // Tail (5 segments)
+        [10, 14], [14, 15], [15, 16], [16, 17], [17, 18], [13, 14],
+        // Front-Left Leg (near)
+        [6, 19], [7, 19], [19, 20], [20, 21],
+        // Front-Right Leg (far)
+        [6, 22], [7, 22], [22, 23], [23, 24],
+        // Hind-Left Leg (near)
+        [10, 25], [13, 25], [25, 26], [26, 27],
+        // Hind-Right Leg (far)
+        [10, 28], [13, 28], [28, 29], [29, 30]
+      ];
+
+      // Diagonal marigold tiger-stripe accent edges along torso & haunches
+      const tigerStripes = [
+        [6, 11], [31, 11], [8, 12], [9, 13], [10, 12]
+      ];
+
+      tigerTelemetryEl.textContent = `32 NODES • ${tigerEdges.length} EDGES`;
+
+      function resizeTiger() {
+        const rect = tigerCanvas.getBoundingClientRect();
+        tigerDpr = Math.min(window.devicePixelRatio || 1, 2);
+        tigerW = rect.width || 800;
+        tigerH = 170;
+        tigerCanvas.width = Math.round(tigerW * tigerDpr);
+        tigerCanvas.height = Math.round(tigerH * tigerDpr);
+        tigerCtx.setTransform(tigerDpr, 0, 0, tigerDpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeTiger);
+
+      tigerCanvas.addEventListener('mousemove', (e) => {
+        const rect = tigerCanvas.getBoundingClientRect();
+        tigerMouse.x = e.clientX - rect.left;
+        tigerMouse.y = e.clientY - rect.top;
+      });
+      tigerCanvas.addEventListener('mouseleave', () => {
+        tigerMouse.x = null;
+        tigerMouse.y = null;
+      });
+
+      tigerToggleBtn.addEventListener('click', () => {
+        tigerPaused = !tigerPaused;
+        tigerToggleBtn.textContent = tigerPaused ? '▶ Play' : '❚❚ Pause';
+      });
+
+      function buildTigerNodes(cx, cy, phase, scale) {
+        const bob = Math.sin(phase * 2) * 3.5;
+        const flex = Math.sin(phase) * 3.2;
+
+        // Articulated leg helper (2-segment kinematics + paw)
+        function leg(hipX, hipY, p, isFront) {
+          const swing = Math.sin(p);
+          const lift = Math.max(0, Math.cos(p));
+          const upperAngle = isFront
+            ? 0.25 + swing * 0.58
+            : -0.22 + swing * 0.62;
+          const lowerAngle = isFront
+            ? upperAngle - 0.35 - lift * 0.55
+            : upperAngle + 0.55 - lift * 0.65;
+
+          const l1 = (isFront ? 22 : 24) * scale;
+          const l2 = (isFront ? 21 : 23) * scale;
+          const kx = hipX + Math.sin(upperAngle) * l1;
+          const ky = hipY + Math.cos(upperAngle) * l1;
+          const ax = kx + Math.sin(lowerAngle) * l2;
+          const ay = ky + Math.cos(lowerAngle) * l2;
+          const px = ax + (isFront ? 6 : 5) * scale;
+          const py = ay + 1.5 * scale;
+          return [
+            { x: kx, y: ky },
+            { x: ax, y: ay },
+            { x: px, y: py }
+          ];
+        }
+
+        const s = scale;
+        const shoulderX = cx + 26 * s, shoulderY = cy - 6 * s + bob * 0.7;
+        const hipX = cx - 28 * s, hipY = cy - 4 * s - bob * 0.6;
+
+        const fl = leg(shoulderX, shoulderY + 4 * s, phase, true);
+        const fr = leg(shoulderX - 3 * s, shoulderY + 5 * s, phase + Math.PI * 0.85, true);
+        const hl = leg(hipX, hipY + 5 * s, phase + Math.PI, false);
+        const hr = leg(hipX + 3 * s, hipY + 6 * s, phase + Math.PI * 1.85, false);
+
+        const nodes = [];
+        // 0-5: Head & Neck
+        nodes[0] = { x: cx + 66 * s, y: cy - 13 * s + bob * 0.35 }; // snout
+        nodes[1] = { x: cx + 56 * s, y: cy - 22 * s + bob * 0.35 }; // forehead
+        nodes[2] = { x: cx + 48 * s, y: cy - 26 * s + bob * 0.4 };  // ear
+        nodes[3] = { x: cx + 56 * s, y: cy - 7 * s + bob * 0.35 };  // jaw
+        nodes[4] = { x: cx + 40 * s, y: cy - 16 * s + bob * 0.5 };  // neck top
+        nodes[5] = { x: cx + 42 * s, y: cy - 2 * s + bob * 0.5 };   // neck bottom
+        // 6-13: Torso & Pelvis
+        nodes[6] = { x: shoulderX, y: shoulderY - 8 * s };          // shoulder
+        nodes[7] = { x: cx + 25 * s, y: cy + 8 * s + bob * 0.6 };   // chest
+        nodes[8] = { x: cx + 6 * s, y: cy - 12 * s + flex * 0.6 };  // spine 1
+        nodes[9] = { x: cx - 12 * s, y: cy - 11 * s - flex * 0.5 }; // spine 2
+        nodes[10] = { x: hipX, y: hipY - 6 * s };                   // pelvis top
+        nodes[11] = { x: cx + 5 * s, y: cy + 9 * s + flex * 0.4 };  // ribcage
+        nodes[12] = { x: cx - 13 * s, y: cy + 6 * s - flex * 0.4 }; // flank
+        nodes[13] = { x: hipX - 2 * s, y: hipY + 6 * s };           // hip lower
+        // 14-18: 5-segment gracefully undulating tail
+        for (let t = 0; t < 5; t++) {
+          const tx = hipX - (11 + t * 11.5) * s;
+          const ty = hipY - 5 * s + Math.sin(phase * 1.4 - t * 0.75) * (4 + t * 2.1) * s - t * 1.4 * s;
+          nodes[14 + t] = { x: tx, y: ty };
+        }
+        // 19-30: Articulated Legs
+        nodes[19] = fl[0]; nodes[20] = fl[1]; nodes[21] = fl[2];
+        nodes[22] = fr[0]; nodes[23] = fr[1]; nodes[24] = fr[2];
+        nodes[25] = hl[0]; nodes[26] = hl[1]; nodes[27] = hl[2];
+        nodes[28] = hr[0]; nodes[29] = hr[1]; nodes[30] = hr[2];
+        // 31: Scapula / mid-shoulder structural node
+        nodes[31] = { x: cx + 16 * s, y: cy - 2 * s + bob * 0.4 };
+
+        return nodes;
+      }
+
+      function animateTiger() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        tigerCtx.clearRect(0, 0, tigerW, tigerH);
+
+        // Subtle horizon baseline
+        tigerCtx.beginPath();
+        tigerCtx.moveTo(16, tigerH - 22);
+        tigerCtx.lineTo(tigerW - 16, tigerH - 22);
+        tigerCtx.strokeStyle = isLight ? 'rgba(30, 41, 59, 0.1)' : 'rgba(148, 163, 184, 0.12)';
+        tigerCtx.lineWidth = 1;
+        tigerCtx.setLineDash([4, 6]);
+        tigerCtx.stroke();
+        tigerCtx.setLineDash([]);
+
+        if (!tigerPaused) {
+          tigerPhase += 0.125;
+          tigerX += 1.65;
+          if (tigerX > tigerW + 130) tigerX = -130;
+
+          // Emit subtle fading data-science trail nodes behind paws & tail
+          if (Math.random() < 0.38) {
+            tigerTrail.push({
+              x: tigerX - 45 + (Math.random() - 0.5) * 32,
+              y: tigerH * 0.58 + (Math.random() - 0.5) * 38,
+              vx: -0.35 - Math.random() * 0.45,
+              vy: (Math.random() - 0.5) * 0.25,
+              life: 1
+            });
+          }
+        }
+
+        // Update & draw fading data-node trail
+        for (let i = tigerTrail.length - 1; i >= 0; i--) {
+          const p = tigerTrail[i];
+          if (!tigerPaused) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= 0.014;
+          }
+          if (p.life <= 0) {
+            tigerTrail.splice(i, 1);
+            continue;
+          }
+          tigerCtx.beginPath();
+          tigerCtx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+          tigerCtx.fillStyle = isLight
+            ? `rgba(194, 65, 12, ${p.life * 0.35})`
+            : `rgba(56, 189, 248, ${p.life * 0.42})`;
+          tigerCtx.fill();
+
+          for (let j = i - 1; j >= Math.max(0, i - 6); j--) {
+            const q = tigerTrail[j];
+            const d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 54) {
+              tigerCtx.beginPath();
+              tigerCtx.moveTo(p.x, p.y);
+              tigerCtx.lineTo(q.x, q.y);
+              tigerCtx.strokeStyle = isLight
+                ? `rgba(30, 41, 59, ${p.life * (1 - d / 54) * 0.18})`
+                : `rgba(148, 163, 184, ${p.life * (1 - d / 54) * 0.22})`;
+              tigerCtx.lineWidth = 0.8;
+              tigerCtx.stroke();
+            }
+          }
+        }
+
+        // Build & render wireframe Royal Bengal Tiger
+        const scale = tigerW < 520 ? 0.78 : 0.96;
+        const nodes = buildTigerNodes(tigerX, tigerH * 0.57, tigerPhase, scale);
+
+        // Structural wireframe edges (soft terracotta)
+        tigerCtx.lineWidth = 1.05;
+        tigerCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.42)' : 'rgba(217, 119, 87, 0.45)';
+        tigerCtx.beginPath();
+        for (let i = 0; i < tigerEdges.length; i++) {
+          const a = nodes[tigerEdges[i][0]];
+          const b = nodes[tigerEdges[i][1]];
+          tigerCtx.moveTo(a.x, a.y);
+          tigerCtx.lineTo(b.x, b.y);
+        }
+        tigerCtx.stroke();
+
+        // Diagonal marigold tiger-stripe accent edges
+        tigerCtx.lineWidth = 1.65;
+        tigerCtx.strokeStyle = isLight ? 'rgba(202, 138, 4, 0.72)' : 'rgba(234, 179, 8, 0.78)';
+        tigerCtx.beginPath();
+        for (let i = 0; i < tigerStripes.length; i++) {
+          const a = nodes[tigerStripes[i][0]];
+          const b = nodes[tigerStripes[i][1]];
+          tigerCtx.moveTo(a.x, a.y);
+          tigerCtx.lineTo(b.x, b.y);
+        }
+        tigerCtx.stroke();
+
+        // Render mesh nodes + cursor proximity filaments
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          let highlight = 0;
+          if (tigerMouse.x !== null) {
+            const md = Math.hypot(n.x - tigerMouse.x, n.y - tigerMouse.y);
+            if (md < 105) {
+              highlight = 1 - md / 105;
+              tigerCtx.beginPath();
+              tigerCtx.moveTo(n.x, n.y);
+              tigerCtx.lineTo(tigerMouse.x, tigerMouse.y);
+              tigerCtx.strokeStyle = `rgba(234, 179, 8, ${highlight * 0.45})`;
+              tigerCtx.lineWidth = 0.9;
+              tigerCtx.stroke();
+            }
+          }
+          tigerCtx.beginPath();
+          tigerCtx.arc(n.x, n.y, highlight > 0 ? 2.6 + highlight * 1.4 : 2.1, 0, Math.PI * 2);
+          tigerCtx.fillStyle = highlight > 0
+            ? '#eab308'
+            : (isLight ? 'rgba(194, 65, 12, 0.75)' : 'rgba(217, 119, 87, 0.82)');
+          tigerCtx.fill();
+        }
+
+        requestAnimationFrame(animateTiger);
+      }
+
       /* 13. Reveal on Scroll & Animated Skill Bars */
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -2657,6 +2898,8 @@
       window.onload = function () {
         resizeBg();
         animateBg();
+        resizeTiger();
+        animateTiger();
         drawRadar();
         drawNormalDist();
         dropPiPoints(500);
