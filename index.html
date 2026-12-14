@@ -1953,6 +1953,17 @@
           <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
           <span class="site-arrow">↗</span>
         </a>
+
+        <a href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener" class="card site-card">
+          <div class="site-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </div>
+          <div class="site-info"><h4>Telegram</h4><span>@ArijitMusic</span></div>
+          <span class="site-arrow">↗</span>
+        </a>
       </div>
 
       <!-- Quick Message Form -->
@@ -1972,7 +1983,7 @@
             <textarea id="sender-msg" rows="3" placeholder="Let's collaborate on Data Science, Python, or IITM projects..." required></textarea>
           </div>
           <div class="form-field full">
-            <button type="submit" class="btn btn-primary" style="width: fit-content;">Send Message →</button>
+            <button type="submit" class="btn btn-primary" style="width: fit-content;">Send via Telegram →</button>
           </div>
         </form>
       </div>
@@ -2042,6 +2053,9 @@
   <script>
     (function () {
       'use strict';
+
+      // Replace with your Telegram handle (without the @)
+      const TELEGRAM_USERNAME = 'ArijitMusic';
 
       /* ========================================================================
          1. UTILITIES: TOAST & SAFE CLIPBOARD COPY
@@ -2571,7 +2585,7 @@
       });
 
       /* ========================================================================
-         10. CONTACT FORM VALIDATION
+         10. CONTACT FORM — PRE-FILLED TELEGRAM DIRECT MESSAGE
          ======================================================================== */
       document.getElementById('contact-form').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -2582,8 +2596,11 @@
           showToast('Please fill in your name, email, and message.');
           return;
         }
+        const text = `Hi Suraj! I'm ${name} (${email}).\n\n${msg}`;
+        const tgUrl = `https://t.me/${ArijitMusic}?text=${encodeURIComponent(text)}`;
+        window.open(tgUrl, '_blank', 'noopener');
         e.target.reset();
-        showToast(`Thanks, ${name}! Message prepared for Suraj Mondal.`);
+        showToast(`Opening Telegram DM for ${name}...`);
       });
 
       /* ========================================================================
@@ -2603,6 +2620,7 @@
         { label: 'Jump to Connect & Contact', cat: 'Section', action: () => { location.hash = '#websites'; } },
         { label: 'Toggle Indigo Night / Tussar Ivory Theme', cat: 'Theme', action: toggleTheme },
         { label: 'Copy Email (surajmofficial@hotmail.com)', cat: 'Action', action: () => copyToClipboard('surajmofficial@hotmail.com', 'Email copied to clipboard') },
+        { label: `Message on Telegram (@${ArijitMusic})`, cat: 'External', action: () => window.open(`https://t.me/${ArijitMusic}`, '_blank', 'noopener') },
         { label: 'Open GitHub (@SurajMondal1)', cat: 'External', action: () => window.open('https://github.com/SurajMondal1', '_blank', 'noopener') },
         { label: 'Open LinkedIn Profile', cat: 'External', action: () => window.open('https://linkedin.com/in/surajmondal1', '_blank', 'noopener') }
       ];
