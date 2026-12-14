@@ -4,65 +4,71 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suraj Mondal | Data Science Portfolio</title>
-  <meta name="description" content="Suraj Mondal — IIT Madras BS in Data Science & Applications portfolio with interactive statistics lab, live GitHub telemetry, and subtle Bengali craft motifs." />
-
-  <!-- Straight, Crisp Modern Typography: Inter + JetBrains Mono -->
+  <meta name="description" content="Suraj Mondal — IIT Madras BS in Data Science & Applications portfolio blending modern Data Science engineering with subtle Bengali traditional craft motifs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS: Indigo Night (Dark) & Tussar Ivory (Light)
+       1. DESIGN TOKENS — INDIGO NIGHT (DARK) & TUSSAR IVORY (LIGHT)
        ========================================================================== */
     :root {
-      --bg: #070b14;
-      --bg-elevated: #0d1323;
-      --card: rgba(15, 22, 38, 0.78);
-      --card-solid: #0f1626;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-hover: rgba(217, 107, 67, 0.45);
+      --bg: #080b14;
+      --bg-elevated: #0e1322;
+      --card: rgba(15, 21, 38, 0.62);
+      --card-solid: #0f1526;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(217, 119, 87, 0.42);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #d96b43;        /* Warm Terracotta */
-      --accent-2: #eab308;      /* Marigold Gold */
-      --accent-3: #38bdf8;      /* Indigo-Cyan Telemetry */
-      --success: #22c55e;
-      --code-bg: #090e1c;
-      --shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
-      --spotlight: rgba(217, 107, 67, 0.08);
+      --terracotta: #d97757;
+      --gold: #eab308;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --green: #22c55e;
+      --code-bg: #070b16;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+      --radius: 14px;
     }
 
     [data-theme="light"] {
-      --bg: #fbf8f3;            /* Tussar Ivory */
-      --bg-elevated: #f3ede2;
-      --card: rgba(255, 255, 255, 0.92);
-      --card-solid: #ffffff;
-      --border: rgba(30, 41, 59, 0.11);
-      --border-hover: rgba(194, 65, 12, 0.4);
-      --text: #1e293b;          /* Deep Indigo Slate */
+      --bg: #faf7f2;
+      --bg-elevated: #f3ede3;
+      --card: rgba(255, 253, 249, 0.76);
+      --card-solid: #fffdf9;
+      --border: rgba(30, 41, 59, 0.12);
+      --border-strong: rgba(194, 65, 12, 0.4);
+      --text: #111827;
       --muted: #475569;
-      --accent: #c2410c;        /* Deep Terracotta */
-      --accent-2: #ca8a04;      /* Antique Gold */
-      --accent-3: #0284c7;      /* Technical Blue */
-      --success: #16a34a;
+      --terracotta: #c2410c;
+      --gold: #ca8a04;
+      --cyan: #0284c7;
+      --indigo: #4f46e5;
+      --green: #16a34a;
       --code-bg: #0f172a;
-      --shadow: 0 16px 36px rgba(30, 41, 59, 0.08);
-      --spotlight: rgba(194, 65, 12, 0.06);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
     }
 
-    /* Global Reset */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     /* Scroll Progress Bar */
@@ -72,46 +78,49 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--cyan));
       z-index: 1000;
+      box-shadow: 0 0 10px rgba(217, 119, 87, 0.5);
     }
 
-    /* Cursor Spotlight & Ambient Radial Glows */
+    /* Cursor Spotlight */
     #spotlight {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: -1;
-      background: radial-gradient(640px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 45%);
-    }
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.14;
-      z-index: -2;
-      pointer-events: none;
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 420px; height: 420px; background: var(--accent); top: -110px; left: -120px; }
-    .orb-2 { width: 440px; height: 440px; background: var(--accent-3); bottom: -140px; right: -120px; animation-delay: -7s; }
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.1); }
+      z-index: 0;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 119, 87, 0.065), transparent 46%);
     }
 
-    /* Interactive Network + Subtle Alpona Canvas */
+    /* Full-Page Background Canvas (Alpona + Network + Wireframe Bengal Tiger) */
     #bg-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
     }
 
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
     /* ==========================================================================
-       2. STICKY GLASSMORPHIC NAVBAR & MOBILE DRAWER
+       3. NAVIGATION BAR
        ========================================================================== */
     nav {
       position: sticky;
@@ -122,6 +131,7 @@
       background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
+
     .nav-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -131,261 +141,275 @@
       align-items: center;
       gap: 1rem;
     }
+
     .logo {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .logo-emblem {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-    .logo-text {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
       letter-spacing: -0.02em;
     }
-    .logo-text span { color: var(--accent); }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--terracotta);
+    }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1.2rem;
+      gap: 1rem;
     }
+
     .nav-links {
       display: flex;
-      gap: 1.35rem;
+      gap: 1.25rem;
       list-style: none;
     }
+
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--text); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .nav-links a:hover {
+      color: var(--terracotta);
     }
-    .icon-btn {
-      height: 36px;
-      padding: 0 0.75rem;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
+
+    .cmd-trigger {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
-    }
-    .icon-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .kbd-hint {
-      font-size: 0.68rem;
-      padding: 0.1rem 0.35rem;
-      border-radius: 5px;
-      background: color-mix(in srgb, var(--muted) 18%, transparent);
+      background: var(--card);
+      border: 1px solid var(--border);
       color: var(--muted);
-    }
-    .menu-btn {
-      display: none;
-      width: 36px;
-      padding: 0;
-      justify-content: center;
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
     }
 
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 0.35rem;
-      padding: 0.75rem 1.5rem 1.15rem;
-      border-top: 1px solid var(--border);
-      background: color-mix(in srgb, var(--bg) 96%, transparent);
-    }
-    .mobile-drawer.open { display: flex; }
-    .mobile-drawer a {
+    .cmd-trigger:hover {
+      border-color: var(--terracotta);
       color: var(--text);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
     }
-    .mobile-drawer a:hover {
+
+    .kbd {
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.14);
+      font-size: 0.7rem;
+      color: var(--text);
+    }
+
+    .theme-btn {
       background: var(--card);
-      color: var(--accent);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--terracotta);
+      transform: scale(1.06);
     }
 
     /* ==========================================================================
-       3. LAYOUT & MINIMALIST KANTHA-STITCH SECTION DIVIDERS
+       4. KANTHA RUNNING-STITCH DIVIDERS (SUBTLE BENGALI CRAFT MOTIFS)
        ========================================================================== */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-    section { padding: 4.5rem 0; }
-
     .kantha-divider {
       display: flex;
       align-items: center;
       gap: 1rem;
       margin: 0.25rem 0;
-      opacity: 0.85;
+      opacity: 0.78;
     }
+
     .kantha-line {
       flex: 1;
       height: 1px;
-      border-top: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terracotta) 0px,
+        var(--terracotta) 7px,
+        transparent 7px,
+        transparent 13px
+      );
+      opacity: 0.38;
     }
-    .kantha-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1px solid var(--border);
+
+    .kantha-emblem {
       display: grid;
       place-items: center;
-      color: var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--terracotta);
       flex-shrink: 0;
     }
 
     /* ==========================================================================
-       4. HERO SECTION & MULTI-TAB PYTHON CONSOLE
+       5. HERO SECTION & MULTI-TAB PYTHON CONSOLE
        ========================================================================== */
     .hero {
-      min-height: 82vh;
+      min-height: 80vh;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 2.5rem;
       align-items: center;
       padding: 3.5rem 0 2rem;
     }
+
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.42rem 0.95rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-      color: var(--accent);
+      background: rgba(217, 119, 87, 0.11);
+      border: 1px solid rgba(217, 119, 87, 0.32);
+      color: var(--terracotta);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
+
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 10px var(--success);
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
       animation: pulse 2s infinite;
     }
+
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.35); }
+      50% { opacity: 0.45; transform: scale(1.3); }
     }
 
     .hero h1 {
-      font-size: clamp(2.45rem, 5vw, 3.7rem);
+      font-size: clamp(2.35rem, 4.8vw, 3.6rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
+
     .gradient-text {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      background: linear-gradient(135deg, var(--terracotta), var(--gold), var(--cyan));
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shimmer 6s linear infinite;
     }
-    @keyframes shimmer { to { background-position: 200% center; } }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
 
     .typing-line {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.04rem;
-      color: var(--accent-3);
-      min-height: 1.7rem;
-      margin-bottom: 1.15rem;
+      font-size: 1rem;
+      color: var(--cyan);
+      min-height: 1.65rem;
+      margin-bottom: 1.05rem;
     }
+
     .cursor {
       display: inline-block;
       width: 2px;
       height: 1.1em;
-      background: var(--accent);
+      background: var(--terracotta);
       vertical-align: middle;
       margin-left: 3px;
       animation: blink 0.9s infinite;
     }
-    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
 
     .hero-sub {
       color: var(--muted);
       font-size: 1.02rem;
-      max-width: 540px;
-      margin-bottom: 1.9rem;
+      max-width: 530px;
+      margin-bottom: 1.8rem;
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.45rem;
-      padding: 0.75rem 1.35rem;
+      padding: 0.72rem 1.3rem;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
     }
+
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #ea580c);
+      background: linear-gradient(135deg, var(--terracotta), #b45309);
       color: #ffffff;
-      box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 32%, transparent);
+      box-shadow: 0 8px 22px rgba(217, 119, 87, 0.28);
     }
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 45%, transparent);
+      box-shadow: 0 12px 26px rgba(217, 119, 87, 0.42);
     }
+
     .btn-outline {
       background: var(--card);
       color: var(--text);
       border-color: var(--border);
     }
+
     .btn-outline:hover {
-      border-color: var(--accent);
+      border-color: var(--terracotta);
       transform: translateY(-2px);
     }
 
-    /* Multi-Tab Interactive Hero Python Console */
+    /* Multi-Tab Python Console */
     .code-window {
       background: var(--code-bg);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow);
@@ -393,69 +417,93 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
     }
+
     .window-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0.65rem 1rem;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       gap: 0.5rem;
     }
-    .dots { display: flex; gap: 6px; align-items: center; }
-    .dots span { width: 9px; height: 9px; border-radius: 50%; }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
     .dots span:nth-child(1) { background: #ef4444; }
-    .dots span:nth-child(2) { background: #eab308; }
+    .dots span:nth-child(2) { background: #f59e0b; }
     .dots span:nth-child(3) { background: #22c55e; }
-    .sys-clock { font-size: 0.72rem; color: #94a3b8; white-space: nowrap; }
+
+    .sys-clock {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
 
     .code-tabs {
       display: flex;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(2, 6, 23, 0.55);
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       overflow-x: auto;
     }
+
     .code-tab {
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
       color: #94a3b8;
-      padding: 0.55rem 0.95rem;
+      padding: 0.55rem 0.9rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.2s, background 0.2s, border-color 0.2s;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
     }
-    .code-tab:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.03); }
+
+    .code-tab:hover {
+      color: #f8fafc;
+    }
+
     .code-tab.active {
       color: #f8fafc;
-      background: rgba(217, 107, 67, 0.1);
-      border-bottom-color: var(--accent);
+      border-bottom-color: var(--terracotta);
+      background: rgba(217, 119, 87, 0.08);
     }
 
     .code-body {
-      padding: 1.15rem 1.2rem;
-      line-height: 1.8;
+      padding: 1.1rem 1.15rem;
+      line-height: 1.78;
       overflow-x: auto;
-      min-height: 196px;
-      counter-reset: line;
+      min-height: 192px;
     }
-    .code-line { display: block; white-space: pre; }
-    .code-line::before {
-      counter-increment: line;
-      content: counter(line);
+
+    .code-line {
+      display: block;
+      white-space: pre;
+    }
+
+    .ln {
       display: inline-block;
-      width: 1.5rem;
-      margin-right: 0.85rem;
-      color: rgba(148, 163, 184, 0.35);
+      width: 1.4rem;
+      margin-right: 0.75rem;
+      color: rgba(148, 163, 184, 0.38);
       text-align: right;
       user-select: none;
     }
-    .kw { color: #f472b6; }
+
+    .kw { color: #c084fc; }
     .fn { color: #38bdf8; }
     .str { color: #4ade80; }
-    .num { color: #eab308; }
+    .num { color: #f59e0b; }
     .cm { color: #64748b; }
 
     .terminal-bar {
@@ -464,25 +512,36 @@
       justify-content: space-between;
       padding: 0.55rem 1rem;
       border-top: 1px solid rgba(148, 163, 184, 0.14);
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(2, 6, 23, 0.72);
       gap: 0.5rem;
     }
-    .terminal-actions { display: flex; align-items: center; gap: 0.5rem; }
-    .copy-code-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
+
+    .term-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .mini-term-btn {
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 6px;
       padding: 0.3rem 0.65rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .copy-code-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+    .mini-term-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
     .run-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #070b14;
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
+      color: #080b14;
       border: none;
       border-radius: 6px;
       padding: 0.32rem 0.8rem;
@@ -492,43 +551,54 @@
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s;
     }
-    .run-btn:hover { transform: scale(1.04); box-shadow: 0 0 14px rgba(234, 179, 8, 0.4); }
+
+    .run-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 12px rgba(217, 119, 87, 0.45);
+    }
+
     .terminal-out {
       display: none;
-      padding: 0.8rem 1rem;
-      background: rgba(3, 6, 14, 0.92);
-      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+      padding: 0.75rem 1rem;
+      background: #040710;
+      border-top: 1px dashed rgba(148, 163, 184, 0.24);
       color: #4ade80;
       font-size: 0.76rem;
-      line-height: 1.65;
-      white-space: pre-wrap;
+      line-height: 1.6;
     }
-    .terminal-out.active { display: block; }
+
+    .terminal-out.active {
+      display: block;
+    }
 
     /* ==========================================================================
-       5. INFINITE TECH MARQUEE
+       6. TECH MARQUEE
        ========================================================================== */
     .marquee-wrap {
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
       margin: 1.25rem 0 1rem;
-      padding: 0.55rem 0;
+      padding: 0.5rem 0;
     }
+
     .marquee-track {
       display: flex;
-      gap: 0.85rem;
+      gap: 0.9rem;
       width: max-content;
       animation: scrollLeft 26s linear infinite;
     }
-    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
     @keyframes scrollLeft {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+
     .marquee-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
       padding: 0.42rem 0.95rem;
       border-radius: 999px;
       background: var(--card);
@@ -538,125 +608,148 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
 
     /* ==========================================================================
-       6. SECTION HEADINGS & CLEAN GLASS CARDS
+       7. SHARED SECTION HEADERS & CARDS
        ========================================================================== */
     .sec-label {
       font-family: 'JetBrains Mono', monospace;
-      color: var(--accent);
+      color: var(--terracotta);
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       margin-bottom: 0.35rem;
     }
+
     h2 {
-      font-size: clamp(1.75rem, 3vw, 2.2rem);
+      font-size: clamp(1.6rem, 3vw, 2rem);
       font-weight: 800;
+      margin-bottom: 1.85rem;
       letter-spacing: -0.025em;
-      margin-bottom: 2rem;
     }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.65rem;
+      border-radius: var(--radius);
+      padding: 1.55rem;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+
     .card:hover {
-      border-color: var(--border-hover);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow);
     }
 
     /* ==========================================================================
-       7. ABOUT ME & LIVE GITHUB TELEMETRY STRIP
+       8. ABOUT ME, TRADITIONAL MOTIF HIGHLIGHTS & LIVE GITHUB STATS
        ========================================================================== */
     .about-grid {
       display: grid;
       grid-template-columns: 1.3fr 0.9fr;
-      gap: 1.5rem;
+      gap: 1.4rem;
       align-items: stretch;
     }
+
     .about-text {
       font-size: 1.02rem;
       color: var(--text);
       line-height: 1.85;
     }
+
     .about-highlights {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 0.9rem;
     }
+
     .mini-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem;
+      border-radius: 12px;
+      padding: 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      transition: transform 0.25s, border-color 0.25s;
+      transition: transform 0.22s, border-color 0.22s;
     }
+
     .mini-card:hover {
       transform: translateY(-3px);
-      border-color: var(--border-hover);
+      border-color: var(--terracotta);
     }
+
     .mini-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      color: var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(217, 119, 87, 0.11);
+      color: var(--terracotta);
       display: grid;
       place-items: center;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
     }
-    .mini-card h4 { font-size: 0.94rem; font-weight: 700; margin-bottom: 0.2rem; }
-    .mini-card p { font-size: 0.8rem; color: var(--muted); }
+
+    .mini-card h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 0.18rem;
+    }
+
+    .mini-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
 
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 1rem;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
     }
+
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
+      border-radius: 12px;
+      padding: 1.2rem;
       text-align: center;
-      transition: transform 0.25s, border-color 0.25s;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s, border-color 0.22s;
     }
-    .stat-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--terracotta);
+    }
+
     .stat-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-family: 'JetBrains Mono', monospace;
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
 
     /* ==========================================================================
-       8. ACADEMIC ROADMAP
+       9. ACADEMIC ROADMAP
        ========================================================================== */
     .timeline {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
     }
+
     .step-badge {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
@@ -664,342 +757,279 @@
       font-weight: 600;
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
     }
+
     .active-step {
       background: rgba(34, 197, 94, 0.14);
-      color: var(--success);
-      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
+
     .next-step {
-      background: color-mix(in srgb, var(--muted) 14%, transparent);
+      background: rgba(148, 163, 184, 0.12);
       color: var(--muted);
       border: 1px solid var(--border);
     }
-    .timeline h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem; }
-    .timeline p { font-size: 0.9rem; color: var(--muted); }
 
-    /* ==========================================================================
-       8.5 DATA-NODE WIREFRAME ROYAL BENGAL TIGER STRIP
-       ========================================================================== */
-    .tiger-strip-section {
-      padding: 1.5rem 0 2.5rem;
+    .timeline h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
     }
-    .tiger-strip {
-      position: relative;
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .tiger-strip:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow);
-    }
-    .tiger-strip-head {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 1.1rem;
-      z-index: 2;
-      pointer-events: none;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .tiger-strip-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-    .tiger-strip-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      pointer-events: auto;
-      background: color-mix(in srgb, var(--bg) 72%, transparent);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.22rem 0.35rem 0.22rem 0.75rem;
-      backdrop-filter: blur(8px);
-    }
-    .tiger-telemetry {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+
+    .timeline p {
+      font-size: 0.9rem;
       color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-    .tiger-toggle-btn {
-      background: color-mix(in srgb, var(--accent) 16%, transparent);
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-      border-radius: 999px;
-      padding: 0.2rem 0.65rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-    .tiger-toggle-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    #tiger-canvas {
-      display: block;
-      width: 100%;
-      height: 170px;
-      cursor: crosshair;
     }
 
     /* ==========================================================================
-       9. SKILLS, ALPONA RADAR & IITM COURSEWORK TRACKER
+       10. SKILLS, ALPONA RADAR & IITM COURSEWORK TRACKER
        ========================================================================== */
     .analytics-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: 1.4rem;
     }
+
     .radar-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
+
     #radar-canvas {
       max-width: 100%;
       height: auto;
       cursor: crosshair;
     }
-    .radar-hint {
+
+    .radar-readout {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--terracotta);
       min-height: 1.2rem;
+      margin-top: 0.45rem;
     }
-    .bar-item { margin-bottom: 1.15rem; }
-    .bar-item:last-child { margin-bottom: 0; }
+
+    .bar-item {
+      margin-bottom: 1.15rem;
+    }
+
+    .bar-item:last-child {
+      margin-bottom: 0;
+    }
+
     .bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      margin-bottom: 0.42rem;
+      margin-bottom: 0.4rem;
     }
+
     .bar-head span:last-child {
       font-family: 'JetBrains Mono', monospace;
-      color: var(--accent);
+      color: var(--terracotta);
       font-size: 0.82rem;
-      font-weight: 600;
     }
+
     .bar-track {
       height: 8px;
-      background: color-mix(in srgb, var(--muted) 18%, transparent);
+      background: rgba(148, 163, 184, 0.16);
       border-radius: 999px;
       overflow: hidden;
     }
+
     .bar-fill {
       height: 100%;
       width: 0;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-      transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .coursework-bar {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
+    .coursework-strip {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
     }
-    .coursework-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-right: 0.35rem;
-    }
-    .course-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
+
+    .course-chip {
       background: var(--card);
       border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
-    .course-pill span {
-      width: 6px;
-      height: 6px;
+
+    .course-chip strong {
+      font-size: 0.86rem;
+      display: block;
+    }
+
+    .course-chip span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .course-status {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--success);
+      background: var(--green);
+      flex-shrink: 0;
     }
 
     /* ==========================================================================
-       10. LIVE STATISTICS & PROBABILITY MINI-LAB
+       11. LIVE STATISTICS & PROBABILITY MINI-LAB
        ========================================================================== */
-    .lab-card {
-      padding: 1.75rem;
-    }
-    .lab-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .lab-tabs {
-      display: inline-flex;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.25rem;
-      gap: 0.25rem;
-    }
-    .lab-tab {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 0.45rem 0.95rem;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .lab-tab.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .lab-panel { display: none; }
-    .lab-panel.active {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 1.5rem;
-      align-items: center;
-    }
-    .lab-canvas-wrap {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .lab-canvas-wrap canvas {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-    }
-    .lab-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
-    .slider-group label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 500;
-      margin-bottom: 0.4rem;
-    }
-    .slider-group label span {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .slider-group input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .lab-metrics {
+    .lab-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .lab-header h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .lab-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .lab-canvas {
+      width: 100%;
+      height: 210px;
+      display: block;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.35);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    [data-theme="light"] .lab-canvas {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
     }
-    .metric-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-    }
-    .metric-box .m-label {
-      font-size: 0.72rem;
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
       color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.3rem;
     }
-    .metric-box .m-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 0.15rem;
+
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
     }
-    .lab-btn-row {
+
+    .pi-controls {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.6rem;
     }
-    .btn-sm {
-      padding: 0.55rem 0.95rem;
-      font-size: 0.8rem;
+
+    .pi-readout {
       font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .pi-readout strong {
+      color: var(--terracotta);
+    }
+
+    .pi-btn-group {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .small-btn {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 8px;
+      padding: 0.38rem 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .small-btn:hover {
+      border-color: var(--terracotta);
     }
 
     /* ==========================================================================
-       11. FEATURED PROJECTS & LIVE GITHUB REPOS
+       12. PROJECTS & INSPECT MODAL
        ========================================================================== */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.5rem;
     }
+
     .filter-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 0.45rem 1rem;
       border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s;
     }
+
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--accent);
+      background: var(--terracotta);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: var(--terracotta);
     }
 
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.4rem;
+      gap: 1.35rem;
     }
+
     .project-card {
       display: flex;
       flex-direction: column;
@@ -1007,210 +1037,278 @@
       transform-style: preserve-3d;
       will-change: transform;
     }
-    .project-card.hidden { display: none; }
+
+    .project-card.hidden {
+      display: none;
+    }
+
     .tag {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      font-weight: 600;
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 13%, transparent);
-      color: var(--accent);
-      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-      margin-bottom: 0.85rem;
+      background: rgba(217, 119, 87, 0.12);
+      color: var(--terracotta);
+      border: 1px solid rgba(217, 119, 87, 0.3);
+      margin-bottom: 0.8rem;
     }
-    .project-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .project-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.1rem; }
-    .tech-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
     .tech-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       color: var(--muted);
-      background: color-mix(in srgb, var(--muted) 12%, transparent);
-      padding: 0.22rem 0.6rem;
+      background: rgba(148, 163, 184, 0.12);
+      padding: 0.2rem 0.58rem;
       border-radius: 6px;
     }
-    .project-footer {
+
+    .project-links {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 0.75rem;
-      padding-top: 0.9rem;
+      padding-top: 0.85rem;
       border-top: 1px solid var(--border);
     }
-    .project-links { display: flex; gap: 0.9rem; }
+
     .project-links a {
-      color: var(--accent-3);
+      color: var(--cyan);
       text-decoration: none;
-      font-family: 'JetBrains Mono', monospace;
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
     }
-    .project-links a:hover { text-decoration: underline; }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
     .inspect-btn {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.35rem 0.75rem;
+      padding: 0.32rem 0.7rem;
       border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
       transition: border-color 0.2s, color 0.2s;
     }
-    .inspect-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .inspect-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
 
     /* ==========================================================================
-       12. CONNECT HUB & MESSAGE FORM
+       13. PROFILES & CONTACT FORM
        ========================================================================== */
-    .connect-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
     .websites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .site-card {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      text-decoration: none;
+      color: var(--text);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .site-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--terracotta);
+    }
+
+    .site-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 119, 87, 0.12);
+      border: 1px solid rgba(217, 119, 87, 0.26);
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .site-info h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 0.12rem;
+    }
+
+    .site-info span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .site-arrow {
+      margin-left: auto;
+      color: var(--terracotta);
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+
+    .site-card:hover .site-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .contact-form {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-    .site-card {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      text-decoration: none;
-      color: var(--text);
-      padding: 1.15rem;
-    }
-    .site-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
-    .site-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-      flex-shrink: 0;
-    }
-    .site-info h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.1rem; }
-    .site-info span { font-size: 0.76rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-    .site-arrow { margin-left: auto; color: var(--muted); font-weight: 700; transition: transform 0.2s, color 0.2s; }
-    .site-card:hover .site-arrow { transform: translate(3px, -3px); color: var(--accent); }
 
-    .msg-form { display: flex; flex-direction: column; gap: 0.9rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    .msg-form input,
-    .msg-form textarea {
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field textarea {
       width: 100%;
-      padding: 0.72rem 0.95rem;
+      padding: 0.72rem 0.9rem;
       border-radius: 10px;
-      background: var(--bg-elevated);
       border: 1px solid var(--border);
+      background: var(--bg-elevated);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       outline: none;
       transition: border-color 0.2s;
     }
-    .msg-form input:focus,
-    .msg-form textarea:focus { border-color: var(--accent); }
-    .msg-form textarea { resize: vertical; min-height: 92px; }
-    .form-status {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      min-height: 1.2rem;
-      color: var(--success);
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--terracotta);
     }
 
     /* ==========================================================================
-       13. MODALS (COMMAND PALETTE & PROJECT DETAILS) + TOAST
+       14. OVERLAYS: COMMAND PALETTE, PROJECT MODAL, TOAST, BACK-TO-TOP
        ========================================================================== */
-    .modal-overlay {
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 15, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
       display: none;
       place-items: center;
-      padding: 1.25rem;
+      padding: 1rem;
       z-index: 500;
     }
-    .modal-overlay.open { display: grid; }
+
+    .overlay.open {
+      display: grid;
+    }
+
     .modal-box {
       width: 100%;
       max-width: 560px;
       background: var(--card-solid);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 16px;
-      box-shadow: var(--shadow);
       overflow: hidden;
-      animation: modalIn 0.2s ease;
-    }
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      box-shadow: var(--shadow);
     }
 
-    /* Command Palette */
     .cmd-input-wrap {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.95rem 1.15rem;
+      padding: 0.9rem 1.1rem;
       border-bottom: 1px solid var(--border);
+      gap: 0.65rem;
     }
+
     .cmd-input-wrap input {
-      flex: 1;
+      width: 100%;
       background: transparent;
       border: none;
       outline: none;
       color: var(--text);
-      font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
     }
+
     .cmd-list {
-      max-height: 320px;
+      max-height: 310px;
       overflow-y: auto;
       padding: 0.5rem;
     }
+
     .cmd-item {
       width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       background: transparent;
       border: none;
       color: var(--text);
-      padding: 0.7rem 0.9rem;
+      padding: 0.68rem 0.85rem;
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.88rem;
       cursor: pointer;
+      font-size: 0.88rem;
       text-align: left;
+      transition: background 0.15s;
     }
-    .cmd-item:hover,
-    .cmd-item.selected {
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      color: var(--accent);
+
+    .cmd-item:hover {
+      background: rgba(217, 119, 87, 0.14);
     }
+
     .cmd-cat {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    /* Project Modal */
-    .proj-modal-body { padding: 1.5rem; }
-    .proj-modal-head {
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-head {
       display: flex;
       justify-content: space-between;
-      align-items: start;
+      align-items: flex-start;
       gap: 1rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
+
     .close-btn {
       background: transparent;
       border: 1px solid var(--border);
@@ -1221,29 +1319,39 @@
       cursor: pointer;
       font-size: 1rem;
     }
-    .close-btn:hover { color: var(--text); border-color: var(--accent); }
-    .proj-detail-block { margin-bottom: 1rem; }
-    .proj-detail-block h4 {
+
+    .close-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--text);
+    }
+
+    .modal-section {
+      margin-bottom: 1rem;
+    }
+
+    .modal-section h4 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--terracotta);
       margin-bottom: 0.3rem;
     }
-    .proj-detail-block p { font-size: 0.9rem; color: var(--muted); }
 
-    /* Toast Notification */
+    .modal-section p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     #toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--card-solid);
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      border: 1px solid var(--border-hover);
-      padding: 0.65rem 1.2rem;
-      border-radius: 999px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
       box-shadow: var(--shadow);
@@ -1252,12 +1360,12 @@
       transition: opacity 0.25s, transform 0.25s;
       z-index: 600;
     }
+
     #toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Back to Top & Footer */
     #top-btn {
       position: fixed;
       bottom: 24px;
@@ -1265,83 +1373,117 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--terracotta), #b45309);
       color: #ffffff;
       border: none;
       cursor: pointer;
-      font-size: 1.15rem;
-      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+      font-size: 1.1rem;
+      box-shadow: 0 8px 20px rgba(217, 119, 87, 0.35);
       opacity: 0;
       pointer-events: none;
       transform: translateY(12px);
       transition: opacity 0.25s, transform 0.25s;
       z-index: 90;
     }
-    #top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.2rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
+    #top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
+
+    #tiger-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      background: var(--card-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 90;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    #tiger-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    #tiger-pill .tiger-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    #tiger-pill.paused .tiger-dot {
+      background: var(--muted);
+      box-shadow: none;
+    }
+
     .footer-motifs {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 1.25rem;
-      margin-bottom: 0.85rem;
-      color: var(--accent);
-      opacity: 0.75;
+      gap: 1.1rem;
+      color: var(--terracotta);
+      opacity: 0.65;
+      margin-bottom: 0.75rem;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    @media (max-width: 900px) {
-      .hero, .about-grid, .analytics-grid, .connect-grid, .lab-panel.active {
+    @media (max-width: 880px) {
+      .hero,
+      .about-grid,
+      .analytics-grid,
+      .lab-grid,
+      .contact-form {
         grid-template-columns: 1fr;
       }
-      .nav-links, .kbd-hint { display: none; }
-      .menu-btn { display: inline-flex; }
-    }
-    @media (max-width: 540px) {
-      .websites-grid, .about-highlights, .form-row { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+      }
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
   <div id="scroll-progress"></div>
   <div id="spotlight"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
   <canvas id="bg-canvas"></canvas>
 
-  <!-- ========================================================================
-       STICKY GLASSMORPHIC NAVBAR
-       ======================================================================== -->
+  <!-- Navigation -->
   <nav>
     <div class="nav-inner">
       <a href="#" class="logo">
-        <span class="logo-emblem" aria-hidden="true">
-          <!-- Geometric Alpona Lotus Emblem -->
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.5C14.2 6.2 14.2 9.8 12 12C9.8 9.8 9.8 6.2 12 2.5Z" />
-            <path d="M12 21.5C14.2 17.8 14.2 14.2 12 12C9.8 14.2 9.8 17.8 12 21.5Z" />
-            <path d="M2.5 12C6.2 9.8 9.8 9.8 12 12C9.8 14.2 6.2 14.2 2.5 12Z" />
-            <path d="M21.5 12C17.8 9.8 14.2 9.8 12 12C14.2 14.2 17.8 14.2 21.5 12Z" />
-            <circle cx="12" cy="12" r="1.6" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="logo-text">Suraj <span>Mondal</span></span>
+        <!-- Geometric Alpona Lotus Emblem -->
+        <svg class="logo-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke-dasharray="3 3" opacity="0.55" />
+          <path d="M16 5 C19 10, 19 22, 16 27 C13 22, 13 10, 16 5 Z" />
+          <path d="M5 16 C10 13, 22 13, 27 16 C22 19, 10 19, 5 16 Z" />
+          <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+        </svg>
+        Suraj<span>Mondal</span>
       </a>
 
       <div class="nav-right">
@@ -1353,41 +1495,17 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#websites">Connect</a></li>
         </ul>
-
-        <div class="nav-actions">
-          <button class="icon-btn" id="cmd-open-btn" type="button" aria-label="Open Command Palette">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span class="kbd-hint">Ctrl K</span>
-          </button>
-
-          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Switch to Tussar Ivory">
-            <span id="theme-icon">☀️</span>
-            <span id="theme-label">Ivory</span>
-          </button>
-
-          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-            </svg>
-          </button>
-        </div>
+        <button class="cmd-trigger" id="open-cmd" aria-label="Open Command Palette">
+          <span>Search</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle Indigo Night / Tussar Ivory">☀️</button>
       </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#about">About</a>
-      <a href="#journey">Journey</a>
-      <a href="#analytics">Skills</a>
-      <a href="#lab">Stats Lab</a>
-      <a href="#projects">Projects</a>
-      <a href="#websites">Connect</a>
     </div>
   </nav>
 
   <main class="container">
-    <!-- ======================================================================
-         HERO SECTION & MULTI-TAB PYTHON CONSOLE
-         ====================================================================== -->
+    <!-- Hero Section -->
     <header class="hero">
       <div>
         <div class="badge"><span class="dot"></span> IIT Madras • BS Data Science &amp; Applications</div>
@@ -1397,29 +1515,29 @@
           Foundation Level student passionate about programming, data science, and turning curious ideas into practical solutions.
         </p>
         <div class="cta-row">
-          <a href="#lab" class="btn btn-primary">Try Stats Lab →</a>
-          <a href="#projects" class="btn btn-outline">View Projects</a>
+          <a href="#projects" class="btn btn-primary">Explore Projects →</a>
+          <a href="#lab" class="btn btn-outline">Open Stats Lab</a>
           <a href="#websites" class="btn btn-outline">Connect</a>
         </div>
       </div>
 
-      <!-- Multi-Tab Interactive Hero Python Console -->
+      <!-- Multi-Tab Interactive Python Console -->
       <div class="code-window">
         <div class="window-bar">
           <div class="dots"><span></span><span></span><span></span></div>
           <div class="sys-clock" id="digital-clock">00:00:00</div>
         </div>
         <div class="code-tabs" role="tablist">
-          <button class="code-tab active" type="button" data-tab="profile">suraj_mondal.py</button>
-          <button class="code-tab" type="button" data-tab="stats">iitm_stats.py</button>
-          <button class="code-tab" type="button" data-tab="mc">monte_carlo.py</button>
+          <button class="code-tab active" data-tab="profile" role="tab">suraj_mondal.py</button>
+          <button class="code-tab" data-tab="stats" role="tab">iitm_stats.py</button>
+          <button class="code-tab" data-tab="pi" role="tab">monte_carlo.py</button>
         </div>
-        <div class="code-body" id="code-body"></div>
+        <div class="code-body" id="code-display"></div>
         <div class="terminal-bar">
-          <span style="font-size: 0.72rem; color: #22c55e;">● PYTHON 3.12</span>
-          <div class="terminal-actions">
-            <button class="copy-code-btn" id="copy-code-btn" type="button">Copy</button>
-            <button class="run-btn" id="run-code-btn" type="button">▶ RUN</button>
+          <span style="font-size: 0.72rem; color: #22c55e;">● PYTHON 3.12 READY</span>
+          <div class="term-actions">
+            <button class="mini-term-btn" id="copy-code-btn">Copy</button>
+            <button class="run-btn" id="run-code-btn">▶ RUN</button>
           </div>
         </div>
         <div class="terminal-out" id="terminal-out"></div>
@@ -1429,40 +1547,40 @@
     <!-- Infinite Tech Marquee -->
     <div class="marquee-wrap">
       <div class="marquee-track">
-        <span class="marquee-pill"><span class="pill-dot"></span>Python</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Statistics</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Mathematics</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Computational Thinking</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Data Analysis</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Git &amp; GitHub</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>HTML &amp; CSS</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Problem Solving</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Python</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Statistics</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Mathematics</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Computational Thinking</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Data Analysis</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Git &amp; GitHub</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>HTML &amp; CSS</span>
-        <span class="marquee-pill"><span class="pill-dot"></span>Problem Solving</span>
+        <span class="marquee-pill">Python</span>
+        <span class="marquee-pill">Statistics I &amp; II</span>
+        <span class="marquee-pill">Mathematics I &amp; II</span>
+        <span class="marquee-pill">Computational Thinking</span>
+        <span class="marquee-pill">Data Analysis</span>
+        <span class="marquee-pill">Probability Distributions</span>
+        <span class="marquee-pill">Git &amp; GitHub</span>
+        <span class="marquee-pill">HTML5 Canvas &amp; JS</span>
+        <span class="marquee-pill">Problem Solving</span>
+        <span class="marquee-pill">Python</span>
+        <span class="marquee-pill">Statistics I &amp; II</span>
+        <span class="marquee-pill">Mathematics I &amp; II</span>
+        <span class="marquee-pill">Computational Thinking</span>
+        <span class="marquee-pill">Data Analysis</span>
+        <span class="marquee-pill">Probability Distributions</span>
+        <span class="marquee-pill">Git &amp; GitHub</span>
+        <span class="marquee-pill">HTML5 Canvas &amp; JS</span>
+        <span class="marquee-pill">Problem Solving</span>
       </div>
     </div>
 
     <!-- Kantha Divider 1: Conch Shell -->
     <div class="kantha-divider" aria-hidden="true">
       <span class="kantha-line"></span>
-      <span class="kantha-icon" title="Conch Shell">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 17C4.5 13 6.5 7.5 11.5 5.5C16 3.5 20 6 19 10C18 14 14.5 17.5 9.5 18.5L5 20L6 17Z" />
-          <path d="M9.5 15C8.5 12.5 9.5 9.5 12.5 8.5C14.5 7.8 16 9.2 15.2 11.2C14.5 13 12.5 13.8 11.2 12.8" />
+      <span class="kantha-emblem" title="Traditional Conch Shell Motif">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 18 C4 12, 9 5, 16 5 C20 5, 21 8, 19 11 C17 14, 13 18, 8 19 Z" />
+          <path d="M11 11 C13 9, 16 9, 16 11 C16 13, 13 14, 11 13" />
         </svg>
       </span>
       <span class="kantha-line"></span>
     </div>
 
-    <!-- ======================================================================
-         ABOUT ME & LIVE GITHUB TELEMETRY
-         ====================================================================== -->
+    <!-- About Me Section -->
     <section id="about" class="reveal">
       <div class="sec-label">// Introduction</div>
       <h2>About Me</h2>
@@ -1472,32 +1590,41 @@
             Hello! My name is Suraj Mondal. I am a curious and enthusiastic learner pursuing the Foundation Level of the BS Degree in Data Science and Applications at IIT Madras. I am passionate about technology, programming, and problem-solving. I enjoy learning new skills, exploring innovative ideas, and continuously improving myself. My goal is to build a strong foundation in Data Science and apply my knowledge to real-world challenges.
           </p>
         </div>
-
         <div class="about-highlights">
           <div class="mini-card">
-            <div class="mini-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <div class="mini-icon" title="Clay Oil Lamp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <path d="M12 4 C14 7, 14 9, 12 11 C10 9, 10 7, 12 4 Z" />
+                <path d="M4 14 C6 19, 18 19, 20 14 Z" />
+              </svg>
             </div>
             <h4>IIT Madras</h4>
             <p>BS Data Science (Foundation)</p>
           </div>
           <div class="mini-card">
-            <div class="mini-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <div class="mini-icon" title="Ektara Folk Instrument">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="17" r="4" />
+                <path d="M10 13 L9 4 M14 13 L15 4 M12 13 L12 4" />
+              </svg>
             </div>
             <h4>Tech &amp; Code</h4>
             <p>Python, Web &amp; Algorithms</p>
           </div>
           <div class="mini-card">
-            <div class="mini-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div class="mini-icon" title="Conch Shell">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <path d="M5 18 C4 12, 9 5, 16 5 C20 5, 21 8, 19 11 C17 14, 13 18, 8 19 Z" />
+              </svg>
             </div>
             <h4>Curious Mind</h4>
             <p>Exploring innovative ideas</p>
           </div>
           <div class="mini-card">
-            <div class="mini-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            <div class="mini-icon" title="Bankura Terracotta Horse">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 19 L9 12 L15 12 L17 19 M9 12 L11 6 L15 5 L14 8 L11 9" />
+              </svg>
             </div>
             <h4>Goal-Driven</h4>
             <p>Solving real-world problems</p>
@@ -1505,7 +1632,7 @@
         </div>
       </div>
 
-      <!-- Live GitHub Stats Strip -->
+      <!-- Live GitHub Stats -->
       <div class="stats-strip">
         <div class="stat-card">
           <div class="stat-num" id="gh-repos">--</div>
@@ -1529,18 +1656,17 @@
     <!-- Kantha Divider 2: Bankura Terracotta Horse -->
     <div class="kantha-divider" aria-hidden="true">
       <span class="kantha-line"></span>
-      <span class="kantha-icon" title="Bankura Terracotta Horse">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 3L16.5 5.5L19 6.5L17 9L15.5 12.5H9.5L7.5 10.5L5.5 12" />
-          <path d="M9.5 12.5L8.5 20M15.5 12.5L16.5 20M15 3L13.5 6L13.5 10" />
+      <span class="kantha-emblem" title="Bankura Terracotta Horse Motif">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 19 L8 13 L15 13 L17 19" />
+          <path d="M8 13 L10 6 L15 5 L13 8 L10 9" />
+          <path d="M15 13 L18 11" />
         </svg>
       </span>
       <span class="kantha-line"></span>
     </div>
 
-    <!-- ======================================================================
-         ACADEMIC ROADMAP
-         ====================================================================== -->
+    <!-- Academic Roadmap -->
     <section id="journey" class="reveal">
       <div class="sec-label">// Academic Roadmap</div>
       <h2>IITM BS Data Science Journey</h2>
@@ -1563,50 +1689,32 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         DATA-NODE WIREFRAME ROYAL BENGAL TIGER STRIP
-         ====================================================================== -->
-    <section id="tiger-strip" class="tiger-strip-section reveal" aria-label="Wireframe Royal Bengal Tiger Kinematics">
-      <div class="tiger-strip">
-        <div class="tiger-strip-head">
-          <span class="tiger-strip-title">// KINEMATIC MESH • ROYAL BENGAL TIGER</span>
-          <div class="tiger-strip-controls">
-            <span class="tiger-telemetry" id="tiger-telemetry">32 NODES • 54 EDGES</span>
-            <button class="tiger-toggle-btn" id="tiger-toggle-btn" type="button" aria-label="Pause or play tiger animation">❚❚ Pause</button>
-          </div>
-        </div>
-        <canvas id="tiger-canvas"></canvas>
-      </div>
-    </section>
-
     <!-- Kantha Divider 3: Woven Hand Fan -->
     <div class="kantha-divider" aria-hidden="true">
       <span class="kantha-line"></span>
-      <span class="kantha-icon" title="Woven Hand Fan">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="10" r="6.5" />
-          <path d="M12 3.5V16.5M5.5 10H18.5M12 16.5V21.5" />
+      <span class="kantha-emblem" title="Traditional Woven Hand Fan Motif">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="10" r="6" />
+          <path d="M12 16 L12 21 M8 10 L16 10 M12 6 L12 14" />
         </svg>
       </span>
       <span class="kantha-line"></span>
     </div>
 
-    <!-- ======================================================================
-         SKILLS, ALPONA RADAR & IITM COURSEWORK
-         ====================================================================== -->
+    <!-- Skills & Core Competency Radar -->
     <section id="analytics" class="reveal">
       <div class="sec-label">// Graphical Analytics</div>
       <h2>Skills &amp; Technical Proficiency</h2>
 
       <div class="analytics-grid">
         <div class="card radar-wrap">
-          <h3 style="margin-bottom: 0.65rem; font-size: 1.05rem;">Core Competency Radar</h3>
+          <h3 style="margin-bottom: 0.7rem; font-size: 1.02rem;">Core Competency Radar</h3>
           <canvas id="radar-canvas" width="320" height="300"></canvas>
-          <div class="radar-hint" id="radar-hint">Hover over any vertex to inspect score</div>
+          <div class="radar-readout" id="radar-readout">Hover a vertex to inspect score</div>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom: 1.25rem; font-size: 1.05rem;">Technical Proficiency</h3>
+          <h3 style="margin-bottom: 1.2rem; font-size: 1.02rem;">Technical Proficiency</h3>
           <div class="bar-item">
             <div class="bar-head"><span>Python Programming</span><span>85%</span></div>
             <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
@@ -1631,101 +1739,22 @@
       </div>
 
       <!-- IITM Foundation Coursework Tracker -->
-      <div class="coursework-bar">
-        <span class="coursework-label">IITM FOUNDATION TRACK:</span>
-        <span class="course-pill"><span></span>Python</span>
-        <span class="course-pill"><span></span>Statistics I</span>
-        <span class="course-pill"><span></span>Statistics II</span>
-        <span class="course-pill"><span></span>Mathematics I</span>
-        <span class="course-pill"><span></span>Mathematics II</span>
-        <span class="course-pill"><span></span>Computational Thinking</span>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         LIVE STATISTICS & PROBABILITY MINI-LAB
-         ====================================================================== -->
-    <section id="lab" class="reveal">
-      <div class="sec-label">// Interactive Playground</div>
-      <h2>Live Statistics &amp; Probability Mini-Lab</h2>
-
-      <div class="card lab-card">
-        <div class="lab-header">
-          <div>
-            <h3 style="font-size: 1.08rem; margin-bottom: 0.2rem;">Explore Data Science Concepts Live</h3>
-            <p style="font-size: 0.86rem; color: var(--muted);">Interactive HTML5 Canvas simulations built with vanilla JavaScript.</p>
-          </div>
-          <div class="lab-tabs" role="tablist">
-            <button class="lab-tab active" type="button" data-lab="normal">Normal Distribution</button>
-            <button class="lab-tab" type="button" data-lab="pi">Monte Carlo π</button>
-          </div>
+      <div class="coursework-strip">
+        <div class="course-chip">
+          <div><strong>Mathematics I &amp; II</strong><span>Linear Algebra &amp; Calculus</span></div>
+          <span class="course-status" title="Active"></span>
         </div>
-
-        <!-- Tab 1: Normal Distribution Simulator -->
-        <div class="lab-panel active" id="lab-normal">
-          <div class="lab-canvas-wrap">
-            <canvas id="normal-canvas" width="580" height="290"></canvas>
-          </div>
-          <div class="lab-controls">
-            <div class="slider-group">
-              <label>Mean (μ) <span id="val-mu">0.0</span></label>
-              <input type="range" id="slider-mu" min="-2.5" max="2.5" step="0.1" value="0" />
-            </div>
-            <div class="slider-group">
-              <label>Std Dev (σ) <span id="val-sigma">1.0</span></label>
-              <input type="range" id="slider-sigma" min="0.4" max="2.0" step="0.1" value="1" />
-            </div>
-            <div class="slider-group">
-              <label>Sample Size (N) <span id="val-n">400</span></label>
-              <input type="range" id="slider-n" min="50" max="1500" step="50" value="400" />
-            </div>
-            <div class="lab-metrics">
-              <div class="metric-box">
-                <div class="m-label">SAMPLE MEAN</div>
-                <div class="m-val" id="out-mean">0.00</div>
-              </div>
-              <div class="metric-box">
-                <div class="m-label">SAMPLE SD</div>
-                <div class="m-val" id="out-sd">1.00</div>
-              </div>
-            </div>
-            <button class="btn btn-primary btn-sm" id="resample-btn" type="button">↻ Resample Distribution</button>
-          </div>
+        <div class="course-chip">
+          <div><strong>Statistics I &amp; II</strong><span>Probability &amp; Distributions</span></div>
+          <span class="course-status" title="Active"></span>
         </div>
-
-        <!-- Tab 2: Monte Carlo Pi Estimator -->
-        <div class="lab-panel" id="lab-pi">
-          <div class="lab-canvas-wrap">
-            <canvas id="pi-canvas" width="320" height="320" style="max-width: 320px;"></canvas>
-          </div>
-          <div class="lab-controls">
-            <p style="font-size: 0.86rem; color: var(--muted);">
-              Randomly drop points into a unit square. The ratio of points inside the inscribed quarter-circle approximates <strong>π / 4</strong>.
-            </p>
-            <div class="lab-metrics">
-              <div class="metric-box">
-                <div class="m-label">ESTIMATED π</div>
-                <div class="m-val" id="pi-est">0.0000</div>
-              </div>
-              <div class="metric-box">
-                <div class="m-label">ERROR %</div>
-                <div class="m-val" id="pi-err">--</div>
-              </div>
-              <div class="metric-box">
-                <div class="m-label">INSIDE CIRCLE</div>
-                <div class="m-val" id="pi-in">0</div>
-              </div>
-              <div class="metric-box">
-                <div class="m-label">TOTAL POINTS</div>
-                <div class="m-val" id="pi-total">0</div>
-              </div>
-            </div>
-            <div class="lab-btn-row">
-              <button class="btn btn-primary btn-sm" id="pi-drop-500" type="button">+ Drop 500 Points</button>
-              <button class="btn btn-outline btn-sm" id="pi-drop-2000" type="button">+2,000</button>
-              <button class="btn btn-outline btn-sm" id="pi-reset" type="button">Reset</button>
-            </div>
-          </div>
+        <div class="course-chip">
+          <div><strong>Computational Thinking</strong><span>Logic &amp; Data Structures</span></div>
+          <span class="course-status" title="Active"></span>
+        </div>
+        <div class="course-chip">
+          <div><strong>Programming in Python</strong><span>Algorithms &amp; OOP</span></div>
+          <span class="course-status" title="Active"></span>
         </div>
       </div>
     </section>
@@ -1733,27 +1762,88 @@
     <!-- Kantha Divider 4: Ektara -->
     <div class="kantha-divider" aria-hidden="true">
       <span class="kantha-line"></span>
-      <span class="kantha-icon" title="Ektara">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="17.5" r="3.8" />
-          <path d="M9.2 14.5L10.6 3.5M14.8 14.5L13.4 3.5M12 3.5V17.5M9.8 5H14.2" />
+      <span class="kantha-emblem" title="Traditional Ektara Motif">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="17" r="4" />
+          <path d="M9.5 13.5 L8.5 4 M14.5 13.5 L15.5 4 M12 13 L12 4" />
         </svg>
       </span>
       <span class="kantha-line"></span>
     </div>
 
-    <!-- ======================================================================
-         FEATURED PROJECTS & LIVE GITHUB REPOSITORIES
-         ====================================================================== -->
+    <!-- Interactive Statistics & Probability Mini-Lab -->
+    <section id="lab" class="reveal">
+      <div class="sec-label">// Interactive Playground</div>
+      <h2>Live Statistics &amp; Probability Mini-Lab</h2>
+
+      <div class="lab-grid">
+        <!-- Normal Distribution Simulator -->
+        <div class="card">
+          <div class="lab-header">
+            <h3>Normal Distribution Simulator</h3>
+            <span class="lab-tag">N(&mu;, &sigma;&sup2;)</span>
+          </div>
+          <canvas id="normal-canvas" class="lab-canvas"></canvas>
+          <div class="sliders-grid">
+            <div class="slider-box">
+              <label><span>Mean (&mu;)</span><span id="val-mu">0.0</span></label>
+              <input type="range" id="slider-mu" min="-2.5" max="2.5" step="0.1" value="0" />
+            </div>
+            <div class="slider-box">
+              <label><span>Std (&sigma;)</span><span id="val-sigma">1.0</span></label>
+              <input type="range" id="slider-sigma" min="0.4" max="2.2" step="0.1" value="1" />
+            </div>
+            <div class="slider-box">
+              <label><span>Samples (N)</span><span id="val-n">600</span></label>
+              <input type="range" id="slider-n" min="100" max="2000" step="100" value="600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Monte Carlo Pi Estimator -->
+        <div class="card">
+          <div class="lab-header">
+            <h3>Monte Carlo &pi; Estimator</h3>
+            <span class="lab-tag">Stochastic</span>
+          </div>
+          <canvas id="pi-canvas" class="lab-canvas"></canvas>
+          <div class="pi-controls">
+            <div class="pi-readout">
+              &pi; &approx; <strong id="pi-est">0.0000</strong>
+              <span style="color: var(--muted); margin-left: 0.45rem;" id="pi-count">(0 pts)</span>
+            </div>
+            <div class="pi-btn-group">
+              <button class="small-btn" id="pi-add-500">+500</button>
+              <button class="small-btn" id="pi-add-2000">+2000</button>
+              <button class="small-btn" id="pi-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kantha Divider 5: Clay Tea Cup -->
+    <div class="kantha-divider" aria-hidden="true">
+      <span class="kantha-line"></span>
+      <span class="kantha-emblem" title="Traditional Clay Tea Cup Motif">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M6 9 L18 9 L16 19 L8 19 Z" />
+          <path d="M9 5 C9 3.5, 11 3.5, 11 5 M13 5 C13 3.5, 15 3.5, 15 5" />
+        </svg>
+      </span>
+      <span class="kantha-line"></span>
+    </div>
+
+    <!-- Featured Projects -->
     <section id="projects" class="reveal">
       <div class="sec-label">// Selected Work</div>
       <h2>Featured Projects</h2>
 
       <div class="filter-row">
-        <button class="filter-btn active" type="button" data-filter="all">All</button>
-        <button class="filter-btn" type="button" data-filter="data">Data Science</button>
-        <button class="filter-btn" type="button" data-filter="python">Python</button>
-        <button class="filter-btn" type="button" data-filter="web">Web</button>
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="data">Data Science</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="web">Web</button>
       </div>
 
       <div class="projects-grid">
@@ -1768,11 +1858,9 @@
               <span class="tech-pill">Probability</span>
             </div>
           </div>
-          <div class="project-footer">
-            <div class="project-links">
-              <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer">View Code →</a>
-            </div>
-            <button class="inspect-btn" type="button" data-project="eda">Inspect Details</button>
+          <div class="project-links">
+            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener">View Code →</a>
+            <button class="inspect-btn" data-project="eda">Inspect Details</button>
           </div>
         </article>
 
@@ -1787,11 +1875,9 @@
               <span class="tech-pill">Git</span>
             </div>
           </div>
-          <div class="project-footer">
-            <div class="project-links">
-              <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer">View Code →</a>
-            </div>
-            <button class="inspect-btn" type="button" data-project="python">Inspect Details</button>
+          <div class="project-links">
+            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener">View Code →</a>
+            <button class="inspect-btn" data-project="suite">Inspect Details</button>
           </div>
         </article>
 
@@ -1799,152 +1885,179 @@
           <div>
             <span class="tag">Web &amp; Viz</span>
             <h3>Interactive Data Portfolio</h3>
-            <p>Animated personal portfolio hosted on GitHub Pages with live GitHub API stats, 3D tilt cards, and HTML5 Canvas graphics.</p>
+            <p>Animated personal portfolio hosted on GitHub Pages with live GitHub API stats, interactive probability labs, and HTML5 Canvas graphics.</p>
             <div class="tech-row">
               <span class="tech-pill">HTML5 Canvas</span>
               <span class="tech-pill">CSS3</span>
               <span class="tech-pill">JavaScript</span>
             </div>
           </div>
-          <div class="project-footer">
-            <div class="project-links">
-              <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank" rel="noopener noreferrer">View Code →</a>
-              <a href="https://surajmondal1.github.io" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+          <div class="project-links">
+            <div>
+              <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank" rel="noopener" style="margin-right: 0.75rem;">Code →</a>
+              <a href="https://surajmondal1.github.io" target="_blank" rel="noopener">Live ↗</a>
             </div>
-            <button class="inspect-btn" type="button" data-project="portfolio">Inspect Details</button>
+            <button class="inspect-btn" data-project="portfolio">Inspect Details</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Kantha Divider 5: Terracotta Clay Tea Cup -->
-    <div class="kantha-divider" aria-hidden="true">
-      <span class="kantha-line"></span>
-      <span class="kantha-icon" title="Terracotta Clay Tea Cup">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 11H17L15 20H9L7 11Z" />
-          <path d="M10 8C10 7 11 6.5 11 5.5M14 8C14 7 15 6.5 15 5.5" />
-        </svg>
-      </span>
-      <span class="kantha-line"></span>
-    </div>
-
-    <!-- ======================================================================
-         CONNECT HUB, QUICK-COPY EMAIL & MESSAGE FORM
-         ====================================================================== -->
+    <!-- Connect With Me Across the Web -->
     <section id="websites" class="reveal">
-      <div class="sec-label">// Profiles &amp; Direct Contact</div>
+      <div class="sec-label">// Profiles &amp; Contact</div>
       <h2>Connect With Me Across the Web</h2>
 
-      <div class="connect-grid">
-        <div>
-          <div class="websites-grid">
-            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener noreferrer" class="card site-card">
-              <div class="site-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              </div>
-              <div class="site-info"><h4>GitHub</h4><span>@SurajMondal1</span></div>
-              <span class="site-arrow">↗</span>
-            </a>
-
-            <a href="https://linkedin.com/in/surajmondal1" target="_blank" rel="noopener noreferrer" class="card site-card">
-              <div class="site-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              </div>
-              <div class="site-info"><h4>LinkedIn</h4><span>Professional Profile</span></div>
-              <span class="site-arrow">↗</span>
-            </a>
-
-            <a href="https://surajmondal1.github.io" target="_blank" rel="noopener noreferrer" class="card site-card">
-              <div class="site-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <div class="site-info"><h4>Portfolio</h4><span>surajmondal1.github.io</span></div>
-              <span class="site-arrow">↗</span>
-            </a>
-
-            <a href="mailto:surajmofficial@hotmail.com" class="card site-card">
-              <div class="site-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
-              <span class="site-arrow">↗</span>
-            </a>
+      <div class="websites-grid">
+        <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener" class="card site-card">
+          <div class="site-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
           </div>
-        </div>
+          <div class="site-info"><h4>GitHub</h4><span>@SurajMondal1</span></div>
+          <span class="site-arrow">↗</span>
+        </a>
 
-        <!-- Quick Message Form -->
-        <div class="card">
-          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Send a Quick Message</h3>
-          <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 1.1rem;">Have a Data Science idea, project, or collaboration in mind?</p>
-          <form class="msg-form" id="contact-form" novalidate>
-            <div class="form-row">
-              <input type="text" id="msg-name" placeholder="Your Name" required />
-              <input type="email" id="msg-email" placeholder="Your Email" required />
-            </div>
-            <textarea id="msg-body" placeholder="Write your message here..." required></textarea>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
-              <button class="btn btn-primary btn-sm" type="submit">Send Message →</button>
-              <span class="form-status" id="form-status"></span>
-            </div>
-          </form>
-        </div>
+        <a href="https://linkedin.com/in/surajmondal1" target="_blank" rel="noopener" class="card site-card">
+          <div class="site-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </div>
+          <div class="site-info"><h4>LinkedIn</h4><span>Professional Profile</span></div>
+          <span class="site-arrow">↗</span>
+        </a>
+
+        <a href="https://surajmondal1.github.io" target="_blank" rel="noopener" class="card site-card">
+          <div class="site-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <div class="site-info"><h4>Portfolio</h4><span>surajmondal1.github.io</span></div>
+          <span class="site-arrow">↗</span>
+        </a>
+
+        <a href="mailto:surajmofficial@hotmail.com" class="card site-card">
+          <div class="site-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </div>
+          <div class="site-info"><h4>Email</h4><span>Direct Message</span></div>
+          <span class="site-arrow">↗</span>
+        </a>
+      </div>
+
+      <!-- Quick Message Form -->
+      <div class="card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 1rem;">Send a Quick Message</h3>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="sender-name">Your Name</label>
+            <input type="text" id="sender-name" placeholder="e.g., Your Name" required />
+          </div>
+          <div class="form-field">
+            <label for="sender-email">Your Email</label>
+            <input type="email" id="sender-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-field full">
+            <label for="sender-msg">Message</label>
+            <textarea id="sender-msg" rows="3" placeholder="Let's collaborate on Data Science, Python, or IITM projects..." required></textarea>
+          </div>
+          <div class="form-field full">
+            <button type="submit" class="btn btn-primary" style="width: fit-content;">Send Message →</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Command Palette Modal -->
-  <div class="modal-overlay" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="overlay" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command Palette">
     <div class="modal-box">
       <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="cmd-input" placeholder="Type a command or jump to a section..." autocomplete="off" />
-        <button class="close-btn" id="cmd-close-btn" type="button" aria-label="Close">×</button>
+        <span style="color: var(--terracotta); font-family: 'JetBrains Mono', monospace;">&gt;_</span>
+        <input type="text" id="cmd-input" placeholder="Type a command or search sections..." autocomplete="off" />
+        <button class="close-btn" id="close-cmd" aria-label="Close Command Palette">✕</button>
       </div>
       <div class="cmd-list" id="cmd-list"></div>
     </div>
   </div>
 
   <!-- Project Details Modal -->
-  <div class="modal-overlay" id="proj-modal" role="dialog" aria-modal="true" aria-label="Project Details">
+  <div class="overlay" id="project-overlay" role="dialog" aria-modal="true" aria-label="Project Details">
     <div class="modal-box">
-      <div class="proj-modal-body" id="proj-modal-content"></div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <span class="tag" id="modal-tag">Category</span>
+            <h3 id="modal-title" style="font-size: 1.25rem; margin-top: 0.2rem;">Project Title</h3>
+          </div>
+          <button class="close-btn" id="close-project" aria-label="Close Project Modal">✕</button>
+        </div>
+        <div class="modal-section">
+          <h4>Problem Statement</h4>
+          <p id="modal-problem"></p>
+        </div>
+        <div class="modal-section">
+          <h4>Technical Approach</h4>
+          <p id="modal-approach"></p>
+        </div>
+        <div class="modal-section">
+          <h4>Key Learnings</h4>
+          <p id="modal-learnings"></p>
+        </div>
+        <a id="modal-link" href="https://github.com/SurajMondal1" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 0.4rem;">Open Repository ↗</a>
+      </div>
     </div>
   </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
-  <button id="top-btn" type="button" aria-label="Back to top">↑</button>
+  <button id="tiger-pill" aria-label="Toggle Background Bengal Tiger">
+    <span class="tiger-dot"></span>
+    <span id="tiger-pill-text">Bengal Tiger • Running</span>
+  </button>
+  <button id="top-btn" aria-label="Back to top">↑</button>
 
+  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-motifs" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3C14 6.5 14 9.5 12 12C10 9.5 10 6.5 12 3Z"/><path d="M12 21C14 17.5 14 14.5 12 12C10 14.5 10 17.5 12 21Z"/><path d="M3 12C6.5 10 9.5 10 12 12C9.5 14 6.5 14 3 12Z"/><path d="M21 12C17.5 10 14.5 10 12 12C14.5 14 17.5 14 21 12Z"/></svg>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 17C4.5 13 6.5 7.5 11.5 5.5C16 3.5 20 6 19 10C18 14 14.5 17.5 9.5 18.5L5 20L6 17Z"/></svg>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 3L16.5 5.5L19 6.5L17 9L15.5 12.5H9.5L7.5 10.5L5.5 12"/><path d="M9.5 12.5L8.5 20M15.5 12.5L16.5 20"/></svg>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 11H17L15 20H9L7 11Z"/><path d="M10 8C10 7 11 6.5 11 5.5M14 8C14 7 15 6.5 15 5.5"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" stroke-dasharray="2 3" /><circle cx="12" cy="12" r="2.5" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 18 C4 12, 9 5, 16 5 C20 5, 21 8, 19 11 C17 14, 13 18, 8 19 Z" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 19 L8 13 L15 13 L17 19 M8 13 L10 6 L15 5" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9 L18 9 L16 19 L8 19 Z" /></svg>
       </div>
       <div>© 2026 Suraj Mondal • IIT Madras BS in Data Science &amp; Applications</div>
     </div>
   </footer>
 
-  <!-- ========================================================================
-       JAVASCRIPT: INTERACTIVE FEATURES, STATS LAB, COMMAND PALETTE & CANVAS
-       ======================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      /* Toast Helper & Safe Clipboard Copy */
+      /* ========================================================================
+         1. UTILITIES: TOAST & SAFE CLIPBOARD COPY
+         ======================================================================== */
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
       }
 
-      function copyText(text, successMsg) {
+      function copyToClipboard(text, successMsg) {
         try {
           const ta = document.createElement('textarea');
           ta.value = text;
@@ -1956,53 +2069,49 @@
           document.body.removeChild(ta);
           showToast(successMsg);
         } catch (err) {
-          showToast('Copy failed — please copy manually');
+          showToast('Copy unavailable in this browser');
         }
       }
 
-      /* 1. Scroll Progress & Back-to-Top */
+      /* ========================================================================
+         2. SCROLL PROGRESS, BACK-TO-TOP & CURSOR SPOTLIGHT
+         ======================================================================== */
       const progressBar = document.getElementById('scroll-progress');
       const topBtn = document.getElementById('top-btn');
+      const spotlight = document.getElementById('spotlight');
+
       window.addEventListener('scroll', () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        progressBar.style.width = (scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0) + '%';
-        topBtn.classList.toggle('show', window.scrollY > 400);
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.width = `${(window.scrollY / maxScroll) * 100}%`;
+        topBtn.classList.toggle('show', window.scrollY > 380);
       });
+
       topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      /* 2. Mouse Spotlight */
-      const spotlight = document.getElementById('spotlight');
       window.addEventListener('mousemove', (e) => {
         spotlight.style.setProperty('--mx', e.clientX + 'px');
         spotlight.style.setProperty('--my', e.clientY + 'px');
       });
 
-      /* 3. Dual Theme Toggle: Indigo Night <-> Tussar Ivory */
+      /* ========================================================================
+         3. THEME TOGGLE (INDIGO NIGHT / TUSSAR IVORY)
+         ======================================================================== */
       const themeBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const themeLabel = document.getElementById('theme-label');
-
       function toggleTheme() {
         const root = document.documentElement;
         const isDark = root.getAttribute('data-theme') === 'dark';
         root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        themeIcon.textContent = isDark ? '🌙' : '☀️';
-        themeLabel.textContent = isDark ? 'Indigo' : 'Ivory';
+        themeBtn.textContent = isDark ? '🌙' : '☀️';
         drawRadar();
         drawNormalDist();
-        drawPiCanvas();
+        renderPiCanvas();
+        showToast(isDark ? 'Switched to Tussar Ivory (Light)' : 'Switched to Indigo Night (Dark)');
       }
       themeBtn.addEventListener('click', toggleTheme);
 
-      /* Mobile Navigation Drawer */
-      const menuBtn = document.getElementById('menu-toggle');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-      menuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
-      mobileDrawer.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
-      });
-
-      /* 4. Hero Typing Animation */
+      /* ========================================================================
+         4. HERO TYPING EFFECT & LIVE DIGITAL CLOCK
+         ======================================================================== */
       const phrases = [
         'IITM BS Data Science Student',
         'Passionate Problem Solver',
@@ -2011,20 +2120,34 @@
       ];
       let pIdx = 0, cIdx = 0, deleting = false;
       const typedEl = document.getElementById('typed-text');
+
       function typeLoop() {
         const current = phrases[pIdx];
         typedEl.textContent = deleting ? current.slice(0, --cIdx) : current.slice(0, ++cIdx);
-        let speed = deleting ? 45 : 80;
+        let speed = deleting ? 42 : 78;
         if (!deleting && cIdx === current.length) { speed = 1500; deleting = true; }
-        else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 350; }
+        else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 320; }
         setTimeout(typeLoop, speed);
       }
       typeLoop();
 
-      /* 5. Multi-Tab Interactive Hero Python Console */
+      function updateClock() {
+        const el = document.getElementById('digital-clock');
+        if (!el) return;
+        const now = new Date();
+        const date = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const time = now.toLocaleTimeString('en-GB');
+        el.textContent = `${date} • ${time}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      /* ========================================================================
+         5. MULTI-TAB INTERACTIVE PYTHON CONSOLE
+         ======================================================================== */
       const codeSnippets = {
         profile: {
-          raw: `class SurajMondal:\n  def __init__(self):\n    self.institute = "IIT Madras"\n    self.program = "BS Data Science"\n    self.level = "Foundation"\n    self.traits = ["Curious", "Problem Solver"]\n    self.goal = "Real-world impact"`,
+          raw: `class SurajMondal:\n  def __init__(self):\n    self.institute = "IIT Madras"\n    self.program = "BS Data Science"\n    self.level = "Foundation"\n    self.traits = ["Curious", "Problem Solver"]\n    self.goal = "Real-world impact"\n# Click Run to execute profile`,
           html: [
             `<span class="kw">class</span> <span class="fn">SurajMondal</span>:`,
             `  <span class="kw">def</span> <span class="fn">__init__</span>(self):`,
@@ -2033,80 +2156,76 @@
             `    self.level = <span class="str">"Foundation"</span>`,
             `    self.traits = [<span class="str">"Curious"</span>, <span class="str">"Problem Solver"</span>]`,
             `    self.goal = <span class="str">"Real-world impact"</span>`,
-            `<span class="cm"># Click ▶ RUN to execute profile</span>`
+            `<span class="cm"># Click Run to execute profile</span>`
           ],
-          run: () => `> python suraj_mondal.py\n> Student: Suraj Mondal | IIT Madras (BS Data Science)\n> Status: Ready to build & collaborate 🚀`
+          run: () => `&gt; Running suraj_mondal.py...<br/>&gt; Status: Ready to build &amp; collaborate with IITM Data Science 🚀`
         },
         stats: {
-          raw: `import statistics as st\nscores = [85, 80, 82, 88, 78]\nmean = st.mean(scores)\nsd = round(st.stdev(scores), 2)\nprint(f"Mean: {mean}% | SD: {sd}")`,
+          raw: `import math\nscores = [85, 80, 82, 88, 78]\nmean = sum(scores) / len(scores)\nvar = sum((x - mean) ** 2 for x in scores) / len(scores)\nprint(f"Mean: {mean:.2f}, StdDev: {math.sqrt(var):.2f}")`,
           html: [
-            `<span class="kw">import</span> statistics <span class="kw">as</span> st`,
+            `<span class="kw">import</span> math`,
             `scores = [<span class="num">85</span>, <span class="num">80</span>, <span class="num">82</span>, <span class="num">88</span>, <span class="num">78</span>]`,
-            `mean = st.<span class="fn">mean</span>(scores)`,
-            `sd = <span class="fn">round</span>(st.<span class="fn">stdev</span>(scores), <span class="num">2</span>)`,
-            `<span class="fn">print</span>(<span class="str">f"Mean: {mean}% | SD: {sd}"</span>)`,
-            `<span class="cm"># Foundation skill telemetry</span>`
+            `mean = <span class="fn">sum</span>(scores) / <span class="fn">len</span>(scores)`,
+            `var = <span class="fn">sum</span>((x - mean) ** <span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> scores) / <span class="fn">len</span>(scores)`,
+            `<span class="fn">print</span>(<span class="str">f"Mean: {mean:.2f}, StdDev: {math.sqrt(var):.2f}"</span>)`
           ],
-          run: () => `> python iitm_stats.py\n> Core Competency Mean: 82.6% | Std Dev: 3.97\n> Strongest Axis: Computational Thinking (88%)`
+          run: () => `&gt; Running iitm_stats.py...<br/>&gt; Mean: 82.60, StdDev: 3.56 (5 core competencies)`
         },
-        mc: {
-          raw: `import random\nn = 10000\ninside = sum(1 for _ in range(n) if random.random()**2 + random.random()**2 <= 1)\nprint(f"Pi approx: {4 * inside / n:.5f}")`,
+        pi: {
+          raw: `import random\nN = 10000\ninside = sum(1 for _ in range(N)\n             if random.random()**2 + random.random()**2 <= 1)\nprint(f"Estimated Pi = {4 * inside / N:.5f}")`,
           html: [
             `<span class="kw">import</span> random`,
-            `n = <span class="num">10000</span>`,
-            `inside = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(n)`,
-            `  <span class="kw">if</span> random.<span class="fn">random</span>()**<span class="num">2</span> + random.<span class="fn">random</span>()**<span class="num">2</span> &lt;= <span class="num">1</span>)`,
-            `<span class="fn">print</span>(<span class="str">f"Pi approx: {4 * inside / n:.5f}"</span>)`,
-            `<span class="cm"># Live Monte Carlo simulation</span>`
+            `N = <span class="num">10000</span>`,
+            `inside = <span class="fn">sum</span>(<span class="num">1</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(N)`,
+            `             <span class="kw">if</span> random.random()**<span class="num">2</span> + random.random()**<span class="num">2</span> &lt;= <span class="num">1</span>)`,
+            `<span class="fn">print</span>(<span class="str">f"Estimated Pi = {4 * inside / N:.5f}"</span>)`
           ],
           run: () => {
-            const n = 10000;
             let inside = 0;
-            for (let i = 0; i < n; i++) {
+            for (let i = 0; i < 10000; i++) {
               const x = Math.random(), y = Math.random();
               if (x * x + y * y <= 1) inside++;
             }
-            const piEst = (4 * inside) / n;
-            const err = Math.abs(((piEst - Math.PI) / Math.PI) * 100).toFixed(2);
-            return `> python monte_carlo.py (N=10,000)\n> Estimated π = ${piEst.toFixed(5)} (Error: ${err}%)`;
+            const est = (4 * inside / 10000).toFixed(5);
+            return `&gt; Running monte_carlo.py (N=10,000)...<br/>&gt; Estimated Pi = ${est} (Error: ${Math.abs(Math.PI - est).toFixed(5)})`;
           }
         }
       };
 
       let activeTab = 'profile';
-      const codeBody = document.getElementById('code-body');
+      const codeDisplay = document.getElementById('code-display');
       const termOut = document.getElementById('terminal-out');
 
-      function renderCodeTab(key) {
-        activeTab = key;
-        document.querySelectorAll('.code-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === key));
-        codeBody.innerHTML = codeSnippets[key].html.map((line) => `<span class="code-line">${line}</span>`).join('');
+      function renderCodeTab(tabKey) {
+        activeTab = tabKey;
+        const lines = codeSnippets[tabKey].html;
+        codeDisplay.innerHTML = lines
+          .map((line, idx) => `<span class="code-line"><span class="ln">${idx + 1}</span>${line}</span>`)
+          .join('');
         termOut.classList.remove('active');
       }
-      document.querySelectorAll('.code-tab').forEach((btn) => {
-        btn.addEventListener('click', () => renderCodeTab(btn.dataset.tab));
-      });
       renderCodeTab('profile');
 
-      document.getElementById('copy-code-btn').addEventListener('click', () => {
-        copyText(codeSnippets[activeTab].raw, 'Code snippet copied to clipboard');
+      document.querySelectorAll('.code-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.code-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCodeTab(btn.dataset.tab);
+        });
       });
 
       document.getElementById('run-code-btn').addEventListener('click', () => {
+        termOut.innerHTML = codeSnippets[activeTab].run();
         termOut.classList.add('active');
-        termOut.textContent = codeSnippets[activeTab].run();
       });
 
-      function updateClock() {
-        const now = new Date();
-        const date = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-        const time = now.toLocaleTimeString('en-GB');
-        document.getElementById('digital-clock').textContent = `${date} • ${time}`;
-      }
-      setInterval(updateClock, 1000);
-      updateClock();
+      document.getElementById('copy-code-btn').addEventListener('click', () => {
+        copyToClipboard(codeSnippets[activeTab].raw, `Copied ${activeTab}.py to clipboard`);
+      });
 
-      /* 6. Live GitHub API Stats & Repositories */
+      /* ========================================================================
+         6. LIVE GITHUB API STATS (@SurajMondal1)
+         ======================================================================== */
       function animateCount(el, target) {
         let current = 0;
         const step = Math.max(1, Math.ceil(target / 24));
@@ -2123,44 +2242,44 @@
           if (typeof data.public_repos === 'number') animateCount(document.getElementById('gh-repos'), data.public_repos);
           if (typeof data.followers === 'number') animateCount(document.getElementById('gh-followers'), data.followers);
         })
-        .catch(() => {
-          document.getElementById('gh-repos').textContent = '5+';
-          document.getElementById('gh-followers').textContent = '10+';
-        });
+        .catch(() => {});
 
-      /* 7. Interactive Core Competency Radar (with Subtle Alpona Rings & Hover Highlight) */
+      /* ========================================================================
+         7. INTERACTIVE ALPONA CORE COMPETENCY RADAR
+         ======================================================================== */
       const rCanvas = document.getElementById('radar-canvas');
       const rCtx = rCanvas.getContext('2d');
-      const radarHint = document.getElementById('radar-hint');
+      const radarReadout = document.getElementById('radar-readout');
       const radarLabels = ['Python', 'Statistics', 'Math', 'Comp. Thinking', 'Git & Web'];
       const radarValues = [0.85, 0.80, 0.82, 0.88, 0.78];
-      let hoveredAxis = -1;
+      let radarPoints = [];
+      let hoveredVertex = -1;
 
       function drawRadar() {
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        const cx = rCanvas.width / 2, cy = rCanvas.height / 2 + 6, radius = 98;
+        const cx = rCanvas.width / 2, cy = rCanvas.height / 2 + 6, radius = 96;
         const sides = radarLabels.length, step = (Math.PI * 2) / sides;
 
         rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
 
-        // Ultra-subtle Alpona lotus petals behind radar
+        // Subtle Alpona Lotus Petals behind the Radar
         rCtx.save();
         rCtx.translate(cx, cy);
-        for (let i = 0; i < 10; i++) {
+        rCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.12)' : 'rgba(217, 119, 87, 0.14)';
+        rCtx.lineWidth = 1;
+        for (let p = 0; p < 10; p++) {
           rCtx.save();
-          rCtx.rotate((i * Math.PI * 2) / 10);
+          rCtx.rotate((p * Math.PI * 2) / 10);
           rCtx.beginPath();
           rCtx.moveTo(0, 0);
-          rCtx.quadraticCurveTo(radius * 0.24, radius * 0.52, 0, radius * 0.94);
-          rCtx.quadraticCurveTo(-radius * 0.24, radius * 0.52, 0, 0);
-          rCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.08)' : 'rgba(217, 107, 67, 0.1)';
+          rCtx.quadraticCurveTo(radius * 0.42, radius * 0.18, radius * 0.88, 0);
+          rCtx.quadraticCurveTo(radius * 0.42, -radius * 0.18, 0, 0);
           rCtx.stroke();
           rCtx.restore();
         }
         rCtx.restore();
 
-        // Concentric Grid
-        const gridColor = isLight ? 'rgba(30, 41, 59, 0.12)' : 'rgba(148, 163, 184, 0.16)';
+        // Concentric Grid Polygons
         for (let level = 1; level <= 4; level++) {
           const r = (radius / 4) * level;
           rCtx.beginPath();
@@ -2169,45 +2288,45 @@
             const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
             i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
           }
-          rCtx.strokeStyle = gridColor;
+          rCtx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.18)';
           rCtx.stroke();
         }
 
-        // Spokes & Labels
+        // Axis Spokes & Labels
         rCtx.font = '12px Inter, sans-serif';
+        rCtx.fillStyle = isLight ? '#334155' : '#cbd5e1';
         rCtx.textAlign = 'center';
         for (let i = 0; i < sides; i++) {
           const a = i * step - Math.PI / 2;
           rCtx.beginPath();
           rCtx.moveTo(cx, cy);
           rCtx.lineTo(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-          rCtx.strokeStyle = gridColor;
+          rCtx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.18)';
           rCtx.stroke();
-          rCtx.fillStyle = hoveredAxis === i ? '#d96b43' : (isLight ? '#334155' : '#cbd5e1');
           rCtx.fillText(radarLabels[i], cx + Math.cos(a) * (radius + 24), cy + Math.sin(a) * (radius + 17) + 4);
         }
 
         // Data Polygon
+        radarPoints = [];
         rCtx.beginPath();
         radarValues.forEach((v, i) => {
           const a = i * step - Math.PI / 2;
           const x = cx + Math.cos(a) * radius * v, y = cy + Math.sin(a) * radius * v;
+          radarPoints.push({ x, y, label: radarLabels[i], pct: Math.round(v * 100) });
           i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
         });
         rCtx.closePath();
-        rCtx.fillStyle = isLight ? 'rgba(194, 65, 12, 0.18)' : 'rgba(217, 107, 67, 0.24)';
+        rCtx.fillStyle = isLight ? 'rgba(194, 65, 12, 0.2)' : 'rgba(217, 119, 87, 0.24)';
         rCtx.fill();
-        rCtx.strokeStyle = isLight ? '#c2410c' : '#d96b43';
+        rCtx.strokeStyle = isLight ? '#c2410c' : '#d97757';
         rCtx.lineWidth = 2;
         rCtx.stroke();
 
-        // Vertices
-        radarValues.forEach((v, i) => {
-          const a = i * step - Math.PI / 2;
-          const x = cx + Math.cos(a) * radius * v, y = cy + Math.sin(a) * radius * v;
+        // Vertex Nodes
+        radarPoints.forEach((pt, idx) => {
           rCtx.beginPath();
-          rCtx.arc(x, y, hoveredAxis === i ? 6.5 : 4.2, 0, Math.PI * 2);
-          rCtx.fillStyle = hoveredAxis === i ? '#eab308' : '#38bdf8';
+          rCtx.arc(pt.x, pt.y, idx === hoveredVertex ? 6 : 4, 0, Math.PI * 2);
+          rCtx.fillStyle = idx === hoveredVertex ? '#eab308' : '#38bdf8';
           rCtx.fill();
         });
       }
@@ -2216,161 +2335,171 @@
         const rect = rCanvas.getBoundingClientRect();
         const mx = (e.clientX - rect.left) * (rCanvas.width / rect.width);
         const my = (e.clientY - rect.top) * (rCanvas.height / rect.height);
-        const cx = rCanvas.width / 2, cy = rCanvas.height / 2 + 6, radius = 98;
-        const step = (Math.PI * 2) / radarLabels.length;
         let found = -1;
-        radarValues.forEach((v, i) => {
-          const a = i * step - Math.PI / 2;
-          const vx = cx + Math.cos(a) * radius * v, vy = cy + Math.sin(a) * radius * v;
-          if (Math.hypot(mx - vx, my - vy) < 18) found = i;
+        radarPoints.forEach((pt, i) => {
+          if (Math.hypot(mx - pt.x, my - pt.y) < 18) found = i;
         });
-        if (found !== hoveredAxis) {
-          hoveredAxis = found;
-          radarHint.textContent = found >= 0 ? `${radarLabels[found]}: ${Math.round(radarValues[found] * 100)}%` : 'Hover over any vertex to inspect score';
+        if (found !== hoveredVertex) {
+          hoveredVertex = found;
           drawRadar();
+          radarReadout.textContent = found >= 0
+            ? `${radarPoints[found].label}: ${radarPoints[found].pct}% proficiency`
+            : 'Hover a vertex to inspect score';
         }
       });
 
-      /* 8. Live Statistics & Probability Mini-Lab */
-      document.querySelectorAll('.lab-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.lab-tab').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          document.querySelectorAll('.lab-panel').forEach((p) => p.classList.remove('active'));
-          document.getElementById('lab-' + btn.dataset.lab).classList.add('active');
-        });
+      rCanvas.addEventListener('mouseleave', () => {
+        hoveredVertex = -1;
+        drawRadar();
+        radarReadout.textContent = 'Hover a vertex to inspect score';
       });
 
-      // Normal Distribution Simulator
-      const nCanvas = document.getElementById('normal-canvas');
-      const nCtx = nCanvas.getContext('2d');
-      const sMu = document.getElementById('slider-mu');
-      const sSigma = document.getElementById('slider-sigma');
-      const sN = document.getElementById('slider-n');
+      /* ========================================================================
+         8. LIVE STATISTICS & PROBABILITY MINI-LAB
+         ======================================================================== */
+      // 8A. Normal Distribution Simulator (Box-Muller + Theoretical PDF)
+      const normCanvas = document.getElementById('normal-canvas');
+      const normCtx = normCanvas.getContext('2d');
+      const sliderMu = document.getElementById('slider-mu');
+      const sliderSigma = document.getElementById('slider-sigma');
+      const sliderN = document.getElementById('slider-n');
 
-      function randNormal() {
+      function randNormal(mu, sigma) {
         let u = 0, v = 0;
         while (u === 0) u = Math.random();
         while (v === 0) v = Math.random();
-        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        return mu + sigma * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
       }
 
       function drawNormalDist() {
-        const mu = parseFloat(sMu.value);
-        const sigma = parseFloat(sSigma.value);
-        const n = parseInt(sN.value, 10);
+        const rect = normCanvas.getBoundingClientRect();
+        const w = normCanvas.width = Math.max(280, Math.floor(rect.width));
+        const h = normCanvas.height = 210;
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+        const mu = parseFloat(sliderMu.value);
+        const sigma = parseFloat(sliderSigma.value);
+        const n = parseInt(sliderN.value, 10);
+
         document.getElementById('val-mu').textContent = mu.toFixed(1);
         document.getElementById('val-sigma').textContent = sigma.toFixed(1);
         document.getElementById('val-n').textContent = n;
 
-        const samples = [];
-        for (let i = 0; i < n; i++) samples.push(mu + sigma * randNormal());
-        const sampleMean = samples.reduce((a, b) => a + b, 0) / n;
-        const sampleVar = samples.reduce((a, b) => a + (b - sampleMean) ** 2, 0) / (n - 1);
-        document.getElementById('out-mean').textContent = sampleMean.toFixed(2);
-        document.getElementById('out-sd').textContent = Math.sqrt(sampleVar).toFixed(2);
-
-        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        const w = nCanvas.width, h = nCanvas.height, pad = 28;
         const minX = -6, maxX = 6, bins = 36;
         const binWidth = (maxX - minX) / bins;
         const counts = new Array(bins).fill(0);
-        samples.forEach((x) => {
-          const idx = Math.floor((x - minX) / binWidth);
+
+        for (let i = 0; i < n; i++) {
+          const val = randNormal(mu, sigma);
+          const idx = Math.floor((val - minX) / binWidth);
           if (idx >= 0 && idx < bins) counts[idx]++;
-        });
+        }
 
-        const pdf = (x) => (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
-        const maxY = Math.max(pdf(mu), ...counts.map((c) => c / (n * binWidth))) * 1.15;
+        const densities = counts.map((c) => c / (n * binWidth));
+        const pdfPeak = 1 / (sigma * Math.sqrt(2 * Math.PI));
+        const maxY = Math.max(pdfPeak * 1.15, ...densities, 0.25);
 
-        nCtx.clearRect(0, 0, w, h);
+        normCtx.clearRect(0, 0, w, h);
 
-        // Axis
-        nCtx.strokeStyle = isLight ? 'rgba(30,41,59,0.2)' : 'rgba(148,163,184,0.25)';
-        nCtx.beginPath();
-        nCtx.moveTo(pad, h - pad);
-        nCtx.lineTo(w - pad, h - pad);
-        nCtx.stroke();
+        // Baseline Axis
+        const padB = 22, padT = 14, plotH = h - padB - padT;
+        normCtx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.16)' : 'rgba(148, 163, 184, 0.2)';
+        normCtx.beginPath();
+        normCtx.moveTo(0, h - padB);
+        normCtx.lineTo(w, h - padB);
+        normCtx.stroke();
 
         // Histogram Bars
-        const plotW = w - pad * 2, plotH = h - pad * 2;
-        counts.forEach((c, i) => {
-          const density = c / (n * binWidth);
-          const bh = (density / maxY) * plotH;
-          const bx = pad + (i / bins) * plotW;
-          const bw = plotW / bins - 2;
-          nCtx.fillStyle = isLight ? 'rgba(2, 132, 199, 0.25)' : 'rgba(56, 189, 248, 0.26)';
-          nCtx.fillRect(bx, h - pad - bh, bw, bh);
-        });
-
-        // Smooth Bell Curve
-        nCtx.beginPath();
-        for (let px = 0; px <= plotW; px += 2) {
-          const x = minX + (px / plotW) * (maxX - minX);
-          const y = pdf(x);
-          const py = h - pad - (y / maxY) * plotH;
-          px === 0 ? nCtx.moveTo(pad + px, py) : nCtx.lineTo(pad + px, py);
+        const barW = w / bins;
+        normCtx.fillStyle = isLight ? 'rgba(2, 132, 199, 0.35)' : 'rgba(56, 189, 248, 0.32)';
+        for (let i = 0; i < bins; i++) {
+          const bh = (densities[i] / maxY) * plotH;
+          normCtx.fillRect(i * barW + 1, h - padB - bh, Math.max(1, barW - 2), bh);
         }
-        nCtx.strokeStyle = isLight ? '#c2410c' : '#d96b43';
-        nCtx.lineWidth = 2.5;
-        nCtx.stroke();
+
+        // Theoretical Bell Curve
+        normCtx.beginPath();
+        for (let px = 0; px <= w; px += 2) {
+          const x = minX + (px / w) * (maxX - minX);
+          const pdf = (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
+          const py = h - padB - (pdf / maxY) * plotH;
+          px === 0 ? normCtx.moveTo(px, py) : normCtx.lineTo(px, py);
+        }
+        normCtx.strokeStyle = isLight ? '#c2410c' : '#d97757';
+        normCtx.lineWidth = 2.2;
+        normCtx.stroke();
       }
 
-      [sMu, sSigma, sN].forEach((el) => el.addEventListener('input', drawNormalDist));
-      document.getElementById('resample-btn').addEventListener('click', drawNormalDist);
+      [sliderMu, sliderSigma, sliderN].forEach((s) => s.addEventListener('input', drawNormalDist));
 
-      // Monte Carlo Pi Estimator
+      // 8B. Monte Carlo Pi Estimator
       const piCanvas = document.getElementById('pi-canvas');
       const piCtx = piCanvas.getContext('2d');
-      let piPoints = [], piInside = 0;
+      let piPoints = [];
+      let piInside = 0;
 
-      function drawPiCanvas() {
+      function renderPiCanvas() {
+        const rect = piCanvas.getBoundingClientRect();
+        const w = piCanvas.width = Math.max(280, Math.floor(rect.width));
+        const h = piCanvas.height = 210;
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        const s = piCanvas.width;
-        piCtx.clearRect(0, 0, s, s);
+        const size = Math.min(w - 24, h - 20);
+        const ox = (w - size) / 2;
+        const oy = (h - size) / 2;
 
-        // Quarter Circle Arc
+        piCtx.clearRect(0, 0, w, h);
+
+        // Unit Square & Quarter Circle Arc
+        piCtx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.25)' : 'rgba(148, 163, 184, 0.28)';
+        piCtx.lineWidth = 1.2;
+        piCtx.strokeRect(ox, oy, size, size);
+
         piCtx.beginPath();
-        piCtx.arc(0, s, s, -Math.PI / 2, 0);
+        piCtx.arc(ox, oy + size, size, -Math.PI / 2, 0);
         piCtx.strokeStyle = isLight ? '#c2410c' : '#eab308';
-        piCtx.lineWidth = 2;
+        piCtx.lineWidth = 1.6;
         piCtx.stroke();
 
-        piPoints.forEach((pt) => {
-          piCtx.fillStyle = pt.in ? '#22c55e' : '#d96b43';
-          piCtx.fillRect(pt.x * s, (1 - pt.y) * s, 2.2, 2.2);
-        });
+        // Sampled Points
+        for (let i = 0; i < piPoints.length; i++) {
+          const pt = piPoints[i];
+          piCtx.fillStyle = pt.inCircle
+            ? (isLight ? 'rgba(194, 65, 12, 0.78)' : 'rgba(217, 119, 87, 0.85)')
+            : (isLight ? 'rgba(2, 132, 199, 0.45)' : 'rgba(56, 189, 248, 0.42)');
+          piCtx.fillRect(ox + pt.x * size, oy + (1 - pt.y) * size, 2, 2);
+        }
+
+        const total = piPoints.length;
+        const est = total > 0 ? (4 * piInside / total).toFixed(4) : '0.0000';
+        document.getElementById('pi-est').textContent = est;
+        document.getElementById('pi-count').textContent = `(${total.toLocaleString()} pts)`;
       }
 
       function dropPiPoints(count) {
         for (let i = 0; i < count; i++) {
           const x = Math.random(), y = Math.random();
-          const inside = x * x + y * y <= 1;
-          if (inside) piInside++;
-          piPoints.push({ x, y, in: inside });
+          const inCircle = x * x + y * y <= 1;
+          if (inCircle) piInside++;
+          piPoints.push({ x, y, inCircle });
         }
-        const total = piPoints.length;
-        const est = (4 * piInside) / total;
-        const err = Math.abs(((est - Math.PI) / Math.PI) * 100);
-        document.getElementById('pi-est').textContent = est.toFixed(4);
-        document.getElementById('pi-err').textContent = err.toFixed(2) + '%';
-        document.getElementById('pi-in').textContent = piInside.toLocaleString();
-        document.getElementById('pi-total').textContent = total.toLocaleString();
-        drawPiCanvas();
+        if (piPoints.length > 12000) {
+          piPoints = piPoints.slice(-12000);
+          piInside = piPoints.reduce((acc, p) => acc + (p.inCircle ? 1 : 0), 0);
+        }
+        renderPiCanvas();
       }
 
-      document.getElementById('pi-drop-500').addEventListener('click', () => dropPiPoints(500));
-      document.getElementById('pi-drop-2000').addEventListener('click', () => dropPiPoints(2000));
+      document.getElementById('pi-add-500').addEventListener('click', () => dropPiPoints(500));
+      document.getElementById('pi-add-2000').addEventListener('click', () => dropPiPoints(2000));
       document.getElementById('pi-reset').addEventListener('click', () => {
-        piPoints = []; piInside = 0;
-        document.getElementById('pi-est').textContent = '0.0000';
-        document.getElementById('pi-err').textContent = '--';
-        document.getElementById('pi-in').textContent = '0';
-        document.getElementById('pi-total').textContent = '0';
-        drawPiCanvas();
+        piPoints = [];
+        piInside = 0;
+        renderPiCanvas();
       });
 
-      /* 9. Project Filters, 3D Tilt & Details Modal */
+      /* ========================================================================
+         9. PROJECT FILTERS, 3D TILT & INSPECT DETAILS MODAL
+         ======================================================================== */
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
@@ -2387,7 +2516,7 @@
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+          card.style.transform = `perspective(700px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-3px)`;
         });
         card.addEventListener('mouseleave', () => {
           card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
@@ -2396,141 +2525,230 @@
 
       const projectDetails = {
         eda: {
-          title: 'Exploratory Statistical Analysis',
           tag: 'Data Science',
-          problem: 'Raw structured datasets often hide skewness, outliers, and variance anomalies that distort downstream analysis.',
-          approach: 'Built Python workflows applying descriptive statistics, probability distributions, and variance decomposition to surface clean insights.',
-          learnings: 'Strengthened intuition for choosing robust statistical measures and communicating quantitative findings clearly.',
-          repo: 'https://github.com/SurajMondal1'
+          title: 'Exploratory Statistical Analysis',
+          problem: 'Raw structured datasets often hide skewness, outliers, and latent probability structures that distort downstream modeling.',
+          approach: 'Computed summary moments, variance decomposition, and fitted probability distributions in Python to validate statistical assumptions.',
+          learnings: 'Strengthened practical intuition for IITM Statistics I & II concepts—including expectation, variance, and distribution fitting.',
+          link: 'https://github.com/SurajMondal1'
         },
-        python: {
-          title: 'Python Problem-Solving Suite',
+        suite: {
           tag: 'Python',
-          problem: 'Developing strong algorithmic thinking requires consistent practice across recursion, data structures, and edge-case handling.',
-          approach: 'Curated a modular suite of clean, well-documented Python scripts and utilities developed alongside IITM Foundation coursework.',
-          learnings: 'Improved time/space complexity awareness, clean function decomposition, and Git version-control discipline.',
-          repo: 'https://github.com/SurajMondal1'
+          title: 'Python Problem-Solving Suite',
+          problem: 'Building algorithmic fluency requires clean, reusable implementations of core recursion, iteration, and data-structure patterns.',
+          approach: 'Authored modular Python scripts covering sorting, searching, mathematical sequences, and computational thinking exercises tracked via Git.',
+          learnings: 'Improved time/space complexity awareness, edge-case testing, and idiomatic Python design.',
+          link: 'https://github.com/SurajMondal1'
         },
         portfolio: {
-          title: 'Interactive Data Portfolio',
           tag: 'Web & Viz',
-          problem: 'Static resumes rarely demonstrate live coding, data visualization, or interactive statistical intuition.',
-          approach: 'Engineered a zero-dependency single-file GitHub Pages site featuring HTML5 Canvas simulations, live GitHub API telemetry, and a Ctrl+K Command Palette.',
-          learnings: 'Mastered Canvas rendering loops, responsive CSS architecture, and blending cultural motifs with modern engineering UI.',
-          repo: 'https://github.com/SurajMondal1/SurajMondal1.github.io'
+          title: 'Interactive Data Portfolio',
+          problem: 'Static developer portfolios rarely demonstrate live statistical computation or visual engineering craftsmanship.',
+          approach: 'Engineered a zero-dependency single-file web app featuring live GitHub API integration, HTML5 Canvas simulations, and subtle Bengali craft motifs.',
+          learnings: 'Mastered responsive Canvas rendering, kinematic wireframe animation, accessible modals, and clean CSS design tokens.',
+          link: 'https://github.com/SurajMondal1/SurajMondal1.github.io'
         }
       };
 
-      const projModal = document.getElementById('proj-modal');
-      const projContent = document.getElementById('proj-modal-content');
+      const projectOverlay = document.getElementById('project-overlay');
       document.querySelectorAll('.inspect-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const p = projectDetails[btn.dataset.project];
-          projContent.innerHTML = `
-            <div class="proj-modal-head">
-              <div>
-                <span class="tag">${p.tag}</span>
-                <h3 style="font-size: 1.25rem;">${p.title}</h3>
-              </div>
-              <button class="close-btn" id="proj-close-btn" type="button" aria-label="Close">×</button>
-            </div>
-            <div class="proj-detail-block"><h4>Problem Statement</h4><p>${p.problem}</p></div>
-            <div class="proj-detail-block"><h4>Technical Approach</h4><p>${p.approach}</p></div>
-            <div class="proj-detail-block"><h4>Key Learnings</h4><p>${p.learnings}</p></div>
-            <div style="margin-top: 1.25rem;">
-              <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Repository on GitHub ↗</a>
-            </div>
-          `;
-          projModal.classList.add('open');
-          document.getElementById('proj-close-btn').addEventListener('click', () => projModal.classList.remove('open'));
+          const data = projectDetails[btn.dataset.project];
+          if (!data) return;
+          document.getElementById('modal-tag').textContent = data.tag;
+          document.getElementById('modal-title').textContent = data.title;
+          document.getElementById('modal-problem').textContent = data.problem;
+          document.getElementById('modal-approach').textContent = data.approach;
+          document.getElementById('modal-learnings').textContent = data.learnings;
+          document.getElementById('modal-link').href = data.link;
+          projectOverlay.classList.add('open');
         });
       });
-      projModal.addEventListener('click', (e) => { if (e.target === projModal) projModal.classList.remove('open'); });
 
-      /* 10. Command Palette (Ctrl+K / Cmd+K) */
-      const cmdModal = document.getElementById('cmd-modal');
+      document.getElementById('close-project').addEventListener('click', () => projectOverlay.classList.remove('open'));
+      projectOverlay.addEventListener('click', (e) => {
+        if (e.target === projectOverlay) projectOverlay.classList.remove('open');
+      });
+
+      /* ========================================================================
+         10. CONTACT FORM VALIDATION
+         ======================================================================== */
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const email = document.getElementById('sender-email').value.trim();
+        const msg = document.getElementById('sender-msg').value.trim();
+        if (!name || !email || !msg) {
+          showToast('Please fill in your name, email, and message.');
+          return;
+        }
+        e.target.reset();
+        showToast(`Thanks, ${name}! Message prepared for Suraj Mondal.`);
+      });
+
+      /* ========================================================================
+         11. COMMAND PALETTE (CTRL+K / CMD+K)
+         ======================================================================== */
+      const cmdOverlay = document.getElementById('cmd-overlay');
       const cmdInput = document.getElementById('cmd-input');
       const cmdList = document.getElementById('cmd-list');
+
       const commands = [
-        { label: 'Jump to About Me', cat: 'Section', action: () => location.hash = '#about' },
-        { label: 'Jump to IITM Journey', cat: 'Section', action: () => location.hash = '#journey' },
-        { label: 'Jump to Wireframe Bengal Tiger', cat: 'Interactive', action: () => location.hash = '#tiger-strip' },
-        { label: 'Jump to Skills & Radar', cat: 'Section', action: () => location.hash = '#analytics' },
-        { label: 'Launch Statistics & Probability Mini-Lab', cat: 'Interactive', action: () => location.hash = '#lab' },
-        { label: 'Jump to Featured Projects', cat: 'Section', action: () => location.hash = '#projects' },
-        { label: 'Jump to Connect & Contact', cat: 'Section', action: () => location.hash = '#websites' },
-        { label: 'Toggle Dark / Light Theme', cat: 'Theme', action: () => toggleTheme() },
-        { label: 'Copy Email (surajmofficial@hotmail.com)', cat: 'Action', action: () => copyText('surajmofficial@hotmail.com', 'Email copied to clipboard!') },
-        { label: 'Open GitHub Profile (@SurajMondal1)', cat: 'External', action: () => window.open('https://github.com/SurajMondal1', '_blank') },
-        { label: 'Open LinkedIn Profile', cat: 'External', action: () => window.open('https://linkedin.com/in/surajmondal1', '_blank') }
+        { label: 'Jump to About Me', cat: 'Section', action: () => { location.hash = '#about'; } },
+        { label: 'Jump to IITM Journey', cat: 'Section', action: () => { location.hash = '#journey'; } },
+        { label: 'Toggle Background Bengal Tiger (Pause / Play)', cat: 'Interactive', action: toggleTiger },
+        { label: 'Jump to Skills & Radar', cat: 'Section', action: () => { location.hash = '#analytics'; } },
+        { label: 'Jump to Statistics Mini-Lab', cat: 'Section', action: () => { location.hash = '#lab'; } },
+        { label: 'Jump to Featured Projects', cat: 'Section', action: () => { location.hash = '#projects'; } },
+        { label: 'Jump to Connect & Contact', cat: 'Section', action: () => { location.hash = '#websites'; } },
+        { label: 'Toggle Indigo Night / Tussar Ivory Theme', cat: 'Theme', action: toggleTheme },
+        { label: 'Copy Email (surajmofficial@hotmail.com)', cat: 'Action', action: () => copyToClipboard('surajmofficial@hotmail.com', 'Email copied to clipboard') },
+        { label: 'Open GitHub (@SurajMondal1)', cat: 'External', action: () => window.open('https://github.com/SurajMondal1', '_blank', 'noopener') },
+        { label: 'Open LinkedIn Profile', cat: 'External', action: () => window.open('https://linkedin.com/in/surajmondal1', '_blank', 'noopener') }
       ];
 
-      function renderCommands(filter = '') {
-        const q = filter.toLowerCase();
+      function renderCommands(query = '') {
+        const q = query.trim().toLowerCase();
         const filtered = commands.filter((c) => c.label.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
-        cmdList.innerHTML = filtered.map((c, idx) => `
-          <button class="cmd-item ${idx === 0 ? 'selected' : ''}" type="button" data-idx="${idx}">
-            <span>${c.label}</span>
-            <span class="cmd-cat">${c.cat}</span>
-          </button>
-        `).join('');
-        cmdList.querySelectorAll('.cmd-item').forEach((item, idx) => {
-          item.addEventListener('click', () => {
-            filtered[idx].action();
-            cmdModal.classList.remove('open');
+        cmdList.innerHTML = '';
+        filtered.forEach((cmd) => {
+          const btn = document.createElement('button');
+          btn.className = 'cmd-item';
+          btn.innerHTML = `<span>${cmd.label}</span><span class="cmd-cat">${cmd.cat}</span>`;
+          btn.addEventListener('click', () => {
+            cmdOverlay.classList.remove('open');
+            cmd.action();
           });
+          cmdList.appendChild(btn);
         });
       }
 
       function openCmd() {
-        cmdModal.classList.add('open');
+        cmdOverlay.classList.add('open');
         cmdInput.value = '';
-        renderCommands();
+        renderCommands('');
         setTimeout(() => cmdInput.focus(), 40);
       }
 
-      document.getElementById('cmd-open-btn').addEventListener('click', openCmd);
-      document.getElementById('cmd-close-btn').addEventListener('click', () => cmdModal.classList.remove('open'));
-      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+      document.getElementById('open-cmd').addEventListener('click', openCmd);
+      document.getElementById('close-cmd').addEventListener('click', () => cmdOverlay.classList.remove('open'));
+      cmdOverlay.addEventListener('click', (e) => {
+        if (e.target === cmdOverlay) cmdOverlay.classList.remove('open');
+      });
       cmdInput.addEventListener('input', (e) => renderCommands(e.target.value));
 
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          cmdModal.classList.contains('open') ? cmdModal.classList.remove('open') : openCmd();
+          cmdOverlay.classList.contains('open') ? cmdOverlay.classList.remove('open') : openCmd();
         } else if (e.key === 'Escape') {
-          cmdModal.classList.remove('open');
-          projModal.classList.remove('open');
+          cmdOverlay.classList.remove('open');
+          projectOverlay.classList.remove('open');
         }
       });
 
-      /* 11. Contact Form */
-      const contactForm = document.getElementById('contact-form');
-      const formStatus = document.getElementById('form-status');
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('msg-name').value.trim();
-        const email = document.getElementById('msg-email').value.trim();
-        const body = document.getElementById('msg-body').value.trim();
-        if (!name || !email || !body) {
-          formStatus.style.color = '#d96b43';
-          formStatus.textContent = 'Please fill in all fields.';
-          return;
-        }
-        formStatus.style.color = '#22c55e';
-        formStatus.textContent = 'Opening your email client...';
-        showToast('Message ready in your email client!');
-        const subject = encodeURIComponent(`Portfolio Message from ${name}`);
-        const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${body}`);
-        window.location.href = `mailto:surajmofficial@hotmail.com?subject=${subject}&body=${mailBody}`;
-        contactForm.reset();
-      });
-
-      /* 12. Background Canvas: Interactive Data Network + Ultra-Subtle Rotating Alpona Lotus */
+      /* ========================================================================
+         12. BACKGROUND CANVAS: ALPONA LOTUS + NETWORK + WIREFRAME BENGAL TIGER
+         ======================================================================== */
       const bgCanvas = document.getElementById('bg-canvas');
       const bgCtx = bgCanvas.getContext('2d');
       let width = 0, height = 0, particles = [], tick = 0;
       const mouse = { x: null, y: null, radius: 130 };
+
+      // 32-Node Data-Node Wireframe Royal Bengal Tiger state & topology
+      let tigerPaused = false;
+      let tigerPhase = 0;
+      let tigerX = Math.max(140, window.innerWidth * 0.28);
+      const tigerTrail = [];
+      const tigerPill = document.getElementById('tiger-pill');
+      const tigerPillText = document.getElementById('tiger-pill-text');
+
+      function toggleTiger() {
+        tigerPaused = !tigerPaused;
+        if (tigerPill) tigerPill.classList.toggle('paused', tigerPaused);
+        if (tigerPillText) tigerPillText.textContent = tigerPaused ? 'Bengal Tiger • Paused' : 'Bengal Tiger • Running';
+        showToast(tigerPaused ? 'Background Bengal Tiger paused' : 'Background Bengal Tiger running');
+      }
+      if (tigerPill) tigerPill.addEventListener('click', toggleTiger);
+
+      const tigerEdges = [
+        // Head & Neck
+        [0, 1], [1, 2], [2, 4], [0, 3], [3, 5], [1, 3], [1, 4], [3, 4], [4, 5],
+        // Torso & Spine triangulation
+        [4, 6], [5, 7], [6, 7], [4, 7], [6, 8], [7, 11], [6, 11], [8, 11],
+        [8, 9], [11, 12], [8, 12], [9, 12], [9, 10], [12, 13], [9, 13], [10, 13],
+        [6, 31], [31, 8], [31, 7], [31, 11],
+        // Tail (5 segments)
+        [10, 14], [14, 15], [15, 16], [16, 17], [17, 18], [13, 14],
+        // Front-Left Leg (near)
+        [6, 19], [7, 19], [19, 20], [20, 21],
+        // Front-Right Leg (far)
+        [6, 22], [7, 22], [22, 23], [23, 24],
+        // Hind-Left Leg (near)
+        [10, 25], [13, 25], [25, 26], [26, 27],
+        // Hind-Right Leg (far)
+        [10, 28], [13, 28], [28, 29], [29, 30]
+      ];
+      const tigerStripes = [[6, 11], [31, 11], [8, 12], [9, 13], [10, 12]];
+
+      function buildTigerNodes(cx, cy, phase, scale) {
+        const bob = Math.sin(phase * 2) * 3.8 * scale;
+        const flex = Math.sin(phase) * 3.2 * scale;
+
+        function leg(hipX, hipY, p, isFront) {
+          const swing = Math.sin(p);
+          const lift = Math.max(0, Math.cos(p));
+          const upperAngle = isFront ? 0.25 + swing * 0.58 : -0.22 + swing * 0.62;
+          const lowerAngle = isFront ? upperAngle - 0.35 - lift * 0.55 : upperAngle + 0.55 - lift * 0.65;
+          const l1 = (isFront ? 22 : 24) * scale;
+          const l2 = (isFront ? 21 : 23) * scale;
+          const kx = hipX + Math.sin(upperAngle) * l1;
+          const ky = hipY + Math.cos(upperAngle) * l1;
+          const ax = kx + Math.sin(lowerAngle) * l2;
+          const ay = ky + Math.cos(lowerAngle) * l2;
+          return [
+            { x: kx, y: ky },
+            { x: ax, y: ay },
+            { x: ax + (isFront ? 6 : 5) * scale, y: ay + 1.5 * scale }
+          ];
+        }
+
+        const s = scale;
+        const shoulderX = cx + 26 * s, shoulderY = cy - 6 * s + bob * 0.7;
+        const hipX = cx - 28 * s, hipY = cy - 4 * s - bob * 0.6;
+
+        const fl = leg(shoulderX, shoulderY + 4 * s, phase, true);
+        const fr = leg(shoulderX - 3 * s, shoulderY + 5 * s, phase + Math.PI * 0.85, true);
+        const hl = leg(hipX, hipY + 5 * s, phase + Math.PI, false);
+        const hr = leg(hipX + 3 * s, hipY + 6 * s, phase + Math.PI * 1.85, false);
+
+        const nodes = [];
+        nodes[0] = { x: cx + 66 * s, y: cy - 13 * s + bob * 0.35 };
+        nodes[1] = { x: cx + 56 * s, y: cy - 22 * s + bob * 0.35 };
+        nodes[2] = { x: cx + 48 * s, y: cy - 26 * s + bob * 0.4 };
+        nodes[3] = { x: cx + 56 * s, y: cy - 7 * s + bob * 0.35 };
+        nodes[4] = { x: cx + 40 * s, y: cy - 16 * s + bob * 0.5 };
+        nodes[5] = { x: cx + 42 * s, y: cy - 2 * s + bob * 0.5 };
+        nodes[6] = { x: shoulderX, y: shoulderY - 8 * s };
+        nodes[7] = { x: cx + 25 * s, y: cy + 8 * s + bob * 0.6 };
+        nodes[8] = { x: cx + 6 * s, y: cy - 12 * s + flex * 0.6 };
+        nodes[9] = { x: cx - 12 * s, y: cy - 11 * s - flex * 0.5 };
+        nodes[10] = { x: hipX, y: hipY - 6 * s };
+        nodes[11] = { x: cx + 5 * s, y: cy + 9 * s + flex * 0.4 };
+        nodes[12] = { x: cx - 13 * s, y: cy + 6 * s - flex * 0.4 };
+        nodes[13] = { x: hipX - 2 * s, y: hipY + 6 * s };
+        for (let t = 0; t < 5; t++) {
+          const tx = hipX - (11 + t * 11.5) * s;
+          const ty = hipY - 5 * s + Math.sin(phase * 1.4 - t * 0.75) * (4 + t * 2.1) * s - t * 1.4 * s;
+          nodes[14 + t] = { x: tx, y: ty };
+        }
+        nodes[19] = fl[0]; nodes[20] = fl[1]; nodes[21] = fl[2];
+        nodes[22] = fr[0]; nodes[23] = fr[1]; nodes[24] = fr[2];
+        nodes[25] = hl[0]; nodes[26] = hl[1]; nodes[27] = hl[2];
+        nodes[28] = hr[0]; nodes[29] = hr[1]; nodes[30] = hr[2];
+        nodes[31] = { x: cx + 16 * s, y: cy - 2 * s + bob * 0.4 };
+        return nodes;
+      }
 
       function resizeBg() {
         width = bgCanvas.width = window.innerWidth;
@@ -2544,7 +2762,12 @@
           r: Math.random() * 1.8 + 1
         }));
       }
-      window.addEventListener('resize', resizeBg);
+
+      window.addEventListener('resize', () => {
+        resizeBg();
+        drawNormalDist();
+        renderPiCanvas();
+      });
       window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
       window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
 
@@ -2552,13 +2775,13 @@
         bgCtx.clearRect(0, 0, width, height);
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
-        // Ultra-subtle rotating Alpona lotus mandala in the center
+        // 1. Subtle rotating Alpona Lotus Mandala
         const cx = width * 0.5, cy = height * 0.5;
         const maxR = Math.min(width, height) * 0.34;
         bgCtx.save();
         bgCtx.translate(cx, cy);
         bgCtx.rotate(tick * 0.0008);
-        bgCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.045)' : 'rgba(217, 107, 67, 0.05)';
+        bgCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.045)' : 'rgba(217, 119, 87, 0.05)';
         bgCtx.lineWidth = 1;
         for (let i = 0; i < 12; i++) {
           bgCtx.save();
@@ -2576,12 +2799,113 @@
         bgCtx.stroke();
         bgCtx.restore();
 
-        // Interactive Network Particles
+        // 2. Full-Page Data-Node Wireframe Royal Bengal Tiger
+        const tScale = width < 640 ? 1.45 : 2.25;
+        const tigerY = height * 0.54 + Math.sin(tick * 0.008) * 22;
+        if (!tigerPaused) {
+          tigerPhase += 0.115;
+          tigerX += width < 640 ? 1.5 : 2.1;
+          if (tigerX > width + 260) tigerX = -260;
+
+          if (Math.random() < 0.45) {
+            tigerTrail.push({
+              x: tigerX - 62 * tScale + (Math.random() - 0.5) * 48,
+              y: tigerY + (Math.random() - 0.5) * 54,
+              vx: -0.45 - Math.random() * 0.55,
+              vy: (Math.random() - 0.5) * 0.28,
+              life: 1
+            });
+          }
+        }
+
+        // Fading trail particles
+        for (let i = tigerTrail.length - 1; i >= 0; i--) {
+          const tp = tigerTrail[i];
+          if (!tigerPaused) {
+            tp.x += tp.vx;
+            tp.y += tp.vy;
+            tp.life -= 0.011;
+          }
+          if (tp.life <= 0) {
+            tigerTrail.splice(i, 1);
+            continue;
+          }
+          bgCtx.beginPath();
+          bgCtx.arc(tp.x, tp.y, 2.2, 0, Math.PI * 2);
+          bgCtx.fillStyle = isLight
+            ? `rgba(194, 65, 12, ${tp.life * 0.45})`
+            : `rgba(217, 119, 87, ${tp.life * 0.55})`;
+          bgCtx.fill();
+        }
+
+        const tNodes = buildTigerNodes(tigerX, tigerY, tigerPhase, tScale);
+
+        // Tiger wireframe structural edges (with subtle terracotta glow)
+        bgCtx.save();
+        bgCtx.lineWidth = 1.65;
+        bgCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.55)' : 'rgba(217, 119, 87, 0.72)';
+        bgCtx.shadowColor = isLight ? 'rgba(194, 65, 12, 0.3)' : 'rgba(217, 119, 87, 0.55)';
+        bgCtx.shadowBlur = 10;
+        bgCtx.beginPath();
+        for (let i = 0; i < tigerEdges.length; i++) {
+          const a = tNodes[tigerEdges[i][0]];
+          const b = tNodes[tigerEdges[i][1]];
+          bgCtx.moveTo(a.x, a.y);
+          bgCtx.lineTo(b.x, b.y);
+        }
+        bgCtx.stroke();
+
+        // Marigold gold tiger-stripe edges
+        bgCtx.lineWidth = 2.4;
+        bgCtx.strokeStyle = isLight ? 'rgba(202, 138, 4, 0.8)' : 'rgba(234, 179, 8, 0.92)';
+        bgCtx.shadowColor = isLight ? 'rgba(202, 138, 4, 0.35)' : 'rgba(234, 179, 8, 0.65)';
+        bgCtx.shadowBlur = 12;
+        bgCtx.beginPath();
+        for (let i = 0; i < tigerStripes.length; i++) {
+          const a = tNodes[tigerStripes[i][0]];
+          const b = tNodes[tigerStripes[i][1]];
+          bgCtx.moveTo(a.x, a.y);
+          bgCtx.lineTo(b.x, b.y);
+        }
+        bgCtx.stroke();
+        bgCtx.restore();
+
+        // Tiger nodes & cursor proximity filaments
+        for (let i = 0; i < tNodes.length; i++) {
+          const n = tNodes[i];
+          let boost = 0;
+          if (mouse.x !== null) {
+            const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+            if (md < 145) {
+              boost = 1 - md / 145;
+              bgCtx.beginPath();
+              bgCtx.moveTo(n.x, n.y);
+              bgCtx.lineTo(mouse.x, mouse.y);
+              bgCtx.strokeStyle = `rgba(234, 179, 8, ${boost * 0.55})`;
+              bgCtx.lineWidth = 1.1;
+              bgCtx.stroke();
+            }
+          }
+          const isEye = i === 1;
+          bgCtx.beginPath();
+          bgCtx.arc(n.x, n.y, isEye ? 3.8 : (boost > 0 ? 3.2 + boost * 1.4 : 2.6), 0, Math.PI * 2);
+          bgCtx.fillStyle = isEye
+            ? '#facc15'
+            : (boost > 0
+              ? `rgba(234, 179, 8, ${0.7 + boost * 0.3})`
+              : (isLight ? 'rgba(194, 65, 12, 0.72)' : 'rgba(234, 179, 8, 0.82)'));
+          bgCtx.fill();
+        }
+
+        // 3. Ambient Data Network Particles (dynamically linking to tiger anchor nodes)
         const nodeColor = isLight ? 'rgba(194, 65, 12, 0.35)' : 'rgba(56, 189, 248, 0.4)';
         const lineRgb = isLight ? '30, 41, 59' : '148, 163, 184';
+        const anchorIndices = [0, 6, 8, 10];
+
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          p.x += p.vx; p.y += p.vy;
+          p.x += p.vx;
+          p.y += p.vy;
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
 
@@ -2601,305 +2925,80 @@
               bgCtx.stroke();
             }
           }
+
+          for (let aIdx = 0; aIdx < anchorIndices.length; aIdx++) {
+            const anchor = tNodes[anchorIndices[aIdx]];
+            const tDist = Math.hypot(p.x - anchor.x, p.y - anchor.y);
+            if (tDist < 135) {
+              bgCtx.beginPath();
+              bgCtx.moveTo(p.x, p.y);
+              bgCtx.lineTo(anchor.x, anchor.y);
+              bgCtx.strokeStyle = `rgba(217, 119, 87, ${(1 - tDist / 135) * 0.2})`;
+              bgCtx.stroke();
+            }
+          }
+
           if (mouse.x !== null) {
             const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
             if (mDist < mouse.radius) {
               bgCtx.beginPath();
               bgCtx.moveTo(p.x, p.y);
               bgCtx.lineTo(mouse.x, mouse.y);
-              bgCtx.strokeStyle = `rgba(217, 107, 67, ${(1 - mDist / mouse.radius) * 0.3})`;
+              bgCtx.strokeStyle = `rgba(217, 119, 87, ${(1 - mDist / mouse.radius) * 0.3})`;
               bgCtx.stroke();
             }
           }
         }
+
         tick++;
         requestAnimationFrame(animateBg);
       }
 
-      /* 12.5 Data-Node Wireframe Royal Bengal Tiger Canvas */
-      const tigerCanvas = document.getElementById('tiger-canvas');
-      const tigerCtx = tigerCanvas.getContext('2d');
-      const tigerToggleBtn = document.getElementById('tiger-toggle-btn');
-      const tigerTelemetryEl = document.getElementById('tiger-telemetry');
-
-      let tigerW = 0, tigerH = 170, tigerDpr = 1;
-      let tigerPaused = false;
-      let tigerPhase = 0;
-      let tigerX = -120;
-      const tigerMouse = { x: null, y: null };
-      const tigerTrail = [];
-
-      // Structural wireframe edges (indices into 32-node articulated mesh)
-      const tigerEdges = [
-        // Head & Neck
-        [0, 1], [1, 2], [2, 4], [0, 3], [3, 5], [1, 3], [1, 4], [3, 4], [4, 5],
-        // Torso & Spine triangulation
-        [4, 6], [5, 7], [6, 7], [4, 7], [6, 8], [7, 11], [6, 11], [8, 11],
-        [8, 9], [11, 12], [8, 12], [9, 12], [9, 10], [12, 13], [9, 13], [10, 13],
-        [6, 31], [31, 8], [31, 7], [31, 11],
-        // Tail (5 segments)
-        [10, 14], [14, 15], [15, 16], [16, 17], [17, 18], [13, 14],
-        // Front-Left Leg (near)
-        [6, 19], [7, 19], [19, 20], [20, 21],
-        // Front-Right Leg (far)
-        [6, 22], [7, 22], [22, 23], [23, 24],
-        // Hind-Left Leg (near)
-        [10, 25], [13, 25], [25, 26], [26, 27],
-        // Hind-Right Leg (far)
-        [10, 28], [13, 28], [28, 29], [29, 30]
-      ];
-
-      // Diagonal marigold tiger-stripe accent edges along torso & haunches
-      const tigerStripes = [
-        [6, 11], [31, 11], [8, 12], [9, 13], [10, 12]
-      ];
-
-      tigerTelemetryEl.textContent = `32 NODES • ${tigerEdges.length} EDGES`;
-
-      function resizeTiger() {
-        const rect = tigerCanvas.getBoundingClientRect();
-        tigerDpr = Math.min(window.devicePixelRatio || 1, 2);
-        tigerW = rect.width || 800;
-        tigerH = 170;
-        tigerCanvas.width = Math.round(tigerW * tigerDpr);
-        tigerCanvas.height = Math.round(tigerH * tigerDpr);
-        tigerCtx.setTransform(tigerDpr, 0, 0, tigerDpr, 0, 0);
-      }
-
-      window.addEventListener('resize', resizeTiger);
-
-      tigerCanvas.addEventListener('mousemove', (e) => {
-        const rect = tigerCanvas.getBoundingClientRect();
-        tigerMouse.x = e.clientX - rect.left;
-        tigerMouse.y = e.clientY - rect.top;
-      });
-      tigerCanvas.addEventListener('mouseleave', () => {
-        tigerMouse.x = null;
-        tigerMouse.y = null;
-      });
-
-      tigerToggleBtn.addEventListener('click', () => {
-        tigerPaused = !tigerPaused;
-        tigerToggleBtn.textContent = tigerPaused ? '▶ Play' : '❚❚ Pause';
-      });
-
-      function buildTigerNodes(cx, cy, phase, scale) {
-        const bob = Math.sin(phase * 2) * 3.5;
-        const flex = Math.sin(phase) * 3.2;
-
-        // Articulated leg helper (2-segment kinematics + paw)
-        function leg(hipX, hipY, p, isFront) {
-          const swing = Math.sin(p);
-          const lift = Math.max(0, Math.cos(p));
-          const upperAngle = isFront
-            ? 0.25 + swing * 0.58
-            : -0.22 + swing * 0.62;
-          const lowerAngle = isFront
-            ? upperAngle - 0.35 - lift * 0.55
-            : upperAngle + 0.55 - lift * 0.65;
-
-          const l1 = (isFront ? 22 : 24) * scale;
-          const l2 = (isFront ? 21 : 23) * scale;
-          const kx = hipX + Math.sin(upperAngle) * l1;
-          const ky = hipY + Math.cos(upperAngle) * l1;
-          const ax = kx + Math.sin(lowerAngle) * l2;
-          const ay = ky + Math.cos(lowerAngle) * l2;
-          const px = ax + (isFront ? 6 : 5) * scale;
-          const py = ay + 1.5 * scale;
-          return [
-            { x: kx, y: ky },
-            { x: ax, y: ay },
-            { x: px, y: py }
-          ];
-        }
-
-        const s = scale;
-        const shoulderX = cx + 26 * s, shoulderY = cy - 6 * s + bob * 0.7;
-        const hipX = cx - 28 * s, hipY = cy - 4 * s - bob * 0.6;
-
-        const fl = leg(shoulderX, shoulderY + 4 * s, phase, true);
-        const fr = leg(shoulderX - 3 * s, shoulderY + 5 * s, phase + Math.PI * 0.85, true);
-        const hl = leg(hipX, hipY + 5 * s, phase + Math.PI, false);
-        const hr = leg(hipX + 3 * s, hipY + 6 * s, phase + Math.PI * 1.85, false);
-
-        const nodes = [];
-        // 0-5: Head & Neck
-        nodes[0] = { x: cx + 66 * s, y: cy - 13 * s + bob * 0.35 }; // snout
-        nodes[1] = { x: cx + 56 * s, y: cy - 22 * s + bob * 0.35 }; // forehead
-        nodes[2] = { x: cx + 48 * s, y: cy - 26 * s + bob * 0.4 };  // ear
-        nodes[3] = { x: cx + 56 * s, y: cy - 7 * s + bob * 0.35 };  // jaw
-        nodes[4] = { x: cx + 40 * s, y: cy - 16 * s + bob * 0.5 };  // neck top
-        nodes[5] = { x: cx + 42 * s, y: cy - 2 * s + bob * 0.5 };   // neck bottom
-        // 6-13: Torso & Pelvis
-        nodes[6] = { x: shoulderX, y: shoulderY - 8 * s };          // shoulder
-        nodes[7] = { x: cx + 25 * s, y: cy + 8 * s + bob * 0.6 };   // chest
-        nodes[8] = { x: cx + 6 * s, y: cy - 12 * s + flex * 0.6 };  // spine 1
-        nodes[9] = { x: cx - 12 * s, y: cy - 11 * s - flex * 0.5 }; // spine 2
-        nodes[10] = { x: hipX, y: hipY - 6 * s };                   // pelvis top
-        nodes[11] = { x: cx + 5 * s, y: cy + 9 * s + flex * 0.4 };  // ribcage
-        nodes[12] = { x: cx - 13 * s, y: cy + 6 * s - flex * 0.4 }; // flank
-        nodes[13] = { x: hipX - 2 * s, y: hipY + 6 * s };           // hip lower
-        // 14-18: 5-segment gracefully undulating tail
-        for (let t = 0; t < 5; t++) {
-          const tx = hipX - (11 + t * 11.5) * s;
-          const ty = hipY - 5 * s + Math.sin(phase * 1.4 - t * 0.75) * (4 + t * 2.1) * s - t * 1.4 * s;
-          nodes[14 + t] = { x: tx, y: ty };
-        }
-        // 19-30: Articulated Legs
-        nodes[19] = fl[0]; nodes[20] = fl[1]; nodes[21] = fl[2];
-        nodes[22] = fr[0]; nodes[23] = fr[1]; nodes[24] = fr[2];
-        nodes[25] = hl[0]; nodes[26] = hl[1]; nodes[27] = hl[2];
-        nodes[28] = hr[0]; nodes[29] = hr[1]; nodes[30] = hr[2];
-        // 31: Scapula / mid-shoulder structural node
-        nodes[31] = { x: cx + 16 * s, y: cy - 2 * s + bob * 0.4 };
-
-        return nodes;
-      }
-
-      function animateTiger() {
-        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        tigerCtx.clearRect(0, 0, tigerW, tigerH);
-
-        // Subtle horizon baseline
-        tigerCtx.beginPath();
-        tigerCtx.moveTo(16, tigerH - 22);
-        tigerCtx.lineTo(tigerW - 16, tigerH - 22);
-        tigerCtx.strokeStyle = isLight ? 'rgba(30, 41, 59, 0.1)' : 'rgba(148, 163, 184, 0.12)';
-        tigerCtx.lineWidth = 1;
-        tigerCtx.setLineDash([4, 6]);
-        tigerCtx.stroke();
-        tigerCtx.setLineDash([]);
-
-        if (!tigerPaused) {
-          tigerPhase += 0.125;
-          tigerX += 1.65;
-          if (tigerX > tigerW + 130) tigerX = -130;
-
-          // Emit subtle fading data-science trail nodes behind paws & tail
-          if (Math.random() < 0.38) {
-            tigerTrail.push({
-              x: tigerX - 45 + (Math.random() - 0.5) * 32,
-              y: tigerH * 0.58 + (Math.random() - 0.5) * 38,
-              vx: -0.35 - Math.random() * 0.45,
-              vy: (Math.random() - 0.5) * 0.25,
-              life: 1
-            });
-          }
-        }
-
-        // Update & draw fading data-node trail
-        for (let i = tigerTrail.length - 1; i >= 0; i--) {
-          const p = tigerTrail[i];
-          if (!tigerPaused) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.life -= 0.014;
-          }
-          if (p.life <= 0) {
-            tigerTrail.splice(i, 1);
-            continue;
-          }
-          tigerCtx.beginPath();
-          tigerCtx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-          tigerCtx.fillStyle = isLight
-            ? `rgba(194, 65, 12, ${p.life * 0.35})`
-            : `rgba(56, 189, 248, ${p.life * 0.42})`;
-          tigerCtx.fill();
-
-          for (let j = i - 1; j >= Math.max(0, i - 6); j--) {
-            const q = tigerTrail[j];
-            const d = Math.hypot(p.x - q.x, p.y - q.y);
-            if (d < 54) {
-              tigerCtx.beginPath();
-              tigerCtx.moveTo(p.x, p.y);
-              tigerCtx.lineTo(q.x, q.y);
-              tigerCtx.strokeStyle = isLight
-                ? `rgba(30, 41, 59, ${p.life * (1 - d / 54) * 0.18})`
-                : `rgba(148, 163, 184, ${p.life * (1 - d / 54) * 0.22})`;
-              tigerCtx.lineWidth = 0.8;
-              tigerCtx.stroke();
-            }
-          }
-        }
-
-        // Build & render wireframe Royal Bengal Tiger
-        const scale = tigerW < 520 ? 0.78 : 0.96;
-        const nodes = buildTigerNodes(tigerX, tigerH * 0.57, tigerPhase, scale);
-
-        // Structural wireframe edges (soft terracotta)
-        tigerCtx.lineWidth = 1.05;
-        tigerCtx.strokeStyle = isLight ? 'rgba(194, 65, 12, 0.42)' : 'rgba(217, 119, 87, 0.45)';
-        tigerCtx.beginPath();
-        for (let i = 0; i < tigerEdges.length; i++) {
-          const a = nodes[tigerEdges[i][0]];
-          const b = nodes[tigerEdges[i][1]];
-          tigerCtx.moveTo(a.x, a.y);
-          tigerCtx.lineTo(b.x, b.y);
-        }
-        tigerCtx.stroke();
-
-        // Diagonal marigold tiger-stripe accent edges
-        tigerCtx.lineWidth = 1.65;
-        tigerCtx.strokeStyle = isLight ? 'rgba(202, 138, 4, 0.72)' : 'rgba(234, 179, 8, 0.78)';
-        tigerCtx.beginPath();
-        for (let i = 0; i < tigerStripes.length; i++) {
-          const a = nodes[tigerStripes[i][0]];
-          const b = nodes[tigerStripes[i][1]];
-          tigerCtx.moveTo(a.x, a.y);
-          tigerCtx.lineTo(b.x, b.y);
-        }
-        tigerCtx.stroke();
-
-        // Render mesh nodes + cursor proximity filaments
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          let highlight = 0;
-          if (tigerMouse.x !== null) {
-            const md = Math.hypot(n.x - tigerMouse.x, n.y - tigerMouse.y);
-            if (md < 105) {
-              highlight = 1 - md / 105;
-              tigerCtx.beginPath();
-              tigerCtx.moveTo(n.x, n.y);
-              tigerCtx.lineTo(tigerMouse.x, tigerMouse.y);
-              tigerCtx.strokeStyle = `rgba(234, 179, 8, ${highlight * 0.45})`;
-              tigerCtx.lineWidth = 0.9;
-              tigerCtx.stroke();
-            }
-          }
-          tigerCtx.beginPath();
-          tigerCtx.arc(n.x, n.y, highlight > 0 ? 2.6 + highlight * 1.4 : 2.1, 0, Math.PI * 2);
-          tigerCtx.fillStyle = highlight > 0
-            ? '#eab308'
-            : (isLight ? 'rgba(194, 65, 12, 0.75)' : 'rgba(217, 119, 87, 0.82)');
-          tigerCtx.fill();
-        }
-
-        requestAnimationFrame(animateTiger);
-      }
-
-      /* 13. Reveal on Scroll & Animated Skill Bars */
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            entry.target.querySelectorAll('.bar-fill').forEach((bar) => {
-              bar.style.width = bar.dataset.width;
-            });
-          }
+      /* ========================================================================
+         13. REVEAL ON SCROLL & ANIMATED SKILL BARS
+         ======================================================================== */
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealElement = (el) => {
+        el.classList.add('visible');
+        el.querySelectorAll('.bar-fill').forEach((bar) => {
+          bar.style.width = bar.dataset.width;
         });
-      }, { threshold: 0.14 });
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      };
 
-      /* 14. Initialize Everything on Window Load */
-      window.onload = function () {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach(revealElement);
+      }
+
+      /* ========================================================================
+         14. INITIALIZE ON WINDOW LOAD
+         ======================================================================== */
+      function initPortfolio() {
         resizeBg();
         animateBg();
-        resizeTiger();
-        animateTiger();
         drawRadar();
         drawNormalDist();
         dropPiPoints(500);
-      };
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) revealElement(el);
+        });
+      }
+
+      if (document.readyState === 'complete') {
+        initPortfolio();
+      } else {
+        window.addEventListener('load', initPortfolio);
+      }
     })();
   </script>
 </body>
