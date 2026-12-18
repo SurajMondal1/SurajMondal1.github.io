@@ -1,22 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suraj Mondal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suraj Mondal — Data Science Portfolio</title>
+  <meta name="description" content="Suraj Mondal — BS in Data Science & Applications student at IIT Madras." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f3ede3;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #b84314;
+      --accent-soft: rgba(184, 67, 20, 0.1);
+      --border: #e5ddd0;
+      --blue: #0369a1;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #faf7f2;
-      color: #222;
-      line-height: 1.6;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
-      color: #b84314;
+      color: var(--accent);
       text-decoration: none;
     }
 
@@ -24,287 +50,724 @@
       text-decoration: underline;
     }
 
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
     nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px dashed #d6c7b2;
-      margin-bottom: 40px;
+      gap: 1rem;
     }
 
-    nav .name {
+    .brand {
+      font-family: 'Source Serif 4', Georgia, serif;
       font-weight: 700;
-      color: #222;
-      font-size: 18px;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
     }
 
-    nav .links a {
-      margin-left: 18px;
-      color: #555;
-      font-size: 14px;
+    .brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Kantha running-stitch divider */
+    .kantha {
+      height: 1px;
+      margin: 3.25rem 0;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0px,
+        var(--accent) 6px,
+        transparent 6px,
+        transparent 13px
+      );
+      opacity: 0.35;
+    }
+
+    /* Hero */
+    header.hero {
+      padding: 4.5rem 0 1.5rem;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-size: 30px;
-      margin-bottom: 10px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 2.9rem);
       font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
     }
 
-    h2 {
-      font-size: 20px;
-      margin-top: 44px;
-      margin-bottom: 14px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed #d6c7b2;
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 1.8rem;
     }
 
-    .sub {
-      color: #555;
-      margin-bottom: 20px;
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
     }
 
-    .top-links a {
-      margin-right: 16px;
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
       font-weight: 500;
-      font-size: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
     }
 
-    .project {
-      margin-bottom: 22px;
+    .btn:hover {
+      border-color: var(--accent);
+      text-decoration: none;
     }
 
-    .project-title {
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #9a3412;
+      border-color: #9a3412;
+      color: #ffffff;
+    }
+
+    /* Sections */
+    h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.65rem;
       font-weight: 600;
-      font-size: 16px;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.015em;
     }
 
-    .project-tech {
-      font-size: 13px;
-      color: #666;
-      font-family: monospace;
-      margin-left: 8px;
+    .section-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
     }
 
-    .project p {
-      margin: 4px 0 6px;
-      color: #444;
-      font-size: 15px;
+    /* Projects List */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
-    .lab-box {
-      background: #fff;
-      border: 1px solid #e2d9cb;
-      padding: 16px;
-      border-radius: 6px;
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
     }
 
-    canvas {
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-item h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .project-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .project-item p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Stats Mini-Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.85rem;
+    }
+
+    .lab-head h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lab-head span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    canvas.lab-canvas {
+      width: 100%;
+      height: 195px;
       display: block;
-      background: #faf7f2;
-      border: 1px solid #e2d9cb;
-      margin-bottom: 12px;
-      max-width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 1rem;
     }
 
-    .lab-controls {
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pi-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      font-family: monospace;
-      font-size: 14px;
+      gap: 0.6rem;
     }
 
-    button {
-      background: #faf7f2;
-      border: 1px solid #cbbba4;
-      padding: 5px 12px;
-      border-radius: 4px;
+    .pi-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    .pi-readout strong {
+      color: var(--accent);
+    }
+
+    .pi-btns {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .small-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
       cursor: pointer;
-      font-family: monospace;
-      font-size: 13px;
     }
 
-    button:hover {
-      border-color: #b84314;
-      color: #b84314;
+    .small-btn:hover {
+      border-color: var(--accent);
     }
 
-    ul.course-list {
-      padding-left: 20px;
-      color: #444;
+    /* Coursework & Tools */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
     }
 
-    ul.course-list li {
-      margin-bottom: 6px;
+    .list-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
     }
 
+    .list-box h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .clean-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .clean-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .clean-list span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: right;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 6px;
+    }
+
+    /* Contact */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 60px;
-      padding-top: 16px;
-      border-top: 1px dashed #d6c7b2;
-      font-size: 13px;
-      color: #777;
+      margin-top: 4rem;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 720px) {
+      .lab-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .sliders {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.84rem;
+      }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a href="#" class="name">Suraj Mondal</a>
-    <div class="links">
-      <a href="#projects">Projects</a>
-      <a href="#demo">Demo</a>
-      <a href="#courses">Courses</a>
-      <a href="#contact">Contact</a>
+    <div class="nav-inner">
+      <a href="#" class="brand">Suraj Mondal</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#lab">Stats Lab</a></li>
+        <li><a href="#coursework">Coursework</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
   </nav>
 
-  <header>
-    <h1>Hi, I'm Suraj.</h1>
-    <p class="sub">
-      I'm a Foundation level student in the IIT Madras BS Data Science program.
-      Right now I'm spending most of my time on Python, probability, and linear algebra,
-      and putting my coursework and small experiments up on GitHub.
-    </p>
-    <div class="top-links">
-      <a href="https://github.com/SurajMondal1" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/in/surajmondal1" target="_blank">LinkedIn</a>
-      <a href="mailto:surajmofficial@hotmail.com">Email</a>
-      <a href="https://t.me/ArijitMusic" target="_blank">Telegram</a>
-    </div>
-  </header>
-
-  <section id="projects">
-    <h2>Projects</h2>
-
-    <div class="project">
-      <span class="project-title">Statistics Practice Notebooks</span>
-      <span class="project-tech">[Python]</span>
-      <p>
-        Scripts and notebooks I wrote while studying Statistics I and II. Covers summary stats,
-        variance, and basic probability distributions on sample datasets.
+  <main class="wrap">
+    <!-- Hero / About -->
+    <header class="hero">
+      <div class="eyebrow">IIT Madras · BS in Data Science &amp; Applications</div>
+      <h1>Hi, I'm Suraj Mondal.</h1>
+      <p class="lead">
+        I'm a Foundation-level Data Science student at IIT Madras, currently focused on Python, probability, and linear algebra. I use this page to document coursework, small data experiments, and interactive statistics demos.
       </p>
-      <a href="https://github.com/SurajMondal1" target="_blank">View on GitHub</a>
-    </div>
+      <div class="hero-links">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <a href="https://linkedin.com/in/surajmondal1" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        <a href="mailto:surajmofficial@hotmail.com" class="btn">Email</a>
+      </div>
+    </header>
 
-    <div class="project">
-      <span class="project-title">Python Practice Problems</span>
-      <span class="project-tech">[Python]</span>
-      <p>
-        My solutions to recursion, sorting, and logic problems from IITM Foundation coursework.
-      </p>
-      <a href="https://github.com/SurajMondal1" target="_blank">View on GitHub</a>
-    </div>
+    <div class="kantha" aria-hidden="true"></div>
 
-    <div class="project">
-      <span class="project-title">This Website</span>
-      <span class="project-tech">[HTML, CSS, JS]</span>
-      <p>
-        A plain single-page site hosted on GitHub Pages with a small Monte Carlo simulation below.
-      </p>
-      <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank">Source code</a>
-    </div>
-  </section>
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <p class="section-note">Coursework scripts, statistical notebooks, and small tools I've built so far.</p>
 
-  <section id="demo">
-    <h2>Monte Carlo Pi Demo</h2>
-    <p class="sub">
-      A quick simulation from probability class. It drops random points into a square and uses
-      the ratio of points inside the quarter circle to estimate Pi.
-    </p>
+      <div class="project-list">
+        <article class="project-item">
+          <div class="project-top">
+            <h3>Exploratory Statistical Analysis</h3>
+            <span class="project-meta">Python · Statistics</span>
+          </div>
+          <p>
+            A set of notebooks applying descriptive statistics, variance analysis, and distribution fitting to structured datasets as part of my Statistics I &amp; II practice.
+          </p>
+          <div class="project-links">
+            <!-- TODO: Replace with the direct repository URL -->
+            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener">Repository →</a>
+          </div>
+        </article>
 
-    <div class="lab-box">
-      <canvas id="piCanvas" width="300" height="300"></canvas>
-      <div class="lab-controls">
-        <div>
-          Pi ≈ <strong id="piVal">0.0000</strong>
-          <span id="ptCount">(0 points)</span>
+        <article class="project-item">
+          <div class="project-top">
+            <h3>Python Problem-Solving Suite</h3>
+            <span class="project-meta">Python · Algorithms</span>
+          </div>
+          <p>
+            Solutions and notes for recursion, sorting, and data-structure exercises from IITM Foundation coursework, written with a focus on readable code and edge-case testing.
+          </p>
+          <div class="project-links">
+            <!-- TODO: Replace with the direct repository URL -->
+            <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener">Repository →</a>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-top">
+            <h3>Browser Statistics Mini-Lab</h3>
+            <span class="project-meta">HTML5 Canvas · JavaScript</span>
+          </div>
+          <p>
+            Interactive simulations for the Normal Distribution (using the Box–Muller transform) and Monte Carlo &pi; estimation, built without external charting libraries.
+          </p>
+          <div class="project-links">
+            <a href="#lab">Try it below ↓</a>
+            <a href="https://github.com/SurajMondal1/SurajMondal1.github.io" target="_blank" rel="noopener">Source →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="kantha" aria-hidden="true"></div>
+
+    <!-- Interactive Stats Lab -->
+    <section id="lab">
+      <h2>Statistics Mini-Lab</h2>
+      <p class="section-note">Two small probability simulations I coded in vanilla Canvas to visualize concepts from Statistics I &amp; II.</p>
+
+      <div class="lab-grid">
+        <!-- Normal Distribution -->
+        <div class="lab-card">
+          <div class="lab-head">
+            <h3>Normal Distribution</h3>
+            <span>N(&mu;, &sigma;&sup2;)</span>
+          </div>
+          <canvas id="normal-canvas" class="lab-canvas"></canvas>
+          <div class="sliders">
+            <div class="slider-group">
+              <label><span>&mu;</span><span id="val-mu">0.0</span></label>
+              <input type="range" id="slider-mu" min="-2.5" max="2.5" step="0.1" value="0" />
+            </div>
+            <div class="slider-group">
+              <label><span>&sigma;</span><span id="val-sigma">1.0</span></label>
+              <input type="range" id="slider-sigma" min="0.4" max="2.2" step="0.1" value="1" />
+            </div>
+            <div class="slider-group">
+              <label><span>N</span><span id="val-n">600</span></label>
+              <input type="range" id="slider-n" min="100" max="2000" step="100" value="600" />
+            </div>
+          </div>
         </div>
-        <div>
-          <button onclick="dropPoints(500)">+500</button>
-          <button onclick="dropPoints(2000)">+2000</button>
-          <button onclick="resetPi()">Reset</button>
+
+        <!-- Monte Carlo Pi -->
+        <div class="lab-card">
+          <div class="lab-head">
+            <h3>Monte Carlo &pi;</h3>
+            <span>4 &times; (inside / total)</span>
+          </div>
+          <canvas id="pi-canvas" class="lab-canvas"></canvas>
+          <div class="pi-bar">
+            <div class="pi-readout">
+              &pi; &approx; <strong id="pi-est">0.0000</strong>
+              <span style="color: var(--muted);" id="pi-count">(0)</span>
+            </div>
+            <div class="pi-btns">
+              <button class="small-btn" id="pi-500">+500</button>
+              <button class="small-btn" id="pi-2000">+2000</button>
+              <button class="small-btn" id="pi-reset">Reset</button>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="courses">
-    <h2>Current Coursework (IITM Foundation)</h2>
-    <ul class="course-list">
-      <li><strong>Mathematics I &amp; II</strong> - Linear algebra and calculus</li>
-      <li><strong>Statistics I &amp; II</strong> - Probability and distributions</li>
-      <li><strong>Computational Thinking</strong> - Logic and data structures</li>
-      <li><strong>Programming in Python</strong> - Algorithms and OOP</li>
-    </ul>
-  </section>
+    <div class="kantha" aria-hidden="true"></div>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="sub">
-      Best way to reach me is by email at
-      <a href="mailto:surajmofficial@hotmail.com">surajmofficial@hotmail.com</a>
-      or on Telegram at
-      <a href="https://t.me/ArijitMusic" target="_blank">@ArijitMusic</a>.
-    </p>
-  </section>
+    <!-- Coursework & Tools -->
+    <section id="coursework">
+      <h2>Coursework &amp; Tools</h2>
+      <p class="section-note">Currently in the Foundation Level of the IITM BS program, preparing for the Diploma level next.</p>
 
-  <footer>
-    Suraj Mondal · 2026
-  </footer>
+      <div class="two-col">
+        <div class="list-box">
+          <h3>IITM Foundation Courses</h3>
+          <ul class="clean-list">
+            <li>Mathematics I &amp; II <span>Linear Algebra, Calculus</span></li>
+            <li>Statistics I &amp; II <span>Probability, Distributions</span></li>
+            <li>Computational Thinking <span>Logic, Data Structures</span></li>
+            <li>Programming in Python <span>Algorithms, OOP</span></li>
+          </ul>
+        </div>
+
+        <div class="list-box">
+          <h3>Tools I Use</h3>
+          <div class="tag-cloud">
+            <span class="tag">Python</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">Statistics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="kantha" aria-hidden="true"></div>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="section-note">Open to collaborating on IITM study groups, Python projects, or data analysis exercises.</p>
+      <div class="contact-row">
+        <a href="mailto:surajmofficial@hotmail.com">surajmofficial@hotmail.com</a>
+        <a href="https://github.com/SurajMondal1" target="_blank" rel="noopener">GitHub (@SurajMondal1)</a>
+        <a href="https://linkedin.com/in/surajmondal1" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://t.me/ArijitMusic" target="_blank" rel="noopener">Telegram (@ArijitMusic)</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Suraj Mondal</span>
+      <span>Built with plain HTML, CSS &amp; Canvas</span>
+    </footer>
+  </main>
 
   <script>
-    const canvas = document.getElementById('piCanvas');
-    const ctx = canvas.getContext('2d');
-    const size = canvas.width;
+    // 1. Normal Distribution Simulator (Box-Muller transform)
+    const normCanvas = document.getElementById('normal-canvas');
+    const normCtx = normCanvas.getContext('2d');
+    const sliderMu = document.getElementById('slider-mu');
+    const sliderSigma = document.getElementById('slider-sigma');
+    const sliderN = document.getElementById('slider-n');
 
-    let total = 0;
-    let inside = 0;
-
-    function drawFrame() {
-      ctx.clearRect(0, 0, size, size);
-      ctx.strokeStyle = '#b84314';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(0, size, size, -Math.PI / 2, 0);
-      ctx.stroke();
+    function randNormal(mu, sigma) {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return mu + sigma * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
     }
 
-    function dropPoints(n) {
+    function drawNormal() {
+      const w = normCanvas.width = Math.max(260, Math.floor(normCanvas.getBoundingClientRect().width));
+      const h = normCanvas.height = 195;
+
+      const mu = parseFloat(sliderMu.value);
+      const sigma = parseFloat(sliderSigma.value);
+      const n = parseInt(sliderN.value, 10);
+
+      document.getElementById('val-mu').textContent = mu.toFixed(1);
+      document.getElementById('val-sigma').textContent = sigma.toFixed(1);
+      document.getElementById('val-n').textContent = n;
+
+      const minX = -6, maxX = 6, bins = 34;
+      const binWidth = (maxX - minX) / bins;
+      const counts = new Array(bins).fill(0);
+
       for (let i = 0; i < n; i++) {
-        let x = Math.random();
-        let y = Math.random();
-        let inCircle = (x * x + y * y) <= 1;
-
-        if (inCircle) {
-          inside++;
-          ctx.fillStyle = '#b84314';
-        } else {
-          ctx.fillStyle = '#2b6cb0';
-        }
-
-        ctx.fillRect(x * size, (1 - y) * size, 2, 2);
-        total++;
+        const idx = Math.floor((randNormal(mu, sigma) - minX) / binWidth);
+        if (idx >= 0 && idx < bins) counts[idx]++;
       }
 
-      document.getElementById('piVal').textContent = (4 * inside / total).toFixed(4);
-      document.getElementById('ptCount').textContent = '(' + total + ' points)';
+      const densities = counts.map((c) => c / (n * binWidth));
+      const peak = 1 / (sigma * Math.sqrt(2 * Math.PI));
+      const maxY = Math.max(peak * 1.15, ...densities, 0.25);
+
+      normCtx.clearRect(0, 0, w, h);
+
+      const padB = 18, padT = 12, plotH = h - padB - padT;
+      normCtx.strokeStyle = '#d6cfc2';
+      normCtx.beginPath();
+      normCtx.moveTo(0, h - padB);
+      normCtx.lineTo(w, h - padB);
+      normCtx.stroke();
+
+      const barW = w / bins;
+      normCtx.fillStyle = 'rgba(3, 105, 161, 0.28)';
+      for (let i = 0; i < bins; i++) {
+        const bh = (densities[i] / maxY) * plotH;
+        normCtx.fillRect(i * barW + 1, h - padB - bh, Math.max(1, barW - 2), bh);
+      }
+
+      normCtx.beginPath();
+      for (let px = 0; px <= w; px += 2) {
+        const x = minX + (px / w) * (maxX - minX);
+        const pdf = (1 / (sigma * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2));
+        const py = h - padB - (pdf / maxY) * plotH;
+        px === 0 ? normCtx.moveTo(px, py) : normCtx.lineTo(px, py);
+      }
+      normCtx.strokeStyle = '#b84314';
+      normCtx.lineWidth = 2;
+      normCtx.stroke();
     }
 
-    function resetPi() {
-      total = 0;
-      inside = 0;
-      drawFrame();
-      document.getElementById('piVal').textContent = '0.0000';
-      document.getElementById('ptCount').textContent = '(0 points)';
+    [sliderMu, sliderSigma, sliderN].forEach((el) => el.addEventListener('input', drawNormal));
+
+    // 2. Monte Carlo Pi Estimator
+    const piCanvas = document.getElementById('pi-canvas');
+    const piCtx = piCanvas.getContext('2d');
+    let piPoints = [];
+    let piInside = 0;
+
+    function drawPi() {
+      const w = piCanvas.width = Math.max(260, Math.floor(piCanvas.getBoundingClientRect().width));
+      const h = piCanvas.height = 195;
+      const size = Math.min(w - 24, h - 20);
+      const ox = (w - size) / 2;
+      const oy = (h - size) / 2;
+
+      piCtx.clearRect(0, 0, w, h);
+
+      piCtx.strokeStyle = '#c7bfb0';
+      piCtx.lineWidth = 1.2;
+      piCtx.strokeRect(ox, oy, size, size);
+
+      piCtx.beginPath();
+      piCtx.arc(ox, oy + size, size, -Math.PI / 2, 0);
+      piCtx.strokeStyle = '#b84314';
+      piCtx.lineWidth = 1.6;
+      piCtx.stroke();
+
+      for (let i = 0; i < piPoints.length; i++) {
+        const p = piPoints[i];
+        piCtx.fillStyle = p.inside ? 'rgba(184, 67, 20, 0.75)' : 'rgba(3, 105, 161, 0.45)';
+        piCtx.fillRect(ox + p.x * size, oy + (1 - p.y) * size, 2, 2);
+      }
+
+      const total = piPoints.length;
+      document.getElementById('pi-est').textContent = total ? (4 * piInside / total).toFixed(4) : '0.0000';
+      document.getElementById('pi-count').textContent = `(${total.toLocaleString()})`;
     }
 
-    drawFrame();
-    dropPoints(500);
+    function addPiPoints(count) {
+      for (let i = 0; i < count; i++) {
+        const x = Math.random(), y = Math.random();
+        const inside = x * x + y * y <= 1;
+        if (inside) piInside++;
+        piPoints.push({ x, y, inside });
+      }
+      if (piPoints.length > 10000) {
+        piPoints = piPoints.slice(-10000);
+        piInside = piPoints.reduce((acc, p) => acc + (p.inside ? 1 : 0), 0);
+      }
+      drawPi();
+    }
+
+    document.getElementById('pi-500').addEventListener('click', () => addPiPoints(500));
+    document.getElementById('pi-2000').addEventListener('click', () => addPiPoints(2000));
+    document.getElementById('pi-reset').addEventListener('click', () => {
+      piPoints = [];
+      piInside = 0;
+      drawPi();
+    });
+
+    window.addEventListener('resize', () => {
+      drawNormal();
+      drawPi();
+    });
+
+    drawNormal();
+    addPiPoints(500);
   </script>
-
 </body>
 </html>
